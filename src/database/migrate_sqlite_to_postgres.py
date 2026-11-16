@@ -8,6 +8,7 @@ Preserves all primary keys, foreign keys, relationships, JSON fields, and timest
 from __future__ import annotations
 
 import argparse
+import getpass
 import os
 import sqlite3
 import sys
@@ -282,14 +283,23 @@ def main() -> None:
     parser.add_argument("--postgres-url", type=str, default=os.environ.get("DATABASE_URL"), help="PostgreSQL Connection URL")
     args = parser.parse_args()
 
-    if not args.postgres_url:
-        print("ERROR: PostgreSQL connection string required. Set DATABASE_URL or pass --postgres-url.")
+    pg_url = (args.postgres_url or os.environ.get("DATABASE_URL") or "").strip()
+    if not pg_url:
+        print("\nNo DATABASE_URL found in environment or arguments.")
+        try:
+            pg_url = getpass.getpass("Paste your Neon PostgreSQL connection string (input hidden): ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nMigration cancelled by user.")
+            sys.exit(1)
+
+    if not pg_url:
+        print("ERROR: PostgreSQL connection string cannot be empty.")
         sys.exit(1)
 
     print("=" * 60)
     print("AutoGuard AI V2 — SQLite to PostgreSQL Migration")
     print("=" * 60)
-    stats = migrate_database(args.sqlite, args.postgres_url)
+    stats = migrate_database(args.sqlite, pg_url)
     total_migrated = sum(s["postgres"] for s in stats.values())
     print("=" * 60)
     print(f"MIGRATION COMPLETE: {total_migrated} records verified in PostgreSQL.")
