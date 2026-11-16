@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import re
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -181,29 +183,340 @@ CREATE INDEX IF NOT EXISTS idx_engine_del_audit_time ON engine_deletion_audit(de
 """
 
 
-class DatabaseManager:
-    """Thread-safe lightweight SQLite repository manager."""
+POSTGRES_SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS engines (
+    engine_id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    engine_model TEXT NOT NULL DEFAULT 'Automotive Diesel Engine (RDE Twin)',
+    manufacturer TEXT NOT NULL DEFAULT '',
+    location TEXT NOT NULL DEFAULT 'Test Bench / Fleet',
+    classification TEXT NOT NULL DEFAULT 'Operational',
+    status TEXT NOT NULL DEFAULT 'Healthy',
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
 
-    def __init__(self, db_path: Path | None = None) -> None:
-        self.db_path = db_path or get_db_path()
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self.init_db()
+CREATE TABLE IF NOT EXISTS sensor_readings (
+    id SERIAL PRIMARY KEY,
+    engine_id TEXT NOT NULL REFERENCES engines(engine_id) ON DELETE CASCADE,
+    recorded_at TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'manual',
+    signals_json TEXT NOT NULL,
+    exprs_provided INTEGER NOT NULL DEFAULT 0,
+    exprs_value DOUBLE PRECISION,
+    auxiliary_telemetry_json TEXT NOT NULL DEFAULT '{}',
+    range_warnings_json TEXT NOT NULL DEFAULT '[]',
+    input_mode TEXT NOT NULL DEFAULT 'standardized_zscore',
+    raw_inputs_json TEXT NOT NULL DEFAULT '{}',
+    converted_signals_json TEXT NOT NULL DEFAULT '{}',
+    is_quarantined INTEGER DEFAULT 0,
+    quarantine_reason TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_sensor_readings_engine_time
+    ON sensor_readings(engine_id, id DESC);
+
+CREATE TABLE IF NOT EXISTS predictions (
+    id SERIAL PRIMARY KEY,
+    engine_id TEXT NOT NULL REFERENCES engines(engine_id) ON DELETE CASCADE,
+    reading_id INTEGER REFERENCES sensor_readings(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL,
+    condition TEXT NOT NULL,
+    fault_probability DOUBLE PRECISION NOT NULL,
+    binary_confidence DOUBLE PRECISION NOT NULL,
+    predicted_fault_category TEXT NOT NULL,
+    multiclass_confidence DOUBLE PRECISION NOT NULL,
+    class_probabilities_json TEXT NOT NULL,
+    top_residuals_json TEXT NOT NULL,
+    all_xs_residuals_json TEXT NOT NULL,
+    op_residuals_json TEXT NOT NULL,
+    health_residual_norm DOUBLE PRECISION NOT NULL,
+    priority TEXT NOT NULL,
+    range_warnings_json TEXT NOT NULL DEFAULT '[]',
+    unsupported_inputs_json TEXT NOT NULL DEFAULT '[]',
+    temporal_context_rows INTEGER NOT NULL DEFAULT 1,
+    latency_ms DOUBLE PRECISION NOT NULL,
+    sensor_diagnostics_json TEXT NOT NULL DEFAULT '{}',
+    input_mode TEXT NOT NULL DEFAULT 'standardized_zscore'
+);
+
+CREATE INDEX IF NOT EXISTS idx_predictions_engine_created
+    ON predictions(engine_id, id DESC);
+
+CREATE TABLE IF NOT EXISTS maintenance_records (
+    id SERIAL PRIMARY KEY,
+    engine_id TEXT NOT NULL REFERENCES engines(engine_id) ON DELETE CASCADE,
+    prediction_id INTEGER REFERENCES predictions(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    fault_category TEXT NOT NULL,
+    priority TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Open',
+    recommended_inspection TEXT NOT NULL,
+    suggested_actions_json TEXT NOT NULL,
+    explanation TEXT NOT NULL,
+    relevant_sensors_json TEXT NOT NULL,
+    technician_notes TEXT NOT NULL DEFAULT '',
+    resolved_at TEXT,
+    verification_reading_id INTEGER,
+    verification_prediction_id INTEGER,
+    verification_status TEXT NOT NULL DEFAULT 'Unverified',
+    verification_timestamp TEXT,
+    verification_comparison_json TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE INDEX IF NOT EXISTS idx_maintenance_engine_status
+    ON maintenance_records(engine_id, status, id DESC);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_open_work_orders
+    ON maintenance_records(engine_id, fault_category)
+    WHERE status IN ('Open', 'In Progress');
+
+CREATE TABLE IF NOT EXISTS forecasts (
+    id SERIAL PRIMARY KEY,
+    engine_id TEXT NOT NULL REFERENCES engines(engine_id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    history_rows_used INTEGER NOT NULL,
+    horizons_json TEXT NOT NULL,
+    forecasts_json TEXT NOT NULL,
+    projected_fault_risk_json TEXT NOT NULL,
+    warnings_json TEXT NOT NULL DEFAULT '[]',
+    source TEXT NOT NULL DEFAULT 'stored_engine_history',
+    input_timestamps_json TEXT NOT NULL DEFAULT '[]',
+    reading_ids_json TEXT NOT NULL DEFAULT '[]'
+);
+
+CREATE TABLE IF NOT EXISTS sensor_diagnostic_runs (
+    id SERIAL PRIMARY KEY,
+    engine_id TEXT NOT NULL REFERENCES engines(engine_id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    full_ml_prediction_ran INTEGER NOT NULL DEFAULT 0,
+    abnormal_sensor_count INTEGER NOT NULL DEFAULT 0,
+    watch_sensor_count INTEGER NOT NULL DEFAULT 0,
+    normal_sensor_count INTEGER NOT NULL DEFAULT 0,
+    not_provided_count INTEGER NOT NULL DEFAULT 0,
+    result_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS forecast_verifications (
+    id SERIAL PRIMARY KEY,
+    engine_id TEXT NOT NULL REFERENCES engines(engine_id) ON DELETE CASCADE,
+    forecast_id INTEGER NOT NULL REFERENCES forecasts(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    evaluated_at TEXT NOT NULL,
+    verified_horizons_json TEXT NOT NULL DEFAULT '[]',
+    verification_details_json TEXT NOT NULL DEFAULT '{}',
+    mean_mae DOUBLE PRECISION,
+    mean_rmse DOUBLE PRECISION,
+    status TEXT NOT NULL DEFAULT 'Verified'
+);
+
+CREATE INDEX IF NOT EXISTS idx_fc_verif_engine ON forecast_verifications(engine_id, id DESC);
+
+CREATE TABLE IF NOT EXISTS engine_deletion_audit (
+    id SERIAL PRIMARY KEY,
+    deleted_engine_id TEXT NOT NULL,
+    engine_name TEXT NOT NULL,
+    classification TEXT NOT NULL,
+    deleted_at TEXT NOT NULL,
+    deleted_sensor_readings_count INTEGER NOT NULL,
+    deleted_predictions_count INTEGER NOT NULL,
+    deleted_forecasts_count INTEGER NOT NULL,
+    deleted_maintenance_records_count INTEGER NOT NULL,
+    deleted_diagnostic_runs_count INTEGER NOT NULL,
+    reason TEXT NOT NULL DEFAULT 'Manual permanent deletion requested by operator with confirmation'
+);
+
+CREATE INDEX IF NOT EXISTS idx_engine_del_audit_time ON engine_deletion_audit(deleted_at DESC);
+"""
+
+
+def normalize_postgres_url(url: str) -> str:
+    url = url.strip()
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://"):]
+    return url
+
+
+class DualAccessRow(dict):
+    """Dictionary-like row supporting column key indexing and positional integer indexing."""
+
+    def __init__(self, cols: list[str], values: tuple | list) -> None:
+        super().__init__(zip(cols, values))
+        self._values = tuple(values)
+
+    def __getitem__(self, item: Any) -> Any:
+        if isinstance(item, int):
+            return self._values[item]
+        return super().__getitem__(item)
+
+
+class PostgresCursorWrapper:
+    """Cursor wrapper simulating sqlite3.Cursor behavior for PostgreSQL."""
+
+    def __init__(self, pg_cursor: Any, lastrowid: int | None = None) -> None:
+        self._cur = pg_cursor
+        self.lastrowid = lastrowid
+
+    @property
+    def description(self) -> Any:
+        return self._cur.description
+
+    def fetchone(self) -> DualAccessRow | None:
+        row = self._cur.fetchone()
+        if row is None:
+            return None
+        cols = [d[0] for d in self._cur.description]
+        return DualAccessRow(cols, row)
+
+    def fetchall(self) -> list[DualAccessRow]:
+        rows = self._cur.fetchall()
+        if not rows:
+            return []
+        cols = [d[0] for d in self._cur.description]
+        return [DualAccessRow(cols, r) for r in rows]
+
+    def __iter__(self) -> Iterator[DualAccessRow]:
+        cols = [d[0] for d in self._cur.description]
+        for r in self._cur:
+            yield DualAccessRow(cols, r)
+
+
+class PostgresConnectionWrapper:
+    """Connection wrapper adapting SQLite-style queries to PostgreSQL."""
+
+    def __init__(self, pg_conn: Any) -> None:
+        self._conn = pg_conn
+        self.row_factory = None
+
+    def _adapt_sql(self, sql: str) -> tuple[str, bool]:
+        s = sql.strip()
+        if s.upper().startswith("PRAGMA"):
+            return "", False
+        parts = re.split(r"('[^']*')", s)
+        for i in range(0, len(parts), 2):
+            parts[i] = parts[i].replace("?", "%s")
+        res = "".join(parts)
+        if "INSERT OR IGNORE INTO engines" in res:
+            res = res.replace("INSERT OR IGNORE INTO engines", "INSERT INTO engines")
+            if "ON CONFLICT" not in res:
+                res = res.rstrip(";") + " ON CONFLICT (engine_id) DO NOTHING"
+        needs_id = False
+        m = re.match(r"^\s*INSERT\s+INTO\s+([a-zA-Z0-9_]+)", res, re.IGNORECASE)
+        if m:
+            tbl = m.group(1).lower()
+            if tbl in (
+                "sensor_readings",
+                "predictions",
+                "maintenance_records",
+                "forecasts",
+                "sensor_diagnostic_runs",
+                "forecast_verifications",
+                "engine_deletion_audit",
+            ):
+                if "RETURNING" not in res.upper():
+                    res = res.rstrip().rstrip(";") + " RETURNING id;"
+                    needs_id = True
+        return res, needs_id
+
+    def execute(self, sql: str, params: tuple | list | None = None) -> PostgresCursorWrapper:
+        adapted, needs_id = self._adapt_sql(sql)
+        if not adapted:
+            cur = self._conn.cursor()
+            return PostgresCursorWrapper(cur)
+        cur = self._conn.cursor()
+        cur.execute(adapted, params or ())
+        lastrowid = None
+        if needs_id and cur.description:
+            res = cur.fetchone()
+            if res is not None:
+                lastrowid = int(res[0])
+        return PostgresCursorWrapper(cur, lastrowid=lastrowid)
+
+    def executescript(self, sql_script: str) -> None:
+        with self._conn.cursor() as cur:
+            cur.execute(sql_script)
+
+    def commit(self) -> None:
+        self._conn.commit()
+
+    def rollback(self) -> None:
+        self._conn.rollback()
+
+    def close(self) -> None:
+        self._conn.close()
+
+
+class DatabaseManager:
+    """Thread-safe persistence layer supporting SQLite and Managed PostgreSQL."""
+
+    def __init__(self, db_path: Path | None = None, database_url: str | None = None) -> None:
+        raw_url = (database_url or os.environ.get("DATABASE_URL") or "").strip()
+        self.is_postgres = raw_url.startswith("postgres://") or raw_url.startswith("postgresql://")
+        if self.is_postgres:
+            self.database_url = normalize_postgres_url(raw_url)
+            self.db_path = None
+            self.init_db()
+        else:
+            self.database_url = None
+            self.db_path = db_path or get_db_path()
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+            self.init_db()
 
     @contextmanager
-    def connection(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(str(self.db_path), timeout=15.0, check_same_thread=False)
-        conn.row_factory = sqlite3.Row
-        try:
-            conn.execute("PRAGMA foreign_keys = ON")
-            yield conn
-            conn.commit()
-        except Exception:
-            conn.rollback()
-            raise
-        finally:
-            conn.close()
+    def connection(self) -> Iterator[Any]:
+        if self.is_postgres:
+            import psycopg2
+            conn = psycopg2.connect(self.database_url)
+            wrapped = PostgresConnectionWrapper(conn)
+            try:
+                yield wrapped
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+            finally:
+                conn.close()
+        else:
+            conn = sqlite3.connect(str(self.db_path), timeout=15.0, check_same_thread=False)
+            conn.row_factory = sqlite3.Row
+            try:
+                conn.execute("PRAGMA foreign_keys = ON")
+                yield conn
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+            finally:
+                conn.close()
 
     def init_db(self) -> None:
+        if self.is_postgres:
+            with self.connection() as conn:
+                conn.executescript(POSTGRES_SCHEMA_SQL)
+                now = utc_now_iso()
+                conn.execute(
+                    """
+                    INSERT INTO engines (engine_id, name, engine_model, manufacturer, location, status, notes, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT (engine_id) DO NOTHING
+                    """,
+                    (
+                        "ENG-001",
+                        "Primary Diesel Test Engine #1",
+                        "Automotive Diesel Engine V2 (17-Signal RDE)",
+                        "OEM Euro 6 Spec",
+                        "Main Diagnostic Bay",
+                        "Healthy",
+                        "Default monitored engine created automatically.",
+                        now,
+                        now,
+                    ),
+                )
+            return
+
         with self.connection() as conn:
             conn.executescript(SCHEMA_SQL)
             # Safe idempotent column migrations for existing SQLite files

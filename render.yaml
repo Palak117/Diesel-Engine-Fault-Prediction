@@ -18,6 +18,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.10.14
+      - key: DATABASE_URL
+        sync: false
       - key: AUTOGUARD_DB_PATH
         value: data/autoguard_v2.db
 
