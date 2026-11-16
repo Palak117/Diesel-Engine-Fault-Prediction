@@ -1,0 +1,182 @@
+[
+  {
+    "dataset_row_index": 3500,
+    "recording_id": 1,
+    "split": "test",
+    "drive_cycle": "Cycle_EUDC",
+    "ground_truth_binary": "Healthy",
+    "ground_truth_fault_category": "Healthy",
+    "description": "Healthy Sample 1 (Steady Operating Point)",
+    "signals": {
+      "EngRPM": 1.5467708865290197,
+      "EngTq": -0.8660400012389403,
+      "TempEGR": 0.12374359412933707,
+      "TempCoEGR": 1.195800479936335,
+      "PrsEGR": -0.5139863136577146,
+      "EGR_position_desired": 35.50716,
+      "MAF": -1.1260046895615823,
+      "MAP": -0.6404222529097686,
+      "HPCInPrs": -0.3878591219293495,
+      "HPCOutTemp": 0.8743294268749887,
+      "CACOutTemp": 0.7828911910170154,
+      "InTemp": 1.801884631917144,
+      "InThrPos": 0.9650970760490658,
+      "ExTemp": -0.362193499475944,
+      "LPTOutTemp": 1.1147830720845715,
+      "O2concEx": 0.7351909985543174,
+      "NOxconcEx": -0.5727893833389274
+    },
+    "deployed_model_prediction": {
+      "condition": "Healthy",
+      "fault_probability": 0.0,
+      "predicted_category": "Healthy",
+      "priority": "Low",
+      "abnormal_sensors": []
+    }
+  },
+  {
+    "dataset_row_index": 335000,
+    "recording_id": 7,
+    "split": "test",
+    "drive_cycle": "Cycle_RDE_Eifel2",
+    "ground_truth_binary": "Healthy",
+    "ground_truth_fault_category": "Healthy",
+    "description": "Healthy Sample 2 (Dynamic RDE Cycle)",
+    "signals": {
+      "EngRPM": 2.0095340844738505,
+      "EngTq": 2.730271204533242,
+      "TempEGR": 1.3957426548703926,
+      "TempCoEGR": 0.44112575465654197,
+      "PrsEGR": 3.3720630214327345,
+      "EGR_position_desired": 5.170497,
+      "MAF": 3.519802613267312,
+      "MAP": 2.368133866531998,
+      "HPCInPrs": 2.238811029267759,
+      "HPCOutTemp": 1.6691067419987726,
+      "CACOutTemp": 1.3825718323125091,
+      "InTemp": 0.013134234374001673,
+      "InThrPos": -1.8246577908878134,
+      "ExTemp": 2.3710293346675564,
+      "LPTOutTemp": 1.133991887965015,
+      "O2concEx": -0.9551983699889336,
+      "NOxconcEx": 3.777462332632157
+    },
+    "deployed_model_prediction": {
+      "condition": "Healthy",
+      "fault_probability": 1e-06,
+      "predicted_category": "Healthy",
+      "priority": "Low",
+      "abnormal_sensors": []
+    }
+  },
+  {
+    "dataset_row_index": 402000,
+    "recording_id": 8,
+    "split": "test",
+    "drive_cycle": "Cycle_RDE_Eifel2",
+    "ground_truth_binary": "Faulty",
+    "ground_truth_fault_category": "EGVClog_20",
+    "description": "Faulty Sample 1 (EGR Valve Clog 20%)",
+    "signals": {
+      "EngRPM": 0.6906103054050554,
+      "EngTq": 0.5014320367163005,
+      "TempEGR": 0.4465658356822635,
+      "TempCoEGR": -0.13633645211589965,
+      "PrsEGR": 0.14199209974430568,
+      "EGR_position_desired": 74.99999,
+      "MAF": 0.47061182593333617,
+      "MAP": 0.25775529605268044,
+      "HPCInPrs": 0.17884549843990563,
+      "HPCOutTemp": 0.31319975220672047,
+      "CACOutTemp": 0.3896579836101284,
+      "InTemp": -0.2395315885187002,
+      "InThrPos": -1.361128285825259,
+      "ExTemp": 0.5477077934796812,
+      "LPTOutTemp": 0.6888733152116602,
+      "O2concEx": -0.34585272741505807,
+      "NOxconcEx": 0.592728719801449
+    },
+    "deployed_model_prediction": {
+      "condition": "Faulty",
+      "fault_probability": 1.0,
+      "predicted_category": "EGVClog_20",
+      "priority": "High",
+      "abnormal_sensors": [
+        "EGR_position_desired"
+      ]
+    }
+  },
+  {
+    "dataset_row_index": 74000,
+    "recording_id": 3,
+    "split": "test",
+    "drive_cycle": "Cycle_RDE_Eifel2",
+    "ground_truth_binary": "Faulty",
+    "ground_truth_fault_category": "MAFLowDrift_80",
+    "description": "Faulty Sample 2 (MAF Low Drift 80%)",
+    "signals": {
+      "EngRPM": 0.7471527387522728,
+      "EngTq": -0.15016788386512805,
+      "TempEGR": 0.0029790598803139325,
+      "TempCoEGR": 0.03192593919411088,
+      "PrsEGR": 0.10086370634073735,
+      "EGR_position_desired": 27.31102,
+      "MAF": -0.9091399604577697,
+      "MAP": -0.08375408348564915,
+      "HPCInPrs": -0.1040950821455,
+      "HPCOutTemp": -0.18998718431645423,
+      "CACOutTemp": 0.14880264407342297,
+      "InTemp": 0.24030167147019346,
+      "InThrPos": 0.4974651274135955,
+      "ExTemp": -0.09568649883203571,
+      "LPTOutTemp": 0.046292688734946366,
+      "O2concEx": -0.22095611904895401,
+      "NOxconcEx": -0.39228893349669547
+    },
+    "deployed_model_prediction": {
+      "condition": "Faulty",
+      "fault_probability": 1.0,
+      "predicted_category": "MAFLowDrift_80",
+      "priority": "High",
+      "abnormal_sensors": []
+    }
+  },
+  {
+    "dataset_row_index": 206000,
+    "recording_id": 5,
+    "split": "test",
+    "drive_cycle": "Cycle_RDE_Eifel2",
+    "ground_truth_binary": "Faulty",
+    "ground_truth_fault_category": "MAPLowDrift_70",
+    "description": "Faulty Sample 3 (MAP Low Drift 70%)",
+    "signals": {
+      "EngRPM": 0.6145633079349634,
+      "EngTq": 0.20782153054716754,
+      "TempEGR": 0.8011596862456709,
+      "TempCoEGR": 1.015723920725835,
+      "PrsEGR": 1.4584899163563112,
+      "EGR_position_desired": 22.90812,
+      "MAF": -0.28041014354926147,
+      "MAP": -0.374710998371621,
+      "HPCInPrs": 0.4415289827435852,
+      "HPCOutTemp": 0.7105884097686125,
+      "CACOutTemp": 0.6305133231468478,
+      "InTemp": 1.4495433009108054,
+      "InThrPos": -1.6782285265408878,
+      "ExTemp": 0.6200259151849945,
+      "LPTOutTemp": 0.5437781524004597,
+      "O2concEx": -0.7766153812902866,
+      "NOxconcEx": -0.3574682635567754
+    },
+    "deployed_model_prediction": {
+      "condition": "Faulty",
+      "fault_probability": 1.0,
+      "predicted_category": "MAPLowDrift_70",
+      "priority": "Critical",
+      "abnormal_sensors": [
+        "MAP",
+        "PrsEGR"
+      ]
+    }
+  }
+]

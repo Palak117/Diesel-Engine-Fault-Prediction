@@ -1,0 +1,35 @@
+AUTOGUARD AI - PREPROCESSING REPORT
+==================================================
+Original rows: 1572243
+Engine signals: 18
+Recording count: 33
+Exact duplicates: 136
+Training rows: 1257768
+Testing rows: 314475
+Missing signal values: 0
+
+Training class distribution:
+fault_type
+Healthy           294840
+MAFLowDrift_80    106992
+MAFLowDrift_90    106992
+MAPLowDrift_70    106992
+MAPLowDrift_80    106992
+EGVClog_20        106992
+EGVClog_10        106992
+MAFLowDrift_70    106992
+MAPLowDrift_90    106992
+EGVClog_30        106992
+
+Testing class distribution:
+fault_type
+Healthy           73725
+MAFLowDrift_80    26750
+MAFLowDrift_90    26750
+MAPLowDrift_70    26750
+MAPLowDrift_80    26750
+EGVClog_20        26750
+EGVClog_10        26750
+MAFLowDrift_70    26750
+MAPLowDrift_90    26750
+EGVClog_30        26750

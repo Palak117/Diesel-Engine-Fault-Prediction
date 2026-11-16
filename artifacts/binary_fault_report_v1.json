@@ -1,0 +1,33 @@
+{
+    "model": "XGBoost binary fault classifier",
+    "classes": {
+        "0": "Healthy",
+        "1": "Faulty"
+    },
+    "test_accuracy": 0.5735304873201368,
+    "balanced_accuracy": 0.7144321016998212,
+    "fault_precision": 0.9863627241712732,
+    "fault_recall": 0.44914226375908617,
+    "fault_f1": 0.617228348973674,
+    "training_rows": 1257768,
+    "test_rows": 314475,
+    "feature_count": 107,
+    "excluded_duplicate_feature": "ExPrs",
+    "threshold": 0.5,
+    "split": "Existing chronological 80/20 split within each recording",
+    "limitations": [
+        "Test samples are later portions of existing recordings.",
+        "Generalization to unseen experiments is not established.",
+        "Dataset represents simulated automotive diesel-engine data."
+    ],
+    "confusion_matrix": [
+        [
+            72230,
+            1495
+        ],
+        [
+            132619,
+            108131
+        ]
+    ]
+}

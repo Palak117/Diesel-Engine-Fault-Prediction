@@ -1,0 +1,182 @@
+{
+    "model": "MLPClassifier (192, 96) Multiclass V2",
+    "feature_set": "combined166 (102 causal + 64 Healthy-only physics residuals)",
+    "train_accuracy": 0.9507254119996692,
+    "test_accuracy": 0.7759599332220367,
+    "balanced_accuracy": 0.740804247915498,
+    "macro_precision": 0.8638950958885585,
+    "macro_recall": 0.740804247915498,
+    "macro_f1": 0.7802959740958298,
+    "binary_equiv_accuracy": 0.8381874552826138,
+    "binary_equiv_fault_precision": 0.990909090909091,
+    "binary_equiv_fault_recall": 0.7959376947040498,
+    "binary_equiv_fault_f1": 0.8827862621795315,
+    "training_rows": 1257768,
+    "test_rows": 314475,
+    "feature_count": 166,
+    "classes": [
+        "EGVClog_10",
+        "EGVClog_20",
+        "EGVClog_30",
+        "Healthy",
+        "MAFLowDrift_70",
+        "MAFLowDrift_80",
+        "MAFLowDrift_90",
+        "MAPLowDrift_70",
+        "MAPLowDrift_80",
+        "MAPLowDrift_90"
+    ],
+    "train_time_sec": 368.65,
+    "test_inference_time_sec": 0.326,
+    "confusion_matrix": [
+        [
+            20732,
+            8,
+            0,
+            6000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10
+        ],
+        [
+            399,
+            13888,
+            198,
+            12260,
+            0,
+            0,
+            0,
+            4,
+            0,
+            1
+        ],
+        [
+            27,
+            242,
+            11608,
+            14823,
+            0,
+            1,
+            1,
+            0,
+            0,
+            48
+        ],
+        [
+            42,
+            422,
+            1246,
+            71967,
+            0,
+            1,
+            36,
+            0,
+            0,
+            11
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            20234,
+            6516,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            182,
+            17299,
+            9267,
+            0,
+            0,
+            2
+        ],
+        [
+            1,
+            0,
+            2,
+            11257,
+            1,
+            61,
+            15428,
+            0,
+            0,
+            0
+        ],
+        [
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25665,
+            1071,
+            0
+        ],
+        [
+            42,
+            14,
+            0,
+            54,
+            0,
+            0,
+            0,
+            128,
+            25612,
+            900
+        ],
+        [
+            139,
+            7,
+            228,
+            4734,
+            2,
+            10,
+            20,
+            0,
+            23,
+            21587
+        ]
+    ],
+    "full_cycle_cross_cycle_eval": {
+        "Full_Eifel->Eifel2": {
+            "binary_accuracy": 0.9280799983200247,
+            "binary_balanced_accuracy": 0.9299017097628584,
+            "binary_fault_precision": 0.9793201793721973,
+            "binary_fault_recall": 0.9265696941309044,
+            "binary_fault_f1": 0.9522149329533574,
+            "binary_roc_auc": 0.9801004556479667,
+            "multiclass_accuracy": 0.915694118511752,
+            "multiclass_balanced_accuracy": 0.9178820926930713,
+            "multiclass_macro_f1": 0.9219213396149197
+        },
+        "Full_Eifel2->Eifel": {
+            "binary_accuracy": 0.9259262001636377,
+            "binary_balanced_accuracy": 0.9293848242061926,
+            "binary_fault_precision": 0.9783918392564073,
+            "binary_fault_recall": 0.9226888267183561,
+            "binary_fault_f1": 0.9497242640900045,
+            "binary_roc_auc": 0.9794393299600197,
+            "multiclass_accuracy": 0.9078532493672308,
+            "multiclass_balanced_accuracy": 0.9102957196766504,
+            "multiclass_macro_f1": 0.9141729804464095
+        }
+    },
+    "limitations": [
+        "Fault recordings exist in only 2 simulated RDE drive cycles (Cycle_RDE_Eifel, Cycle_RDE_Eifel2).",
+        "17/18 source signals in main_df_standardized.parquet were standardized by the upstream author using all Healthy rows.",
+        "Does not support RUL prediction (requires run-to-failure labelled degradation trajectories)."
+    ]
+}

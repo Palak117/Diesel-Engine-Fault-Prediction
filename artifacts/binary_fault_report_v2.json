@@ -1,0 +1,61 @@
+{
+    "model": "MLPClassifier (128, 64) Binary V2",
+    "feature_set": "combined166 (102 causal + 64 Healthy-only physics residuals)",
+    "classes": {
+        "0": "Healthy",
+        "1": "Faulty"
+    },
+    "threshold": 0.45,
+    "train_accuracy_balanced": 0.9592202550535884,
+    "test_accuracy": 0.8924238810716273,
+    "balanced_accuracy": 0.9253787513376412,
+    "fault_precision": 0.9955597919281136,
+    "fault_recall": 0.863331256490135,
+    "fault_f1": 0.9247426166344844,
+    "roc_auc": 0.942551196269429,
+    "pr_auc": 0.9841906618523826,
+    "training_rows": 589680,
+    "test_rows": 314475,
+    "feature_count": 166,
+    "train_time_sec": 96.75,
+    "test_inference_time_sec": 0.143,
+    "confusion_matrix": [
+        [
+            72798,
+            927
+        ],
+        [
+            32903,
+            207847
+        ]
+    ],
+    "full_cycle_cross_cycle_eval": {
+        "Full_Eifel->Eifel2": {
+            "binary_accuracy": 0.9280799983200247,
+            "binary_balanced_accuracy": 0.9299017097628584,
+            "binary_fault_precision": 0.9793201793721973,
+            "binary_fault_recall": 0.9265696941309044,
+            "binary_fault_f1": 0.9522149329533574,
+            "binary_roc_auc": 0.9801004556479667,
+            "multiclass_accuracy": 0.915694118511752,
+            "multiclass_balanced_accuracy": 0.9178820926930713,
+            "multiclass_macro_f1": 0.9219213396149197
+        },
+        "Full_Eifel2->Eifel": {
+            "binary_accuracy": 0.9259262001636377,
+            "binary_balanced_accuracy": 0.9293848242061926,
+            "binary_fault_precision": 0.9783918392564073,
+            "binary_fault_recall": 0.9226888267183561,
+            "binary_fault_f1": 0.9497242640900045,
+            "binary_roc_auc": 0.9794393299600197,
+            "multiclass_accuracy": 0.9078532493672308,
+            "multiclass_balanced_accuracy": 0.9102957196766504,
+            "multiclass_macro_f1": 0.9141729804464095
+        }
+    },
+    "limitations": [
+        "Fault recordings exist in only 2 simulated RDE drive cycles (Cycle_RDE_Eifel, Cycle_RDE_Eifel2).",
+        "17/18 source signals in main_df_standardized.parquet were standardized by the upstream author using all Healthy rows.",
+        "Does not support RUL prediction (requires run-to-failure labelled degradation trajectories)."
+    ]
+}

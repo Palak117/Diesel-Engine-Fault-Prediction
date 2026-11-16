@@ -1,0 +1,414 @@
+{
+    "model": "Multi-Horizon Ridge Forecaster V2 (170 causal lag & rolling features)",
+    "supported_horizons": [
+        1,
+        3,
+        5,
+        10
+    ],
+    "min_history_steps": 5,
+    "recommended_history_steps": 10,
+    "limitations": [
+        "Forecasting is reliable for short horizons (+1 to +10 steps) when >=10 consecutive historical readings are available.",
+        "Horizons >10 steps are unsupported because future driver throttle/RPM demand is exogenous in driving cycles.",
+        "Forecasting does not replace RUL estimation; dataset lacks run-to-failure continuous degradation trajectories."
+    ],
+    "horizons": {
+        "1": {
+            "horizon_steps": 1,
+            "selected_alpha": 10.0,
+            "inner_val_mean_r2": 0.9893,
+            "test_mean_r2": 0.9808,
+            "test_min_r2": 0.9247,
+            "test_mean_mae": 0.1812,
+            "test_mean_rmse": 0.3922,
+            "train_rows": 1257438,
+            "test_rows": 314145,
+            "fit_time_sec": 8.48,
+            "per_sensor": {
+                "TempEGR": {
+                    "r2": 0.9999,
+                    "mae": 0.0039,
+                    "rmse": 0.0087
+                },
+                "HPCInPrs": {
+                    "r2": 0.9247,
+                    "mae": 0.1101,
+                    "rmse": 0.3554
+                },
+                "EngRPM": {
+                    "r2": 0.9984,
+                    "mae": 0.0153,
+                    "rmse": 0.0381
+                },
+                "CACOutTemp": {
+                    "r2": 1.0,
+                    "mae": 0.0025,
+                    "rmse": 0.0044
+                },
+                "MAF": {
+                    "r2": 0.9291,
+                    "mae": 0.1275,
+                    "rmse": 0.4208
+                },
+                "EngTq": {
+                    "r2": 0.9734,
+                    "mae": 0.0604,
+                    "rmse": 0.1738
+                },
+                "O2concEx": {
+                    "r2": 0.9737,
+                    "mae": 0.0436,
+                    "rmse": 0.1069
+                },
+                "TempCoEGR": {
+                    "r2": 0.9999,
+                    "mae": 0.003,
+                    "rmse": 0.0064
+                },
+                "ExTemp": {
+                    "r2": 0.9998,
+                    "mae": 0.0058,
+                    "rmse": 0.0133
+                },
+                "InThrPos": {
+                    "r2": 0.9884,
+                    "mae": 0.0754,
+                    "rmse": 0.1244
+                },
+                "NOxconcEx": {
+                    "r2": 0.9727,
+                    "mae": 0.0802,
+                    "rmse": 0.1898
+                },
+                "PrsEGR": {
+                    "r2": 0.9986,
+                    "mae": 0.0232,
+                    "rmse": 0.0613
+                },
+                "HPCOutTemp": {
+                    "r2": 0.9997,
+                    "mae": 0.0067,
+                    "rmse": 0.0211
+                },
+                "InTemp": {
+                    "r2": 0.9997,
+                    "mae": 0.0058,
+                    "rmse": 0.0134
+                },
+                "LPTOutTemp": {
+                    "r2": 1.0,
+                    "mae": 0.0008,
+                    "rmse": 0.0015
+                },
+                "MAP": {
+                    "r2": 0.9788,
+                    "mae": 0.0697,
+                    "rmse": 0.1751
+                },
+                "EGR_position_desired": {
+                    "r2": 0.9371,
+                    "mae": 2.4461,
+                    "rmse": 4.9526
+                }
+            }
+        },
+        "3": {
+            "horizon_steps": 3,
+            "selected_alpha": 10.0,
+            "inner_val_mean_r2": 0.9582,
+            "test_mean_r2": 0.9486,
+            "test_min_r2": 0.8065,
+            "test_mean_mae": 0.4438,
+            "test_mean_rmse": 0.6464,
+            "train_rows": 1257372,
+            "test_rows": 314079,
+            "fit_time_sec": 9.06,
+            "per_sensor": {
+                "TempEGR": {
+                    "r2": 0.9983,
+                    "mae": 0.0198,
+                    "rmse": 0.0383
+                },
+                "HPCInPrs": {
+                    "r2": 0.9301,
+                    "mae": 0.149,
+                    "rmse": 0.3424
+                },
+                "EngRPM": {
+                    "r2": 0.9942,
+                    "mae": 0.0407,
+                    "rmse": 0.0732
+                },
+                "CACOutTemp": {
+                    "r2": 0.9999,
+                    "mae": 0.0057,
+                    "rmse": 0.011
+                },
+                "MAF": {
+                    "r2": 0.9254,
+                    "mae": 0.1708,
+                    "rmse": 0.4316
+                },
+                "EngTq": {
+                    "r2": 0.9447,
+                    "mae": 0.1354,
+                    "rmse": 0.2506
+                },
+                "O2concEx": {
+                    "r2": 0.8065,
+                    "mae": 0.1323,
+                    "rmse": 0.2899
+                },
+                "TempCoEGR": {
+                    "r2": 0.9987,
+                    "mae": 0.0182,
+                    "rmse": 0.0329
+                },
+                "ExTemp": {
+                    "r2": 0.9968,
+                    "mae": 0.0304,
+                    "rmse": 0.0556
+                },
+                "InThrPos": {
+                    "r2": 0.8422,
+                    "mae": 0.3405,
+                    "rmse": 0.4593
+                },
+                "NOxconcEx": {
+                    "r2": 0.907,
+                    "mae": 0.1845,
+                    "rmse": 0.3503
+                },
+                "PrsEGR": {
+                    "r2": 0.9903,
+                    "mae": 0.083,
+                    "rmse": 0.1628
+                },
+                "HPCOutTemp": {
+                    "r2": 0.9986,
+                    "mae": 0.0214,
+                    "rmse": 0.0448
+                },
+                "InTemp": {
+                    "r2": 0.9944,
+                    "mae": 0.0289,
+                    "rmse": 0.0563
+                },
+                "LPTOutTemp": {
+                    "r2": 1.0,
+                    "mae": 0.0031,
+                    "rmse": 0.0058
+                },
+                "MAP": {
+                    "r2": 0.9705,
+                    "mae": 0.1151,
+                    "rmse": 0.2064
+                },
+                "EGR_position_desired": {
+                    "r2": 0.8284,
+                    "mae": 6.0665,
+                    "rmse": 8.1773
+                }
+            }
+        },
+        "5": {
+            "horizon_steps": 5,
+            "selected_alpha": 10.0,
+            "inner_val_mean_r2": 0.9206,
+            "test_mean_r2": 0.9042,
+            "test_min_r2": 0.5848,
+            "test_mean_mae": 0.6938,
+            "test_mean_rmse": 0.9444,
+            "train_rows": 1257306,
+            "test_rows": 314013,
+            "fit_time_sec": 8.37,
+            "per_sensor": {
+                "TempEGR": {
+                    "r2": 0.9949,
+                    "mae": 0.0385,
+                    "rmse": 0.0662
+                },
+                "HPCInPrs": {
+                    "r2": 0.9334,
+                    "mae": 0.1723,
+                    "rmse": 0.3341
+                },
+                "EngRPM": {
+                    "r2": 0.9885,
+                    "mae": 0.0646,
+                    "rmse": 0.1025
+                },
+                "CACOutTemp": {
+                    "r2": 0.9996,
+                    "mae": 0.0112,
+                    "rmse": 0.0223
+                },
+                "MAF": {
+                    "r2": 0.9333,
+                    "mae": 0.2229,
+                    "rmse": 0.4082
+                },
+                "EngTq": {
+                    "r2": 0.9057,
+                    "mae": 0.2038,
+                    "rmse": 0.3272
+                },
+                "O2concEx": {
+                    "r2": 0.6949,
+                    "mae": 0.1912,
+                    "rmse": 0.3639
+                },
+                "TempCoEGR": {
+                    "r2": 0.9944,
+                    "mae": 0.0407,
+                    "rmse": 0.0675
+                },
+                "ExTemp": {
+                    "r2": 0.9881,
+                    "mae": 0.0661,
+                    "rmse": 0.1078
+                },
+                "InThrPos": {
+                    "r2": 0.5848,
+                    "mae": 0.585,
+                    "rmse": 0.745
+                },
+                "NOxconcEx": {
+                    "r2": 0.8315,
+                    "mae": 0.2717,
+                    "rmse": 0.4716
+                },
+                "PrsEGR": {
+                    "r2": 0.9715,
+                    "mae": 0.1723,
+                    "rmse": 0.2789
+                },
+                "HPCOutTemp": {
+                    "r2": 0.9966,
+                    "mae": 0.0403,
+                    "rmse": 0.0696
+                },
+                "InTemp": {
+                    "r2": 0.9825,
+                    "mae": 0.0631,
+                    "rmse": 0.0995
+                },
+                "LPTOutTemp": {
+                    "r2": 0.9998,
+                    "mae": 0.0067,
+                    "rmse": 0.0124
+                },
+                "MAP": {
+                    "r2": 0.9626,
+                    "mae": 0.1398,
+                    "rmse": 0.2323
+                },
+                "EGR_position_desired": {
+                    "r2": 0.6089,
+                    "mae": 9.5045,
+                    "rmse": 12.3462
+                }
+            }
+        },
+        "10": {
+            "horizon_steps": 10,
+            "selected_alpha": 10.0,
+            "inner_val_mean_r2": 0.8209,
+            "test_mean_r2": 0.7935,
+            "test_min_r2": 0.1029,
+            "test_mean_mae": 1.0927,
+            "test_mean_rmse": 1.4319,
+            "train_rows": 1257141,
+            "test_rows": 313848,
+            "fit_time_sec": 8.3,
+            "per_sensor": {
+                "TempEGR": {
+                    "r2": 0.977,
+                    "mae": 0.0888,
+                    "rmse": 0.1402
+                },
+                "HPCInPrs": {
+                    "r2": 0.9202,
+                    "mae": 0.2067,
+                    "rmse": 0.3657
+                },
+                "EngRPM": {
+                    "r2": 0.9704,
+                    "mae": 0.1161,
+                    "rmse": 0.1645
+                },
+                "CACOutTemp": {
+                    "r2": 0.9977,
+                    "mae": 0.0288,
+                    "rmse": 0.0565
+                },
+                "MAF": {
+                    "r2": 0.8589,
+                    "mae": 0.4105,
+                    "rmse": 0.5937
+                },
+                "EngTq": {
+                    "r2": 0.7695,
+                    "mae": 0.3617,
+                    "rmse": 0.5115
+                },
+                "O2concEx": {
+                    "r2": 0.5336,
+                    "mae": 0.2816,
+                    "rmse": 0.4499
+                },
+                "TempCoEGR": {
+                    "r2": 0.9651,
+                    "mae": 0.1068,
+                    "rmse": 0.1682
+                },
+                "ExTemp": {
+                    "r2": 0.9364,
+                    "mae": 0.1738,
+                    "rmse": 0.2489
+                },
+                "InThrPos": {
+                    "r2": 0.1029,
+                    "mae": 0.903,
+                    "rmse": 1.0951
+                },
+                "NOxconcEx": {
+                    "r2": 0.6403,
+                    "mae": 0.4335,
+                    "rmse": 0.6891
+                },
+                "PrsEGR": {
+                    "r2": 0.8697,
+                    "mae": 0.4224,
+                    "rmse": 0.5967
+                },
+                "HPCOutTemp": {
+                    "r2": 0.9878,
+                    "mae": 0.0875,
+                    "rmse": 0.1327
+                },
+                "InTemp": {
+                    "r2": 0.913,
+                    "mae": 0.167,
+                    "rmse": 0.2215
+                },
+                "LPTOutTemp": {
+                    "r2": 0.9986,
+                    "mae": 0.0183,
+                    "rmse": 0.0317
+                },
+                "MAP": {
+                    "r2": 0.9331,
+                    "mae": 0.1952,
+                    "rmse": 0.3108
+                },
+                "EGR_position_desired": {
+                    "r2": 0.1155,
+                    "mae": 14.5739,
+                    "rmse": 18.5653
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "model": "HistGradientBoostingClassifier",
+    "test_accuracy": 0.5085714285714286,
+    "balanced_accuracy": 0.6724392195886667,
+    "fault_precision": 0.984238434403577,
+    "fault_recall": 0.3639086188992731,
+    "fault_f1": 0.531355757450783,
+    "training_sample_rows": 300000,
+    "test_rows": 314475,
+    "feature_count": 107,
+    "training_sampling": "150000 rows per binary class from training partition",
+    "split": "Existing chronological 80/20 split within each recording",
+    "confusion_matrix": [
+        [
+            72322,
+            1403
+        ],
+        [
+            153139,
+            87611
+        ]
+    ],
+    "limitations": [
+        "Test samples are later portions of existing recordings.",
+        "Generalization to unseen experiments is not established.",
+        "Dataset represents simulated automotive diesel-engine data."
+    ]
+}

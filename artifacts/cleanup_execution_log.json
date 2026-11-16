@@ -1,0 +1,374 @@
+{
+  "backup_dir": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup",
+  "zip_backup": "C:\\Users\\PALAK\\Desktop\\AutoGuard_AI\\artifacts\\cleanup_backup_20261116.zip",
+  "total_files_deleted": 50,
+  "total_dirs_deleted": 11,
+  "total_bytes_freed": 784321,
+  "deleted_files": [
+    ".pytest_cache\\.gitignore",
+    ".pytest_cache\\CACHEDIR.TAG",
+    ".pytest_cache\\README.md",
+    ".pytest_cache\\v\\cache\\lastfailed",
+    ".pytest_cache\\v\\cache\\nodeids",
+    ".vite\\deps\\_metadata.json",
+    ".vite\\deps\\package.json",
+    "backend\\__pycache__\\__init__.cpython-310.pyc",
+    "backend\\__pycache__\\config.cpython-310.pyc",
+    "backend\\__pycache__\\database.cpython-310.pyc",
+    "backend\\__pycache__\\main.cpython-310.pyc",
+    "backend\\__pycache__\\schemas.cpython-310.pyc",
+    "backend\\autoguard.db",
+    "backend\\services\\__pycache__\\__init__.cpython-310.pyc",
+    "backend\\services\\__pycache__\\maintenance_engine.cpython-310.pyc",
+    "backend\\services\\__pycache__\\model_service.cpython-310.pyc",
+    "backend\\services\\__pycache__\\physical_units.cpython-310.pyc",
+    "backend\\services\\__pycache__\\sensor_diagnostics.cpython-310.pyc",
+    "backend.db",
+    "catboost_info\\catboost_training.json",
+    "catboost_info\\learn\\events.out.tfevents",
+    "catboost_info\\learn_error.tsv",
+    "catboost_info\\time_left.tsv",
+    "data\\test_tmp.db",
+    "scratch\\__pycache__\\test_4_cases.cpython-310-pytest-9.2.0.pyc",
+    "scratch\\__pycache__\\test_api_client.cpython-310-pytest-9.2.0.pyc",
+    "scratch\\__pycache__\\test_decoupling.cpython-310-pytest-9.2.0.pyc",
+    "scratch\\__pycache__\\test_decoupling_math.cpython-310-pytest-9.2.0.pyc",
+    "scratch\\__pycache__\\test_diagnose_cases.cpython-310-pytest-9.2.0.pyc",
+    "scratch\\__pycache__\\test_healthy_parquet.cpython-310-pytest-9.2.0.pyc",
+    "scratch\\__pycache__\\test_physical_conversion.cpython-310.pyc",
+    "scratch\\test.db",
+    "src\\classification\\__pycache__\\pipeline_v2.cpython-310.pyc",
+    "src\\forecasting\\__pycache__\\__init__.cpython-310.pyc",
+    "src\\forecasting\\__pycache__\\forecaster_v2.cpython-310.pyc",
+    "src\\preprocessing\\__pycache__\\feature_engineering_v2.cpython-310.pyc",
+    "src\\preprocessing\\__pycache__\\physics_residuals_v2.cpython-310.pyc",
+    "temp_test.db",
+    "tests\\__pycache__\\test_audit_fixes_regression.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_backend_api.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_backend_api.cpython-310.pyc",
+    "tests\\__pycache__\\test_controlled_fault_scenarios.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_final_master_verification.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_forecast_deletion_endpoints.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_input_modes.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_physical_mode_parity.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_physical_mode_parity.cpython-310.pyc",
+    "tests\\__pycache__\\test_priority_bug_fixes.cpython-310-pytest-9.2.0.pyc",
+    "tests\\__pycache__\\test_priority_bug_fixes.cpython-310.pyc",
+    "tmp_test\\test.db"
+  ],
+  "deleted_dirs": [
+    "src\\classification\\__pycache__",
+    "backend\\services\\__pycache__",
+    "src\\preprocessing\\__pycache__",
+    "src\\forecasting\\__pycache__",
+    "backend\\__pycache__",
+    "tests\\__pycache__",
+    "scratch\\__pycache__",
+    "catboost_info",
+    "tmp_test",
+    ".vite",
+    ".pytest_cache"
+  ],
+  "manifest": [
+    {
+      "rel_path": ".pytest_cache\\.gitignore",
+      "original_size": 37,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\.pytest_cache\\.gitignore",
+      "verified": true
+    },
+    {
+      "rel_path": ".pytest_cache\\CACHEDIR.TAG",
+      "original_size": 191,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\.pytest_cache\\CACHEDIR.TAG",
+      "verified": true
+    },
+    {
+      "rel_path": ".pytest_cache\\README.md",
+      "original_size": 302,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\.pytest_cache\\README.md",
+      "verified": true
+    },
+    {
+      "rel_path": ".pytest_cache\\v\\cache\\lastfailed",
+      "original_size": 104,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\.pytest_cache\\v\\cache\\lastfailed",
+      "verified": true
+    },
+    {
+      "rel_path": ".pytest_cache\\v\\cache\\nodeids",
+      "original_size": 5368,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\.pytest_cache\\v\\cache\\nodeids",
+      "verified": true
+    },
+    {
+      "rel_path": ".vite\\deps\\_metadata.json",
+      "original_size": 146,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\.vite\\deps\\_metadata.json",
+      "verified": true
+    },
+    {
+      "rel_path": ".vite\\deps\\package.json",
+      "original_size": 23,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\.vite\\deps\\package.json",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\__pycache__\\__init__.cpython-310.pyc",
+      "original_size": 192,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\__pycache__\\__init__.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\__pycache__\\config.cpython-310.pyc",
+      "original_size": 1559,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\__pycache__\\config.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\__pycache__\\database.cpython-310.pyc",
+      "original_size": 56170,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\__pycache__\\database.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\__pycache__\\main.cpython-310.pyc",
+      "original_size": 34894,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\__pycache__\\main.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\__pycache__\\schemas.cpython-310.pyc",
+      "original_size": 10834,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\__pycache__\\schemas.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\autoguard.db",
+      "original_size": 0,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\autoguard.db",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\services\\__pycache__\\__init__.cpython-310.pyc",
+      "original_size": 202,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\services\\__pycache__\\__init__.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\services\\__pycache__\\maintenance_engine.cpython-310.pyc",
+      "original_size": 20538,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\services\\__pycache__\\maintenance_engine.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\services\\__pycache__\\model_service.cpython-310.pyc",
+      "original_size": 34150,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\services\\__pycache__\\model_service.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\services\\__pycache__\\physical_units.cpython-310.pyc",
+      "original_size": 17143,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\services\\__pycache__\\physical_units.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend\\services\\__pycache__\\sensor_diagnostics.cpython-310.pyc",
+      "original_size": 30354,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend\\services\\__pycache__\\sensor_diagnostics.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "backend.db",
+      "original_size": 0,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\backend.db",
+      "verified": true
+    },
+    {
+      "rel_path": "catboost_info\\catboost_training.json",
+      "original_size": 24288,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\catboost_info\\catboost_training.json",
+      "verified": true
+    },
+    {
+      "rel_path": "catboost_info\\learn\\events.out.tfevents",
+      "original_size": 13620,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\catboost_info\\learn\\events.out.tfevents",
+      "verified": true
+    },
+    {
+      "rel_path": "catboost_info\\learn_error.tsv",
+      "original_size": 4128,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\catboost_info\\learn_error.tsv",
+      "verified": true
+    },
+    {
+      "rel_path": "catboost_info\\time_left.tsv",
+      "original_size": 3667,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\catboost_info\\time_left.tsv",
+      "verified": true
+    },
+    {
+      "rel_path": "data\\test_tmp.db",
+      "original_size": 65536,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\data\\test_tmp.db",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\__pycache__\\test_4_cases.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 2905,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\__pycache__\\test_4_cases.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\__pycache__\\test_api_client.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 1043,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\__pycache__\\test_api_client.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\__pycache__\\test_decoupling.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 2026,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\__pycache__\\test_decoupling.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\__pycache__\\test_decoupling_math.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 2358,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\__pycache__\\test_decoupling_math.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\__pycache__\\test_diagnose_cases.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 4991,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\__pycache__\\test_diagnose_cases.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\__pycache__\\test_healthy_parquet.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 943,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\__pycache__\\test_healthy_parquet.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\__pycache__\\test_physical_conversion.cpython-310.pyc",
+      "original_size": 2332,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\__pycache__\\test_physical_conversion.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "scratch\\test.db",
+      "original_size": 77824,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\scratch\\test.db",
+      "verified": true
+    },
+    {
+      "rel_path": "src\\classification\\__pycache__\\pipeline_v2.cpython-310.pyc",
+      "original_size": 6889,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\src\\classification\\__pycache__\\pipeline_v2.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "src\\forecasting\\__pycache__\\__init__.cpython-310.pyc",
+      "original_size": 204,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\src\\forecasting\\__pycache__\\__init__.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "src\\forecasting\\__pycache__\\forecaster_v2.cpython-310.pyc",
+      "original_size": 5608,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\src\\forecasting\\__pycache__\\forecaster_v2.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "src\\preprocessing\\__pycache__\\feature_engineering_v2.cpython-310.pyc",
+      "original_size": 5064,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\src\\preprocessing\\__pycache__\\feature_engineering_v2.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "src\\preprocessing\\__pycache__\\physics_residuals_v2.cpython-310.pyc",
+      "original_size": 8298,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\src\\preprocessing\\__pycache__\\physics_residuals_v2.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "temp_test.db",
+      "original_size": 65536,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\temp_test.db",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_audit_fixes_regression.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 16798,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_audit_fixes_regression.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_backend_api.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 57830,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_backend_api.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_backend_api.cpython-310.pyc",
+      "original_size": 22830,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_backend_api.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_controlled_fault_scenarios.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 14799,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_controlled_fault_scenarios.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_final_master_verification.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 24491,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_final_master_verification.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_forecast_deletion_endpoints.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 6132,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_forecast_deletion_endpoints.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_input_modes.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 13324,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_input_modes.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_physical_mode_parity.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 15450,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_physical_mode_parity.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_physical_mode_parity.cpython-310.pyc",
+      "original_size": 8413,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_physical_mode_parity.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_priority_bug_fixes.cpython-310-pytest-9.2.0.pyc",
+      "original_size": 23584,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_priority_bug_fixes.cpython-310-pytest-9.2.0.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tests\\__pycache__\\test_priority_bug_fixes.cpython-310.pyc",
+      "original_size": 13859,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tests\\__pycache__\\test_priority_bug_fixes.cpython-310.pyc",
+      "verified": true
+    },
+    {
+      "rel_path": "tmp_test\\test.db",
+      "original_size": 57344,
+      "backup_path": "C:\\Users\\PALAK\\.gemini\\antigravity\\brain\\de7c49ae-676a-429e-a86b-60b4ae711e3a\\cleanup_backup\\tmp_test\\test.db",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+AUTOGUARD AI - PREPROCESSING REPORT V2
+============================================================
+Source dataset: main_df_standardized.parquet (preserved unchanged)
+Original shape: (1572243, 21)
+Prepared v2 shape: (1572243, 23)
+Dropped duplicate column: ['ExPrs'] (identical to PrsEGR)
+Unique base signals: 17
+Subnormal float32 values cleaned in EGR_position_desired (<1e-6 -> 0): 200499
+Exact duplicate rows (preserved in time-series): 136
+Cross-split identical signal vectors: 0
+Recordings: 33 (min EngRPM lag-1 autocorr: 0.996485)
+Training rows: 1257768
+Testing rows: 314475
+Missing values in unique signals: 0
+
+Known upstream dataset limitation:
+- 17/18 signals in main_df_standardized.parquet were globally z-scored using all Healthy rows
+  (including Healthy test rows), while EGR_position_desired remained unscaled [0, 75].
+- Only 2 drive cycles (Cycle_RDE_Eifel, Cycle_RDE_Eifel2) contain fault recordings;
+  the other 13 drive cycles are Healthy only.
+
+Training class distribution:
+fault_type
+Healthy           294840
+MAFLowDrift_80    106992
+MAFLowDrift_90    106992
+MAPLowDrift_70    106992
+MAPLowDrift_80    106992
+EGVClog_20        106992
+EGVClog_10        106992
+MAFLowDrift_70    106992
+MAPLowDrift_90    106992
+EGVClog_30        106992
+
+Testing class distribution:
+fault_type
+Healthy           73725
+MAFLowDrift_80    26750
+MAFLowDrift_90    26750
+MAPLowDrift_70    26750
+MAPLowDrift_80    26750
+EGVClog_20        26750
+EGVClog_10        26750
+MAFLowDrift_70    26750
+MAPLowDrift_90    26750
+EGVClog_30        26750

@@ -1,0 +1,65 @@
+# =====================================================================
+# AutoGuard AI V2 — Official .gitignore
+# Machine Learning-Based Diesel Engine Fault Prediction and Predictive Maintenance
+# =====================================================================
+
+# 1. Python Caches, Bytecode and Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+ENV/
+
+# 2. Node.js & Frontend Build Outputs
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 3. Large Datasets (>100 MB Limit)
+# Raw feature matrices and parquet splits (>1.7 GB total preserved locally)
+*.parquet
+data/processed/*.parquet
+data/*.parquet
+
+# 4. Database Files & Local Backups
+# SQLite databases excluded per user authorization; preserved locally
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/*.db
+data/autoguard_v2.db
+data/autoguard_v2_backup_*.db
+
+# 5. Local Cleanup Archives & Temporary Files
+artifacts/cleanup_backup_*.zip
+cleanup_backup/
+*.tmp
+*.log
+
+# 6. Operating System & Editor Metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 7. Secrets and Environment Configs
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,590 @@
+{
+  "1": {
+    "horizon": 1,
+    "mean_r2_5_steps": 0.9815,
+    "mean_r2_10_steps": 0.9829,
+    "mean_r2_delta": -0.0015,
+    "mean_mae_5_steps": 0.1904,
+    "mean_mae_10_steps": 0.1522,
+    "mean_mae_delta": 0.0383,
+    "per_sensor": {
+      "TempEGR": {
+        "r2_5_steps": 0.9998,
+        "r2_10_steps": 0.9999,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.007,
+        "mae_10_steps": 0.0035,
+        "mae_delta": 0.0036
+      },
+      "HPCInPrs": {
+        "r2_5_steps": 0.9351,
+        "r2_10_steps": 0.9376,
+        "r2_delta": -0.0025,
+        "mae_5_steps": 0.0963,
+        "mae_10_steps": 0.0899,
+        "mae_delta": 0.0064
+      },
+      "EngRPM": {
+        "r2_5_steps": 0.9991,
+        "r2_10_steps": 0.9991,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0176,
+        "mae_10_steps": 0.0151,
+        "mae_delta": 0.0025
+      },
+      "CACOutTemp": {
+        "r2_5_steps": 1.0,
+        "r2_10_steps": 1.0,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0036,
+        "mae_10_steps": 0.0022,
+        "mae_delta": 0.0015
+      },
+      "MAF": {
+        "r2_5_steps": 0.9518,
+        "r2_10_steps": 0.952,
+        "r2_delta": -0.0002,
+        "mae_5_steps": 0.1106,
+        "mae_10_steps": 0.1021,
+        "mae_delta": 0.0085
+      },
+      "EngTq": {
+        "r2_5_steps": 0.9806,
+        "r2_10_steps": 0.9809,
+        "r2_delta": -0.0003,
+        "mae_5_steps": 0.0491,
+        "mae_10_steps": 0.0512,
+        "mae_delta": -0.0021
+      },
+      "O2concEx": {
+        "r2_5_steps": 0.9876,
+        "r2_10_steps": 0.9884,
+        "r2_delta": -0.0008,
+        "mae_5_steps": 0.0363,
+        "mae_10_steps": 0.0342,
+        "mae_delta": 0.0021
+      },
+      "TempCoEGR": {
+        "r2_5_steps": 0.9999,
+        "r2_10_steps": 0.9999,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0044,
+        "mae_10_steps": 0.0032,
+        "mae_delta": 0.0013
+      },
+      "ExTemp": {
+        "r2_5_steps": 0.9999,
+        "r2_10_steps": 0.9999,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0052,
+        "mae_10_steps": 0.0044,
+        "mae_delta": 0.0009
+      },
+      "InThrPos": {
+        "r2_5_steps": 0.9889,
+        "r2_10_steps": 0.9895,
+        "r2_delta": -0.0006,
+        "mae_5_steps": 0.068,
+        "mae_10_steps": 0.0677,
+        "mae_delta": 0.0003
+      },
+      "NOxconcEx": {
+        "r2_5_steps": 0.9267,
+        "r2_10_steps": 0.929,
+        "r2_delta": -0.0023,
+        "mae_5_steps": 0.0905,
+        "mae_10_steps": 0.0764,
+        "mae_delta": 0.0141
+      },
+      "PrsEGR": {
+        "r2_5_steps": 0.9989,
+        "r2_10_steps": 0.9989,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0234,
+        "mae_10_steps": 0.0196,
+        "mae_delta": 0.0038
+      },
+      "HPCOutTemp": {
+        "r2_5_steps": 0.9997,
+        "r2_10_steps": 0.9998,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0088,
+        "mae_10_steps": 0.0056,
+        "mae_delta": 0.0031
+      },
+      "InTemp": {
+        "r2_5_steps": 0.9997,
+        "r2_10_steps": 0.9998,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0071,
+        "mae_10_steps": 0.0052,
+        "mae_delta": 0.0019
+      },
+      "LPTOutTemp": {
+        "r2_5_steps": 1.0,
+        "r2_10_steps": 1.0,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0026,
+        "mae_10_steps": 0.0007,
+        "mae_delta": 0.0019
+      },
+      "MAP": {
+        "r2_5_steps": 0.9812,
+        "r2_10_steps": 0.9823,
+        "r2_delta": -0.0011,
+        "mae_5_steps": 0.0714,
+        "mae_10_steps": 0.06,
+        "mae_delta": 0.0114
+      },
+      "EGR_position_desired": {
+        "r2_5_steps": 0.9362,
+        "r2_10_steps": 0.9527,
+        "r2_delta": -0.0165,
+        "mae_5_steps": 2.6355,
+        "mae_10_steps": 2.0457,
+        "mae_delta": 0.5898
+      }
+    }
+  },
+  "3": {
+    "horizon": 3,
+    "mean_r2_5_steps": 0.9576,
+    "mean_r2_10_steps": 0.9599,
+    "mean_r2_delta": -0.0023,
+    "mean_mae_5_steps": 0.4297,
+    "mean_mae_10_steps": 0.3933,
+    "mean_mae_delta": 0.0364,
+    "per_sensor": {
+      "TempEGR": {
+        "r2_5_steps": 0.999,
+        "r2_10_steps": 0.9991,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0158,
+        "mae_10_steps": 0.015,
+        "mae_delta": 0.0008
+      },
+      "HPCInPrs": {
+        "r2_5_steps": 0.9498,
+        "r2_10_steps": 0.9507,
+        "r2_delta": -0.0009,
+        "mae_5_steps": 0.1237,
+        "mae_10_steps": 0.1186,
+        "mae_delta": 0.0051
+      },
+      "EngRPM": {
+        "r2_5_steps": 0.9944,
+        "r2_10_steps": 0.9956,
+        "r2_delta": -0.0011,
+        "mae_5_steps": 0.0513,
+        "mae_10_steps": 0.0427,
+        "mae_delta": 0.0086
+      },
+      "CACOutTemp": {
+        "r2_5_steps": 0.9999,
+        "r2_10_steps": 0.9999,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0073,
+        "mae_10_steps": 0.0051,
+        "mae_delta": 0.0022
+      },
+      "MAF": {
+        "r2_5_steps": 0.9415,
+        "r2_10_steps": 0.942,
+        "r2_delta": -0.0005,
+        "mae_5_steps": 0.1402,
+        "mae_10_steps": 0.142,
+        "mae_delta": -0.0018
+      },
+      "EngTq": {
+        "r2_5_steps": 0.9511,
+        "r2_10_steps": 0.9512,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.1112,
+        "mae_10_steps": 0.1153,
+        "mae_delta": -0.0042
+      },
+      "O2concEx": {
+        "r2_5_steps": 0.8943,
+        "r2_10_steps": 0.8953,
+        "r2_delta": -0.001,
+        "mae_5_steps": 0.1092,
+        "mae_10_steps": 0.1086,
+        "mae_delta": 0.0005
+      },
+      "TempCoEGR": {
+        "r2_5_steps": 0.9987,
+        "r2_10_steps": 0.9987,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0167,
+        "mae_10_steps": 0.0161,
+        "mae_delta": 0.0007
+      },
+      "ExTemp": {
+        "r2_5_steps": 0.9983,
+        "r2_10_steps": 0.9983,
+        "r2_delta": 0.0,
+        "mae_5_steps": 0.0231,
+        "mae_10_steps": 0.0223,
+        "mae_delta": 0.0009
+      },
+      "InThrPos": {
+        "r2_5_steps": 0.8692,
+        "r2_10_steps": 0.8746,
+        "r2_delta": -0.0054,
+        "mae_5_steps": 0.2999,
+        "mae_10_steps": 0.295,
+        "mae_delta": 0.0049
+      },
+      "NOxconcEx": {
+        "r2_5_steps": 0.9313,
+        "r2_10_steps": 0.931,
+        "r2_delta": 0.0002,
+        "mae_5_steps": 0.1527,
+        "mae_10_steps": 0.1463,
+        "mae_delta": 0.0064
+      },
+      "PrsEGR": {
+        "r2_5_steps": 0.9945,
+        "r2_10_steps": 0.9945,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0612,
+        "mae_10_steps": 0.061,
+        "mae_delta": 0.0002
+      },
+      "HPCOutTemp": {
+        "r2_5_steps": 0.9989,
+        "r2_10_steps": 0.999,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0213,
+        "mae_10_steps": 0.019,
+        "mae_delta": 0.0023
+      },
+      "InTemp": {
+        "r2_5_steps": 0.9963,
+        "r2_10_steps": 0.9965,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0259,
+        "mae_10_steps": 0.0253,
+        "mae_delta": 0.0007
+      },
+      "LPTOutTemp": {
+        "r2_5_steps": 1.0,
+        "r2_10_steps": 1.0,
+        "r2_delta": -0.0,
+        "mae_5_steps": 0.0038,
+        "mae_10_steps": 0.0028,
+        "mae_delta": 0.0011
+      },
+      "MAP": {
+        "r2_5_steps": 0.977,
+        "r2_10_steps": 0.9776,
+        "r2_delta": -0.0007,
+        "mae_5_steps": 0.1049,
+        "mae_10_steps": 0.0972,
+        "mae_delta": 0.0077
+      },
+      "EGR_position_desired": {
+        "r2_5_steps": 0.7852,
+        "r2_10_steps": 0.8147,
+        "r2_delta": -0.0295,
+        "mae_5_steps": 6.0362,
+        "mae_10_steps": 5.4534,
+        "mae_delta": 0.5828
+      }
+    }
+  },
+  "5": {
+    "horizon": 5,
+    "mean_r2_5_steps": 0.9167,
+    "mean_r2_10_steps": 0.9247,
+    "mean_r2_delta": -0.0079,
+    "mean_mae_5_steps": 0.6776,
+    "mean_mae_10_steps": 0.5962,
+    "mean_mae_delta": 0.0815,
+    "per_sensor": {
+      "TempEGR": {
+        "r2_5_steps": 0.9943,
+        "r2_10_steps": 0.9973,
+        "r2_delta": -0.003,
+        "mae_5_steps": 0.0488,
+        "mae_10_steps": 0.0296,
+        "mae_delta": 0.0192
+      },
+      "HPCInPrs": {
+        "r2_5_steps": 0.9502,
+        "r2_10_steps": 0.9512,
+        "r2_delta": -0.001,
+        "mae_5_steps": 0.1481,
+        "mae_10_steps": 0.1416,
+        "mae_delta": 0.0065
+      },
+      "EngRPM": {
+        "r2_5_steps": 0.9814,
+        "r2_10_steps": 0.9847,
+        "r2_delta": -0.0033,
+        "mae_5_steps": 0.0885,
+        "mae_10_steps": 0.0719,
+        "mae_delta": 0.0166
+      },
+      "CACOutTemp": {
+        "r2_5_steps": 0.9995,
+        "r2_10_steps": 0.9997,
+        "r2_delta": -0.0003,
+        "mae_5_steps": 0.0182,
+        "mae_10_steps": 0.0097,
+        "mae_delta": 0.0085
+      },
+      "MAF": {
+        "r2_5_steps": 0.9416,
+        "r2_10_steps": 0.9445,
+        "r2_delta": -0.0028,
+        "mae_5_steps": 0.1894,
+        "mae_10_steps": 0.1844,
+        "mae_delta": 0.005
+      },
+      "EngTq": {
+        "r2_5_steps": 0.9184,
+        "r2_10_steps": 0.9209,
+        "r2_delta": -0.0025,
+        "mae_5_steps": 0.1705,
+        "mae_10_steps": 0.1713,
+        "mae_delta": -0.0008
+      },
+      "O2concEx": {
+        "r2_5_steps": 0.7906,
+        "r2_10_steps": 0.8062,
+        "r2_delta": -0.0156,
+        "mae_5_steps": 0.1837,
+        "mae_10_steps": 0.1727,
+        "mae_delta": 0.011
+      },
+      "TempCoEGR": {
+        "r2_5_steps": 0.9929,
+        "r2_10_steps": 0.9955,
+        "r2_delta": -0.0026,
+        "mae_5_steps": 0.0459,
+        "mae_10_steps": 0.0333,
+        "mae_delta": 0.0126
+      },
+      "ExTemp": {
+        "r2_5_steps": 0.993,
+        "r2_10_steps": 0.9933,
+        "r2_delta": -0.0003,
+        "mae_5_steps": 0.0512,
+        "mae_10_steps": 0.0494,
+        "mae_delta": 0.0018
+      },
+      "InThrPos": {
+        "r2_5_steps": 0.6605,
+        "r2_10_steps": 0.663,
+        "r2_delta": -0.0025,
+        "mae_5_steps": 0.5034,
+        "mae_10_steps": 0.5056,
+        "mae_delta": -0.0023
+      },
+      "NOxconcEx": {
+        "r2_5_steps": 0.8716,
+        "r2_10_steps": 0.8783,
+        "r2_delta": -0.0067,
+        "mae_5_steps": 0.2362,
+        "mae_10_steps": 0.2171,
+        "mae_delta": 0.0191
+      },
+      "PrsEGR": {
+        "r2_5_steps": 0.9627,
+        "r2_10_steps": 0.9836,
+        "r2_delta": -0.0209,
+        "mae_5_steps": 0.2122,
+        "mae_10_steps": 0.1291,
+        "mae_delta": 0.0831
+      },
+      "HPCOutTemp": {
+        "r2_5_steps": 0.9969,
+        "r2_10_steps": 0.9975,
+        "r2_delta": -0.0006,
+        "mae_5_steps": 0.0457,
+        "mae_10_steps": 0.0356,
+        "mae_delta": 0.01
+      },
+      "InTemp": {
+        "r2_5_steps": 0.9873,
+        "r2_10_steps": 0.9898,
+        "r2_delta": -0.0025,
+        "mae_5_steps": 0.062,
+        "mae_10_steps": 0.053,
+        "mae_delta": 0.009
+      },
+      "LPTOutTemp": {
+        "r2_5_steps": 0.9996,
+        "r2_10_steps": 0.9999,
+        "r2_delta": -0.0003,
+        "mae_5_steps": 0.0119,
+        "mae_10_steps": 0.0056,
+        "mae_delta": 0.0063
+      },
+      "MAP": {
+        "r2_5_steps": 0.9698,
+        "r2_10_steps": 0.9705,
+        "r2_delta": -0.0007,
+        "mae_5_steps": 0.1226,
+        "mae_10_steps": 0.1197,
+        "mae_delta": 0.0029
+      },
+      "EGR_position_desired": {
+        "r2_5_steps": 0.5742,
+        "r2_10_steps": 0.6434,
+        "r2_delta": -0.0692,
+        "mae_5_steps": 9.3816,
+        "mae_10_steps": 8.205,
+        "mae_delta": 1.1766
+      }
+    }
+  },
+  "10": {
+    "horizon": 10,
+    "mean_r2_5_steps": 0.8292,
+    "mean_r2_10_steps": 0.835,
+    "mean_r2_delta": -0.0058,
+    "mean_mae_5_steps": 0.9951,
+    "mean_mae_10_steps": 0.9248,
+    "mean_mae_delta": 0.0703,
+    "per_sensor": {
+      "TempEGR": {
+        "r2_5_steps": 0.983,
+        "r2_10_steps": 0.9854,
+        "r2_delta": -0.0024,
+        "mae_5_steps": 0.085,
+        "mae_10_steps": 0.0771,
+        "mae_delta": 0.0079
+      },
+      "HPCInPrs": {
+        "r2_5_steps": 0.9609,
+        "r2_10_steps": 0.9627,
+        "r2_delta": -0.0018,
+        "mae_5_steps": 0.1607,
+        "mae_10_steps": 0.1508,
+        "mae_delta": 0.0099
+      },
+      "EngRPM": {
+        "r2_5_steps": 0.9621,
+        "r2_10_steps": 0.965,
+        "r2_delta": -0.0029,
+        "mae_5_steps": 0.1407,
+        "mae_10_steps": 0.1274,
+        "mae_delta": 0.0133
+      },
+      "CACOutTemp": {
+        "r2_5_steps": 0.9986,
+        "r2_10_steps": 0.9987,
+        "r2_delta": -0.0001,
+        "mae_5_steps": 0.0276,
+        "mae_10_steps": 0.0229,
+        "mae_delta": 0.0047
+      },
+      "MAF": {
+        "r2_5_steps": 0.9046,
+        "r2_10_steps": 0.9046,
+        "r2_delta": 0.0,
+        "mae_5_steps": 0.3059,
+        "mae_10_steps": 0.3063,
+        "mae_delta": -0.0004
+      },
+      "EngTq": {
+        "r2_5_steps": 0.8105,
+        "r2_10_steps": 0.8147,
+        "r2_delta": -0.0042,
+        "mae_5_steps": 0.3209,
+        "mae_10_steps": 0.3221,
+        "mae_delta": -0.0012
+      },
+      "O2concEx": {
+        "r2_5_steps": 0.5794,
+        "r2_10_steps": 0.5965,
+        "r2_delta": -0.0171,
+        "mae_5_steps": 0.3054,
+        "mae_10_steps": 0.2952,
+        "mae_delta": 0.0101
+      },
+      "TempCoEGR": {
+        "r2_5_steps": 0.9759,
+        "r2_10_steps": 0.9777,
+        "r2_delta": -0.0019,
+        "mae_5_steps": 0.089,
+        "mae_10_steps": 0.0856,
+        "mae_delta": 0.0035
+      },
+      "ExTemp": {
+        "r2_5_steps": 0.96,
+        "r2_10_steps": 0.9629,
+        "r2_delta": -0.003,
+        "mae_5_steps": 0.1435,
+        "mae_10_steps": 0.1377,
+        "mae_delta": 0.0058
+      },
+      "InThrPos": {
+        "r2_5_steps": 0.2052,
+        "r2_10_steps": 0.1933,
+        "r2_delta": 0.0119,
+        "mae_5_steps": 0.809,
+        "mae_10_steps": 0.816,
+        "mae_delta": -0.007
+      },
+      "NOxconcEx": {
+        "r2_5_steps": 0.7659,
+        "r2_10_steps": 0.7447,
+        "r2_delta": 0.0212,
+        "mae_5_steps": 0.3263,
+        "mae_10_steps": 0.335,
+        "mae_delta": -0.0087
+      },
+      "PrsEGR": {
+        "r2_5_steps": 0.9081,
+        "r2_10_steps": 0.9166,
+        "r2_delta": -0.0085,
+        "mae_5_steps": 0.3459,
+        "mae_10_steps": 0.3313,
+        "mae_delta": 0.0146
+      },
+      "HPCOutTemp": {
+        "r2_5_steps": 0.9905,
+        "r2_10_steps": 0.9916,
+        "r2_delta": -0.0011,
+        "mae_5_steps": 0.0844,
+        "mae_10_steps": 0.0774,
+        "mae_delta": 0.007
+      },
+      "InTemp": {
+        "r2_5_steps": 0.9481,
+        "r2_10_steps": 0.9504,
+        "r2_delta": -0.0022,
+        "mae_5_steps": 0.145,
+        "mae_10_steps": 0.1396,
+        "mae_delta": 0.0054
+      },
+      "LPTOutTemp": {
+        "r2_5_steps": 0.9984,
+        "r2_10_steps": 0.9993,
+        "r2_delta": -0.0009,
+        "mae_5_steps": 0.0241,
+        "mae_10_steps": 0.0148,
+        "mae_delta": 0.0093
+      },
+      "MAP": {
+        "r2_5_steps": 0.9549,
+        "r2_10_steps": 0.9589,
+        "r2_delta": -0.004,
+        "mae_5_steps": 0.166,
+        "mae_10_steps": 0.155,
+        "mae_delta": 0.011
+      },
+      "EGR_position_desired": {
+        "r2_5_steps": 0.1902,
+        "r2_10_steps": 0.2727,
+        "r2_delta": -0.0824,
+        "mae_5_steps": 13.4372,
+        "mae_10_steps": 12.3269,
+        "mae_delta": 1.1103
+      }
+    }
+  }
+}

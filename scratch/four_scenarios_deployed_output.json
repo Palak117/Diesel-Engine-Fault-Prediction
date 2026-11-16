@@ -1,0 +1,2262 @@
+[
+  {
+    "scenario_id": "scenario_a_healthy",
+    "scenario_name": "Scenario A: Genuine Healthy Baseline",
+    "description": "All 17 sensor signals from genuine healthy test split sequence cycle (Step 14)",
+    "injected_fault": "None (Healthy Baseline)",
+    "expected_label": "Healthy",
+    "exact_inputs": {
+      "TempEGR": 2.035389,
+      "HPCInPrs": 2.385881,
+      "EngRPM": 1.695895,
+      "CACOutTemp": 1.021289,
+      "MAF": 2.599363,
+      "EngTq": 2.215086,
+      "O2concEx": -0.917346,
+      "TempCoEGR": 2.004176,
+      "ExTemp": 1.851876,
+      "InThrPos": -1.824658,
+      "NOxconcEx": 0.73297,
+      "PrsEGR": 2.37577,
+      "HPCOutTemp": 2.071422,
+      "InTemp": 0.842218,
+      "LPTOutTemp": 1.53246,
+      "MAP": 2.518808,
+      "EGR_position_desired": 26.700871
+    },
+    "single_reading_no_context": {
+      "historical_context_enabled": false,
+      "overall_condition": "Healthy",
+      "fault_probability": 0.0,
+      "binary_confidence": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "Healthy",
+      "multiclass_confidence": 1.0,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 1.0,
+        "MAFLowDrift_70": 0.0,
+        "MAFLowDrift_80": 0.0,
+        "MAFLowDrift_90": 0.0,
+        "MAPLowDrift_70": 0.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.0
+      },
+      "sensor_counts": {
+        "abnormal": 0,
+        "secondary_correlated": 0,
+        "watch": 0,
+        "normal": 10
+      },
+      "abnormal_sensors": [],
+      "secondary_correlated_sensors": [],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 63.8,
+          "derivation_explanation": "Status is Watch because TempEGR, TempCoEGR exceeded p95 tolerance without reaching p99 abnormality (RMS 2.49z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 72.0,
+          "derivation_explanation": "Status is Watch because InTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.25z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 84.1,
+          "derivation_explanation": "Status is Watch because HPCInPrs exceeded p95 tolerance without reaching p99 abnormality (RMS 1.44z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 71.5,
+          "derivation_explanation": "Status is Watch because ExTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.29z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Consistent",
+        "supporting_evidence": [
+          "Binary classifier (fault prob 0.0% < 45%) and 10-class classifier (100.0% Healthy) agree; physics residual norm (2.10) is within Healthy limits.",
+          "Elevated Watch channel(s) TempEGR, HPCInPrs, TempCoEGR, ExTemp, InTemp stayed between Healthy p95 and p99 tolerances."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Healthy ML classification is fully consistent with sensor-level physics residuals."
+      },
+      "maintenance": {
+        "priority": "Low",
+        "suspected_fault": "Healthy",
+        "what_to_inspect": "Inspect calibration/plausibility of elevated channels (ExTemp (-3.92z), TempEGR (+3.67z), InTemp (-3.26z)).",
+        "suggested_actions": [
+          "Continue normal engine operation and automated telemetry logging.",
+          "Review sensor drift trends during the next scheduled inspection interval."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "TempEGR",
+            "status": "Watch",
+            "subsystem": "EGR Valve & Cooler Subsystem",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "TempEGR cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect TempEGR connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect TempEGR harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "EGR passage or valve flow restriction reducing exhaust gas flow through the EGR loop."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace TempEGR without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "HPCInPrs",
+            "status": "Watch",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "HPCInPrs cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect HPCInPrs connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect HPCInPrs harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Secondary airflow/pressure balance shift induced by upstream MAF or downstream MAP drift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace HPCInPrs without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "TempCoEGR",
+            "status": "Watch",
+            "subsystem": "EGR Valve & Cooler Subsystem",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "TempCoEGR cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect TempCoEGR connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect TempCoEGR harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "EGR cooler fouling/clogging or upstream EGR valve flow restriction."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace TempCoEGR without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "ExTemp",
+            "status": "Watch",
+            "subsystem": "Exhaust & Emissions Monitoring",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "ExTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect ExTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect ExTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered air-fuel combustion ratio caused by MAF drift or EGR restriction."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace ExTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "InTemp",
+            "status": "Watch",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "InTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect InTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect InTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered EGR-to-fresh-air mixing thermal ratio due to EGR restriction or boost shift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace InTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 63.8,
+            "residual_rms_z": 2.489,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (TempEGR, TempCoEGR)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "TempEGR",
+              "TempCoEGR"
+            ],
+            "normal_sensors": [
+              "PrsEGR",
+              "EGR_position_desired"
+            ],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch because TempEGR, TempCoEGR exceeded p95 tolerance without reaching p99 abnormality (RMS 2.49z)."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Watch",
+            "health_score": 72.0,
+            "residual_rms_z": 2.255,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (InTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "InTemp"
+            ],
+            "normal_sensors": [
+              "MAF",
+              "InThrPos"
+            ],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Watch because InTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.25z)."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Watch",
+            "health_score": 84.1,
+            "residual_rms_z": 1.44,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (HPCInPrs)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "HPCInPrs"
+            ],
+            "normal_sensors": [
+              "MAP",
+              "HPCOutTemp",
+              "CACOutTemp",
+              "LPTOutTemp"
+            ],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Watch because HPCInPrs exceeded p95 tolerance without reaching p99 abnormality (RMS 1.44z)."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 71.5,
+            "residual_rms_z": 2.287,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (ExTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "ExTemp"
+            ],
+            "normal_sensors": [
+              "O2concEx",
+              "NOxconcEx"
+            ],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch because ExTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.29z)."
+          }
+        ]
+      }
+    },
+    "sequence_with_15_context": {
+      "historical_context_enabled": true,
+      "overall_condition": "Healthy",
+      "fault_probability": 0.0,
+      "binary_confidence": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "Healthy",
+      "multiclass_confidence": 1.0,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 1.0,
+        "MAFLowDrift_70": 0.0,
+        "MAFLowDrift_80": 0.0,
+        "MAFLowDrift_90": 0.0,
+        "MAPLowDrift_70": 0.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.0
+      },
+      "sensor_counts": {
+        "abnormal": 0,
+        "secondary_correlated": 0,
+        "watch": 0,
+        "normal": 10
+      },
+      "abnormal_sensors": [],
+      "secondary_correlated_sensors": [],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 63.8,
+          "derivation_explanation": "Status is Watch because TempEGR, TempCoEGR exceeded p95 tolerance without reaching p99 abnormality (RMS 2.49z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 72.0,
+          "derivation_explanation": "Status is Watch because InTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.25z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 84.1,
+          "derivation_explanation": "Status is Watch because HPCInPrs exceeded p95 tolerance without reaching p99 abnormality (RMS 1.44z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 71.5,
+          "derivation_explanation": "Status is Watch because ExTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.29z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Consistent",
+        "supporting_evidence": [
+          "Binary classifier (fault prob 0.0% < 45%) and 10-class classifier (100.0% Healthy) agree; physics residual norm (2.10) is within Healthy limits.",
+          "Elevated Watch channel(s) TempEGR, HPCInPrs, TempCoEGR, ExTemp, InTemp stayed between Healthy p95 and p99 tolerances."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Healthy ML classification is fully consistent with sensor-level physics residuals."
+      },
+      "maintenance": {
+        "priority": "Low",
+        "suspected_fault": "Healthy",
+        "what_to_inspect": "Inspect calibration/plausibility of elevated channels (ExTemp (-3.92z), TempEGR (+3.67z), InTemp (-3.26z)).",
+        "suggested_actions": [
+          "Continue normal engine operation and automated telemetry logging.",
+          "Review sensor drift trends during the next scheduled inspection interval."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "TempEGR",
+            "status": "Watch",
+            "subsystem": "EGR Valve & Cooler Subsystem",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "TempEGR cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect TempEGR connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect TempEGR harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "EGR passage or valve flow restriction reducing exhaust gas flow through the EGR loop."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace TempEGR without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "HPCInPrs",
+            "status": "Watch",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "HPCInPrs cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect HPCInPrs connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect HPCInPrs harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Secondary airflow/pressure balance shift induced by upstream MAF or downstream MAP drift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace HPCInPrs without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "TempCoEGR",
+            "status": "Watch",
+            "subsystem": "EGR Valve & Cooler Subsystem",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "TempCoEGR cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect TempCoEGR connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect TempCoEGR harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "EGR cooler fouling/clogging or upstream EGR valve flow restriction."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace TempCoEGR without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "ExTemp",
+            "status": "Watch",
+            "subsystem": "Exhaust & Emissions Monitoring",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "ExTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect ExTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect ExTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered air-fuel combustion ratio caused by MAF drift or EGR restriction."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace ExTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "InTemp",
+            "status": "Watch",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "InTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect InTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect InTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered EGR-to-fresh-air mixing thermal ratio due to EGR restriction or boost shift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace InTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 63.8,
+            "residual_rms_z": 2.489,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (TempEGR, TempCoEGR)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "TempEGR",
+              "TempCoEGR"
+            ],
+            "normal_sensors": [
+              "PrsEGR",
+              "EGR_position_desired"
+            ],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch because TempEGR, TempCoEGR exceeded p95 tolerance without reaching p99 abnormality (RMS 2.49z)."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Watch",
+            "health_score": 72.0,
+            "residual_rms_z": 2.255,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (InTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "InTemp"
+            ],
+            "normal_sensors": [
+              "MAF",
+              "InThrPos"
+            ],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Watch because InTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.25z)."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Watch",
+            "health_score": 84.1,
+            "residual_rms_z": 1.44,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (HPCInPrs)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "HPCInPrs"
+            ],
+            "normal_sensors": [
+              "MAP",
+              "HPCOutTemp",
+              "CACOutTemp",
+              "LPTOutTemp"
+            ],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Watch because HPCInPrs exceeded p95 tolerance without reaching p99 abnormality (RMS 1.44z)."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 71.5,
+            "residual_rms_z": 2.287,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (ExTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "ExTemp"
+            ],
+            "normal_sensors": [
+              "O2concEx",
+              "NOxconcEx"
+            ],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch because ExTemp exceeded p95 tolerance without reaching p99 abnormality (RMS 2.29z)."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "scenario_b_maf_only",
+    "scenario_name": "Scenario B: MAF-Only Drift Fault",
+    "description": "MAF injected at -2.30 z-score, remaining 16 signals nominal",
+    "injected_fault": "MAF Low Drift (-2.30 sigma)",
+    "expected_label": "MAFLowDrift",
+    "exact_inputs": {
+      "TempEGR": 2.035389,
+      "HPCInPrs": 2.385881,
+      "EngRPM": 1.695895,
+      "CACOutTemp": 1.021289,
+      "MAF": -2.3,
+      "EngTq": 2.215086,
+      "O2concEx": -0.917346,
+      "TempCoEGR": 2.004176,
+      "ExTemp": 1.851876,
+      "InThrPos": -1.824658,
+      "NOxconcEx": 0.73297,
+      "PrsEGR": 2.37577,
+      "HPCOutTemp": 2.071422,
+      "InTemp": 0.842218,
+      "LPTOutTemp": 1.53246,
+      "MAP": 2.518808,
+      "EGR_position_desired": 26.700871
+    },
+    "single_reading_no_context": {
+      "historical_context_enabled": false,
+      "overall_condition": "Faulty",
+      "fault_probability": 1.0,
+      "binary_confidence": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "MAFLowDrift_70",
+      "multiclass_confidence": 1.0,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 0.0,
+        "MAFLowDrift_70": 1.0,
+        "MAFLowDrift_80": 0.0,
+        "MAFLowDrift_90": 0.0,
+        "MAPLowDrift_70": 0.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.0
+      },
+      "sensor_counts": {
+        "abnormal": 1,
+        "secondary_correlated": 10,
+        "watch": 0,
+        "normal": 2
+      },
+      "abnormal_sensors": [
+        "MAF"
+      ],
+      "secondary_correlated_sensors": [
+        "EGR_position_desired",
+        "InThrPos",
+        "O2concEx",
+        "NOxconcEx",
+        "HPCInPrs",
+        "InTemp",
+        "TempCoEGR",
+        "HPCOutTemp",
+        "PrsEGR",
+        "MAP"
+      ],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 27.8,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 15.97z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 47.2,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAP, HPCInPrs, HPCOutTemp exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 22.6,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Consistent",
+        "supporting_evidence": [
+          "Binary screening (100.0%) and 10-class MLP (MAFLowDrift_70, 100.0%) both indicate Faulty condition.",
+          "Expected MAFLowDrift subsystem signal deviations support prediction: MAF (-24.60z)."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Sensor physics residuals in MAFLowDrift channels align directly with supervised prediction 'MAFLowDrift_70'."
+      },
+      "maintenance": {
+        "priority": "Critical",
+        "suspected_fault": "MAFLowDrift_70",
+        "what_to_inspect": "Verify Mass Air Flow (MAF) reading against reference airflow / wiring and inspect intake tract.",
+        "suggested_actions": [
+          "Inspect MAF sensing element for oil/dust contamination and verify harness/reference voltage before replacing sensor.",
+          "Pressure/smoke-test pre-turbo intake ducting and clamps for unmetered air leaks or tears.",
+          "Clean or replace MAF sensor only if physical testing confirms out-of-spec drift; then reset air adaptations."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "TempEGR",
+            "status": "Watch",
+            "subsystem": "EGR Valve & Cooler Subsystem",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "TempEGR cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect TempEGR connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect TempEGR harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "EGR passage or valve flow restriction reducing exhaust gas flow through the EGR loop."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace TempEGR without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAF",
+            "status": "Abnormal",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAF cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAF connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAF harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAF hot-film sensor contamination (oil/dust) or electrical low-drift.",
+              "Unmetered air leak in pre-turbo intake ducting bypassing the MAF element.",
+              "Intake air filter restriction altering flow profile."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAF without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "ExTemp",
+            "status": "Watch",
+            "subsystem": "Exhaust & Emissions Monitoring",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "ExTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect ExTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect ExTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered air-fuel combustion ratio caused by MAF drift or EGR restriction."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace ExTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 27.8,
+            "residual_rms_z": 6.354,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (TempEGR)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "TempEGR"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 15.966,
+            "priority": "High",
+            "suspected_issue": "Intake Metering Deviation / Unmetered Air Ingress (Abnormal: MAF)",
+            "abnormal_sensors": [
+              "MAF"
+            ],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 15.97z)."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Watch",
+            "health_score": 47.2,
+            "residual_rms_z": 4.001,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 4.00z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [
+              "CACOutTemp",
+              "LPTOutTemp"
+            ],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAP, HPCInPrs, HPCOutTemp exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 22.6,
+            "residual_rms_z": 7.764,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (ExTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "ExTemp"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          }
+        ]
+      }
+    },
+    "sequence_with_15_context": {
+      "historical_context_enabled": true,
+      "overall_condition": "Faulty",
+      "fault_probability": 1.0,
+      "binary_confidence": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "MAFLowDrift_80",
+      "multiclass_confidence": 0.91863,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 0.0,
+        "MAFLowDrift_70": 0.0,
+        "MAFLowDrift_80": 0.91863,
+        "MAFLowDrift_90": 0.08137,
+        "MAPLowDrift_70": 0.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.0
+      },
+      "sensor_counts": {
+        "abnormal": 1,
+        "secondary_correlated": 10,
+        "watch": 0,
+        "normal": 2
+      },
+      "abnormal_sensors": [
+        "MAF"
+      ],
+      "secondary_correlated_sensors": [
+        "EGR_position_desired",
+        "InThrPos",
+        "O2concEx",
+        "NOxconcEx",
+        "HPCInPrs",
+        "InTemp",
+        "TempCoEGR",
+        "HPCOutTemp",
+        "PrsEGR",
+        "MAP"
+      ],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 27.8,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 15.97z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 47.2,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAP, HPCInPrs, HPCOutTemp exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 22.6,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Consistent",
+        "supporting_evidence": [
+          "Binary screening (100.0%) and 10-class MLP (MAFLowDrift_80, 91.9%) both indicate Faulty condition.",
+          "Expected MAFLowDrift subsystem signal deviations support prediction: MAF (-24.60z)."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Sensor physics residuals in MAFLowDrift channels align directly with supervised prediction 'MAFLowDrift_80'."
+      },
+      "maintenance": {
+        "priority": "High",
+        "suspected_fault": "MAFLowDrift_80",
+        "what_to_inspect": "Inspect MAF sensor calibration, connector integrity, and intake air filtration path.",
+        "suggested_actions": [
+          "Cross-check measured MAF against speed-density airflow implied by MAP and EngRPM.",
+          "Inspect air filter restriction and clean MAF element if contaminated."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "TempEGR",
+            "status": "Watch",
+            "subsystem": "EGR Valve & Cooler Subsystem",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "TempEGR cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect TempEGR connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect TempEGR harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "EGR passage or valve flow restriction reducing exhaust gas flow through the EGR loop."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace TempEGR without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAF",
+            "status": "Abnormal",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAF cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAF connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAF harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAF hot-film sensor contamination (oil/dust) or electrical low-drift.",
+              "Unmetered air leak in pre-turbo intake ducting bypassing the MAF element.",
+              "Intake air filter restriction altering flow profile."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAF without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "ExTemp",
+            "status": "Watch",
+            "subsystem": "Exhaust & Emissions Monitoring",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "ExTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect ExTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect ExTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered air-fuel combustion ratio caused by MAF drift or EGR restriction."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace ExTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 27.8,
+            "residual_rms_z": 6.354,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (TempEGR)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "TempEGR"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 15.966,
+            "priority": "High",
+            "suspected_issue": "Intake Metering Deviation / Unmetered Air Ingress (Abnormal: MAF)",
+            "abnormal_sensors": [
+              "MAF"
+            ],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 15.97z)."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Watch",
+            "health_score": 47.2,
+            "residual_rms_z": 4.001,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 4.00z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [
+              "CACOutTemp",
+              "LPTOutTemp"
+            ],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAP, HPCInPrs, HPCOutTemp exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 22.6,
+            "residual_rms_z": 7.764,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (ExTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "ExTemp"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "scenario_c_map_only",
+    "scenario_name": "Scenario C: MAP-Only Drift Fault",
+    "description": "MAP injected at -2.40 z-score, remaining 16 signals nominal",
+    "injected_fault": "MAP Low Drift (-2.40 sigma)",
+    "expected_label": "MAPLowDrift",
+    "exact_inputs": {
+      "TempEGR": 2.035389,
+      "HPCInPrs": 2.385881,
+      "EngRPM": 1.695895,
+      "CACOutTemp": 1.021289,
+      "MAF": 2.599363,
+      "EngTq": 2.215086,
+      "O2concEx": -0.917346,
+      "TempCoEGR": 2.004176,
+      "ExTemp": 1.851876,
+      "InThrPos": -1.824658,
+      "NOxconcEx": 0.73297,
+      "PrsEGR": 2.37577,
+      "HPCOutTemp": 2.071422,
+      "InTemp": 0.842218,
+      "LPTOutTemp": 1.53246,
+      "MAP": -2.4,
+      "EGR_position_desired": 26.700871
+    },
+    "single_reading_no_context": {
+      "historical_context_enabled": false,
+      "overall_condition": "Faulty",
+      "fault_probability": 1.0,
+      "binary_confidence": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "MAPLowDrift_70",
+      "multiclass_confidence": 1.0,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 0.0,
+        "MAFLowDrift_70": 0.0,
+        "MAFLowDrift_80": 0.0,
+        "MAFLowDrift_90": 0.0,
+        "MAPLowDrift_70": 1.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.0
+      },
+      "sensor_counts": {
+        "abnormal": 1,
+        "secondary_correlated": 12,
+        "watch": 0,
+        "normal": 0
+      },
+      "abnormal_sensors": [
+        "MAP"
+      ],
+      "secondary_correlated_sensors": [
+        "InThrPos",
+        "PrsEGR",
+        "TempEGR",
+        "O2concEx",
+        "EGR_position_desired",
+        "HPCOutTemp",
+        "ExTemp",
+        "CACOutTemp",
+        "TempCoEGR",
+        "NOxconcEx",
+        "MAF",
+        "LPTOutTemp"
+      ],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 0.9,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAF, InThrPos exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 39.26z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 5.0,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Consistent",
+        "supporting_evidence": [
+          "Binary screening (100.0%) and 10-class MLP (MAPLowDrift_70, 100.0%) both indicate Faulty condition.",
+          "Expected MAPLowDrift subsystem signal deviations support prediction: MAP (-68.14z), HPCInPrs (+53.06z)."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Sensor physics residuals in MAPLowDrift channels align directly with supervised prediction 'MAPLowDrift_70'."
+      },
+      "maintenance": {
+        "priority": "Critical",
+        "suspected_fault": "MAPLowDrift_70",
+        "what_to_inspect": "Promptly verify Manifold Absolute Pressure (MAP) sensor output, boost hoses, and turbo control.",
+        "suggested_actions": [
+          "Bench-verify MAP output at key-on engine-off and check intake port for soot blockage before replacing sensor.",
+          "Pressure-test charge air cooler (CAC) and boost piping for leaks causing low manifold pressure.",
+          "Verify VGT/turbocharger actuator operation and HPC/LPT temperatures."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "HPCInPrs",
+            "status": "Watch",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "HPCInPrs cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect HPCInPrs connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect HPCInPrs harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Secondary airflow/pressure balance shift induced by upstream MAF or downstream MAP drift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace HPCInPrs without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "InTemp",
+            "status": "Watch",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "InTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect InTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect InTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered EGR-to-fresh-air mixing thermal ratio due to EGR restriction or boost shift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace InTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAP",
+            "status": "Abnormal",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAP cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAP connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAP harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAP sensor low-drift / calibration offset or soot-fouled manifold pressure port.",
+              "Charge-air piping, intercooler (CAC), or intake manifold boost leak.",
+              "Turbocharger/VGT boost control under-delivery."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAP without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 0.0,
+            "residual_rms_z": 14.021,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 14.02z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Watch",
+            "health_score": 0.9,
+            "residual_rms_z": 15.657,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (InTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "InTemp"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAF, InThrPos exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 39.259,
+            "priority": "High",
+            "suspected_issue": "Boost Pressure Discrepancy / Turbo Charging Circuit Anomaly (Abnormal: MAP)",
+            "abnormal_sensors": [
+              "MAP"
+            ],
+            "watch_sensors": [
+              "HPCInPrs"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 39.26z)."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 5.0,
+            "residual_rms_z": 11.717,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 11.72z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          }
+        ]
+      }
+    },
+    "sequence_with_15_context": {
+      "historical_context_enabled": true,
+      "overall_condition": "Faulty",
+      "fault_probability": 0.999995,
+      "binary_confidence": 0.999995,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "MAPLowDrift_90",
+      "multiclass_confidence": 0.999919,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 8.1e-05,
+        "MAFLowDrift_70": 0.0,
+        "MAFLowDrift_80": 0.0,
+        "MAFLowDrift_90": 0.0,
+        "MAPLowDrift_70": 0.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.999919
+      },
+      "sensor_counts": {
+        "abnormal": 1,
+        "secondary_correlated": 12,
+        "watch": 0,
+        "normal": 0
+      },
+      "abnormal_sensors": [
+        "MAP"
+      ],
+      "secondary_correlated_sensors": [
+        "InThrPos",
+        "PrsEGR",
+        "TempEGR",
+        "O2concEx",
+        "EGR_position_desired",
+        "HPCOutTemp",
+        "ExTemp",
+        "CACOutTemp",
+        "TempCoEGR",
+        "NOxconcEx",
+        "MAF",
+        "LPTOutTemp"
+      ],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 0.9,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAF, InThrPos exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 39.26z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 5.0,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Consistent",
+        "supporting_evidence": [
+          "Binary screening (100.0%) and 10-class MLP (MAPLowDrift_90, 100.0%) both indicate Faulty condition.",
+          "Expected MAPLowDrift subsystem signal deviations support prediction: MAP (-68.14z), HPCInPrs (+53.06z)."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Sensor physics residuals in MAPLowDrift channels align directly with supervised prediction 'MAPLowDrift_90'."
+      },
+      "maintenance": {
+        "priority": "High",
+        "suspected_fault": "MAPLowDrift_90",
+        "what_to_inspect": "Monitor MAP vs compressor/EGR pressure balance under mid-to-high load.",
+        "suggested_actions": [
+          "Verify MAP sensor accuracy at next service interval before replacing components.",
+          "Track boost residuals (MAP, PrsEGR, HPCInPrs) for escalating divergence."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "HPCInPrs",
+            "status": "Watch",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "HPCInPrs cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect HPCInPrs connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect HPCInPrs harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Secondary airflow/pressure balance shift induced by upstream MAF or downstream MAP drift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace HPCInPrs without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "InTemp",
+            "status": "Watch",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "InTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect InTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect InTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered EGR-to-fresh-air mixing thermal ratio due to EGR restriction or boost shift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace InTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAP",
+            "status": "Abnormal",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAP cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAP connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAP harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAP sensor low-drift / calibration offset or soot-fouled manifold pressure port.",
+              "Charge-air piping, intercooler (CAC), or intake manifold boost leak.",
+              "Turbocharger/VGT boost control under-delivery."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAP without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 0.0,
+            "residual_rms_z": 14.021,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 14.02z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Watch",
+            "health_score": 0.9,
+            "residual_rms_z": 15.657,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (InTemp)",
+            "abnormal_sensors": [],
+            "watch_sensors": [
+              "InTemp"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) MAF, InThrPos exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 39.259,
+            "priority": "High",
+            "suspected_issue": "Boost Pressure Discrepancy / Turbo Charging Circuit Anomaly (Abnormal: MAP)",
+            "abnormal_sensors": [
+              "MAP"
+            ],
+            "watch_sensors": [
+              "HPCInPrs"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 39.26z)."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 5.0,
+            "residual_rms_z": 11.717,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 11.72z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "scenario_d_combined_maf_map",
+    "scenario_name": "Scenario D: Combined MAF & MAP Fault",
+    "description": "Simultaneous MAF = -2.30 and MAP = -2.40, remaining 15 signals nominal",
+    "injected_fault": "Compound Multi-Fault (MAF -2.30 sigma + MAP -2.40 sigma)",
+    "expected_label": "Compound (MAF + MAP Drift)",
+    "exact_inputs": {
+      "TempEGR": 2.035389,
+      "HPCInPrs": 2.385881,
+      "EngRPM": 1.695895,
+      "CACOutTemp": 1.021289,
+      "MAF": -2.3,
+      "EngTq": 2.215086,
+      "O2concEx": -0.917346,
+      "TempCoEGR": 2.004176,
+      "ExTemp": 1.851876,
+      "InThrPos": -1.824658,
+      "NOxconcEx": 0.73297,
+      "PrsEGR": 2.37577,
+      "HPCOutTemp": 2.071422,
+      "InTemp": 0.842218,
+      "LPTOutTemp": 1.53246,
+      "MAP": -2.4,
+      "EGR_position_desired": 26.700871
+    },
+    "single_reading_no_context": {
+      "historical_context_enabled": false,
+      "overall_condition": "Faulty",
+      "fault_probability": 1.0,
+      "binary_confidence": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "MAPLowDrift_70",
+      "multiclass_confidence": 1.0,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 0.0,
+        "MAFLowDrift_70": 0.0,
+        "MAFLowDrift_80": 0.0,
+        "MAFLowDrift_90": 0.0,
+        "MAPLowDrift_70": 1.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.0
+      },
+      "sensor_counts": {
+        "abnormal": 2,
+        "secondary_correlated": 11,
+        "watch": 0,
+        "normal": 0
+      },
+      "abnormal_sensors": [
+        "MAP",
+        "MAF"
+      ],
+      "secondary_correlated_sensors": [
+        "InThrPos",
+        "O2concEx",
+        "PrsEGR",
+        "CACOutTemp",
+        "HPCOutTemp",
+        "TempEGR",
+        "LPTOutTemp",
+        "ExTemp",
+        "NOxconcEx",
+        "EGR_position_desired",
+        "TempCoEGR"
+      ],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 14.5,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 24.33z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 41.36z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Consistent",
+        "supporting_evidence": [
+          "Binary screening (100.0%) and 10-class MLP (MAPLowDrift_70, 100.0%) both indicate Faulty condition.",
+          "Expected MAPLowDrift subsystem signal deviations support prediction: MAF (-22.20z), MAP (-67.21z), HPCInPrs (+62.35z)."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Sensor physics residuals in MAPLowDrift channels align directly with supervised prediction 'MAPLowDrift_70'."
+      },
+      "maintenance": {
+        "priority": "Critical",
+        "suspected_fault": "MAPLowDrift_70",
+        "what_to_inspect": "Promptly verify Manifold Absolute Pressure (MAP) sensor output, boost hoses, and turbo control.",
+        "suggested_actions": [
+          "Bench-verify MAP output at key-on engine-off and check intake port for soot blockage before replacing sensor.",
+          "Pressure-test charge air cooler (CAC) and boost piping for leaks causing low manifold pressure.",
+          "Verify VGT/turbocharger actuator operation and HPC/LPT temperatures."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "HPCInPrs",
+            "status": "Watch",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "HPCInPrs cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect HPCInPrs connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect HPCInPrs harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Secondary airflow/pressure balance shift induced by upstream MAF or downstream MAP drift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace HPCInPrs without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAF",
+            "status": "Abnormal",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAF cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAF connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAF harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAF hot-film sensor contamination (oil/dust) or electrical low-drift.",
+              "Unmetered air leak in pre-turbo intake ducting bypassing the MAF element.",
+              "Intake air filter restriction altering flow profile."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAF without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "InTemp",
+            "status": "Watch",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "InTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect InTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect InTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered EGR-to-fresh-air mixing thermal ratio due to EGR restriction or boost shift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace InTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAP",
+            "status": "Abnormal",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAP cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAP connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAP harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAP sensor low-drift / calibration offset or soot-fouled manifold pressure port.",
+              "Charge-air piping, intercooler (CAC), or intake manifold boost leak.",
+              "Turbocharger/VGT boost control under-delivery."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAP without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 14.5,
+            "residual_rms_z": 8.612,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 8.61z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 24.328,
+            "priority": "High",
+            "suspected_issue": "Intake Metering Deviation / Unmetered Air Ingress (Abnormal: MAF)",
+            "abnormal_sensors": [
+              "MAF"
+            ],
+            "watch_sensors": [
+              "InTemp"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 24.33z)."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 41.358,
+            "priority": "High",
+            "suspected_issue": "Boost Pressure Discrepancy / Turbo Charging Circuit Anomaly (Abnormal: MAP)",
+            "abnormal_sensors": [
+              "MAP"
+            ],
+            "watch_sensors": [
+              "HPCInPrs"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 41.36z)."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 0.0,
+            "residual_rms_z": 14.276,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 14.28z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          }
+        ]
+      }
+    },
+    "sequence_with_15_context": {
+      "historical_context_enabled": true,
+      "overall_condition": "Faulty",
+      "fault_probability": 1.0,
+      "binary_confidence": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_category": "Healthy",
+      "multiclass_confidence": 0.728181,
+      "class_probabilities": {
+        "EGVClog_10": 0.0,
+        "EGVClog_20": 0.0,
+        "EGVClog_30": 0.0,
+        "Healthy": 0.728181,
+        "MAFLowDrift_70": 0.0,
+        "MAFLowDrift_80": 0.0,
+        "MAFLowDrift_90": 0.271819,
+        "MAPLowDrift_70": 0.0,
+        "MAPLowDrift_80": 0.0,
+        "MAPLowDrift_90": 0.0
+      },
+      "sensor_counts": {
+        "abnormal": 2,
+        "secondary_correlated": 11,
+        "watch": 0,
+        "normal": 0
+      },
+      "abnormal_sensors": [
+        "MAP",
+        "MAF"
+      ],
+      "secondary_correlated_sensors": [
+        "InThrPos",
+        "O2concEx",
+        "PrsEGR",
+        "CACOutTemp",
+        "HPCOutTemp",
+        "TempEGR",
+        "LPTOutTemp",
+        "ExTemp",
+        "NOxconcEx",
+        "EGR_position_desired",
+        "TempCoEGR"
+      ],
+      "individual_sensors": {},
+      "subsystems": {
+        "egr_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 14.5,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "intake_maf_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 24.33z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "boost_map_subsystem": {
+          "subsystem_name": null,
+          "status": "Abnormal",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 41.36z).",
+          "abnormal_signals": [],
+          "watch_signals": []
+        },
+        "exhaust_subsystem": {
+          "subsystem_name": null,
+          "status": "Watch",
+          "health_score": 0.0,
+          "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline.",
+          "abnormal_signals": [],
+          "watch_signals": []
+        }
+      },
+      "fault_evidence": {
+        "consistency_status": "Compound Fault Detected",
+        "supporting_evidence": [
+          "Binary classifier detected Faulty condition (prob 100.0%). Simultaneous primary sensor anomalies verified on MAF, MAP. Supervised 9-class MLP is trained strictly on single-fault families; compound multi-sensor fault confirmed via decoupled physics residuals."
+        ],
+        "conflicting_evidence": [],
+        "evidence_summary": "Compound multi-sensor fault (MAF, MAP) diagnosed via verified physics residuals."
+      },
+      "maintenance": {
+        "priority": "Critical",
+        "suspected_fault": "Compound Sensor Fault (MAP, MAF)",
+        "what_to_inspect": "Simultaneous primary sensor anomalies verified on MAP, MAF. Supervised 9-class MLP is trained exclusively on single-fault categories; inspect the identified primary abnormal sensors and common air/boost path.",
+        "suggested_actions": [
+          "Inspect MAP connector, wiring harness, and sensor calibration.",
+          "Inspect MAF connector, wiring harness, and sensor calibration.",
+          "Inspect shared pre-turbo and charge-air piping for common boost/intake leaks.",
+          "Capture 10+ sequential readings across engine load after resolving primary sensors."
+        ],
+        "sensor_recommendations": [
+          {
+            "sensor_name": "HPCInPrs",
+            "status": "Watch",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "HPCInPrs cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect HPCInPrs connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect HPCInPrs harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Secondary airflow/pressure balance shift induced by upstream MAF or downstream MAP drift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace HPCInPrs without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAF",
+            "status": "Abnormal",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAF cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAF connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAF harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAF hot-film sensor contamination (oil/dust) or electrical low-drift.",
+              "Unmetered air leak in pre-turbo intake ducting bypassing the MAF element.",
+              "Intake air filter restriction altering flow profile."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAF without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "InTemp",
+            "status": "Watch",
+            "subsystem": "Air Intake & MAF Metering",
+            "priority": "Low",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "InTemp cross-sensor residual (+0.00z) exceeds the 95th percentile baseline (p95 = 2.00z) without crossing the p99 abnormality threshold.",
+            "what_to_inspect": "Inspect InTemp connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect InTemp harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "Altered EGR-to-fresh-air mixing thermal ratio due to EGR restriction or boost shift."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace InTemp without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          },
+          {
+            "sensor_name": "MAP",
+            "status": "Abnormal",
+            "subsystem": "Turbocharger & Boost / MAP",
+            "priority": "Medium",
+            "current_value": null,
+            "residual_z": 0.0,
+            "diagnostic_reason": "MAP cross-sensor residual (+0.00z) exceeds the 99th percentile healthy threshold (p99 = 3.00z), indicating a significant physical discrepancy.",
+            "what_to_inspect": "Inspect MAP connector pins, wiring harness for chafing/corrosion, reference voltage/ground continuity, and physical sensor port/sampling orifice for soot, carbon, or debris.",
+            "inspection_order": [
+              "Step 1 (Electrical & Harness): Inspect MAP harness connector for bent pins, water ingress, or loose terminal grip; check 5V reference and sensor ground.",
+              "Step 2 (Port & Mechanical Sampling): Inspect sensor port, sensing tip, or pressure line for carbon buildup, oil coating, or blockage.",
+              "Step 3 (Plausibility & Cross-Check): Perform key-on engine-off (KOEO) signal sanity check against ambient reference, and cross-check against physical master gauge."
+            ],
+            "possible_causes": [
+              "MAP sensor low-drift / calibration offset or soot-fouled manifold pressure port.",
+              "Charge-air piping, intercooler (CAC), or intake manifold boost leak.",
+              "Turbocharger/VGT boost control under-delivery."
+            ],
+            "inspection_steps": [],
+            "corrective_actions": [],
+            "no_replacement_rule": "Do NOT replace MAP without confirming physical sensor failure or circuit fault first. Residual deviations frequently stem from aerodynamic leaks, mechanical fouling, or upstream circuit anomalies rather than sensor element breakdown."
+          }
+        ],
+        "subsystem_recommendations": [
+          {
+            "subsystem_id": "egr_subsystem",
+            "subsystem_name": "EGR Valve & Cooler Subsystem",
+            "status": "Watch",
+            "health_score": 14.5,
+            "residual_rms_z": 8.612,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 8.61z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect EGR valve pintle and flap for carbon buildup or mechanical binding.",
+              "Measure differential temperature across EGR cooler (TempEGR vs TempCoEGR).",
+              "Perform smoke test on EGR pipework and check EGR valve position sensor feedback.",
+              "Verify exhaust backpressure and NOx sensor plausibility."
+            ],
+            "pre_replacement_verification": "Confirm mechanical valve sticking with bi-directional scan tool command; clean carbon deposits before replacing EGR valve.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) TempEGR, TempCoEGR, PrsEGR, EGR_position_desired exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          },
+          {
+            "subsystem_id": "intake_maf_subsystem",
+            "subsystem_name": "Air Intake & MAF Metering",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 24.328,
+            "priority": "High",
+            "suspected_issue": "Intake Metering Deviation / Unmetered Air Ingress (Abnormal: MAF)",
+            "abnormal_sensors": [
+              "MAF"
+            ],
+            "watch_sensors": [
+              "InTemp"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect air filter element for restriction or dust breakthrough.",
+              "Pressure-test intake tract between MAF and throttle body for tears, unmetered air leaks, or loose clamps.",
+              "Inspect MAF sensing element (hot-wire / hot-film) for oil contamination or dirt fouling.",
+              "Check throttle plate response and InThrPos calibration."
+            ],
+            "pre_replacement_verification": "Perform smoke test for vacuum/boost leaks and clean MAF element with approved sensor cleaner; verify speed-density correlation before replacing MAF.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAF exceeded Healthy p99 thresholds (subsystem RMS residual 24.33z)."
+          },
+          {
+            "subsystem_id": "boost_map_subsystem",
+            "subsystem_name": "Turbocharger & Boost / MAP",
+            "status": "Abnormal",
+            "health_score": 0.0,
+            "residual_rms_z": 41.358,
+            "priority": "High",
+            "suspected_issue": "Boost Pressure Discrepancy / Turbo Charging Circuit Anomaly (Abnormal: MAP)",
+            "abnormal_sensors": [
+              "MAP"
+            ],
+            "watch_sensors": [
+              "HPCInPrs"
+            ],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect MAP sensor pressure tapping for soot clogging.",
+              "Pressure-test charge air cooler (CAC), intercooler hoses, and couplings for boost leaks.",
+              "Check turbocharger wastegate or VGT variable nozzle actuator travel and vacuum/electronic lines.",
+              "Inspect compressor inlet ducting and measure high-pressure compressor temperature rise."
+            ],
+            "pre_replacement_verification": "Perform pressure decay test on boost system and verify MAP reading against mechanical barometric gauge before replacing turbocharger or MAP sensor.",
+            "derivation_explanation": "Status is Abnormal because primary fault driver(s) MAP exceeded Healthy p99 thresholds (subsystem RMS residual 41.36z)."
+          },
+          {
+            "subsystem_id": "exhaust_subsystem",
+            "subsystem_name": "Combustion & Exhaust Emissions",
+            "status": "Watch",
+            "health_score": 0.0,
+            "residual_rms_z": 14.276,
+            "priority": "Medium",
+            "suspected_issue": "Subsystem Drift Advisory (Elevated RMS 14.28z)",
+            "abnormal_sensors": [],
+            "watch_sensors": [],
+            "normal_sensors": [],
+            "recommended_actions": [
+              "Inspect exhaust manifold and downpipe gaskets for exhaust gas leaks ahead of sensors.",
+              "Verify pre- and post-turbine temperature sensors (ExTemp, LPTOutTemp) against expected exhaust enthalpy drop.",
+              "Inspect wideband O2 sensor and NOx sensor harnesses for heat damage or connector corrosion.",
+              "Check DPF / catalyst differential pressure and regeneration history."
+            ],
+            "pre_replacement_verification": "Verify physical exhaust gas temperatures with infrared pyrometer; verify lambda reading with calibrated external gas analyzer before replacing sensors.",
+            "derivation_explanation": "Status is Watch (Coupled Peer Deviation) because signal(s) ExTemp, O2concEx, NOxconcEx exhibit secondary coupled shifts responding to primary fault driver; hardware within normal baseline."
+          }
+        ]
+      }
+    }
+  }
+]

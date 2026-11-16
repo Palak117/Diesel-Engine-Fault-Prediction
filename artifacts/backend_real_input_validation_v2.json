@@ -1,0 +1,366 @@
+{
+    "dataset_modes": {
+        "sequence_15": {
+            "total_cases": 63,
+            "binary_correct": 58,
+            "binary_accuracy": 0.9206,
+            "multiclass_correct": 51,
+            "multiclass_accuracy": 0.8095,
+            "false_negatives_fault_as_healthy": 4,
+            "false_positives_healthy_as_fault": 1,
+            "maintenance_aligned_count": 63,
+            "per_class": {
+                "EGVClog_10": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 6,
+                    "maint_aligned": 6
+                },
+                "EGVClog_20": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "EGVClog_30": {
+                    "n": 6,
+                    "binary_correct": 4,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "Healthy": {
+                    "n": 9,
+                    "binary_correct": 8,
+                    "multiclass_correct": 9,
+                    "maint_aligned": 9
+                },
+                "MAFLowDrift_70": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "MAFLowDrift_80": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "MAFLowDrift_90": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "MAPLowDrift_70": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 5,
+                    "maint_aligned": 6
+                },
+                "MAPLowDrift_80": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 6,
+                    "maint_aligned": 6
+                },
+                "MAPLowDrift_90": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 5,
+                    "maint_aligned": 6
+                }
+            }
+        },
+        "single_snapshot": {
+            "total_cases": 63,
+            "binary_correct": 55,
+            "binary_accuracy": 0.873,
+            "multiclass_correct": 35,
+            "multiclass_accuracy": 0.5556,
+            "false_negatives_fault_as_healthy": 6,
+            "false_positives_healthy_as_fault": 2,
+            "maintenance_aligned_count": 63,
+            "per_class": {
+                "EGVClog_10": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "EGVClog_20": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "EGVClog_30": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 3,
+                    "maint_aligned": 6
+                },
+                "Healthy": {
+                    "n": 9,
+                    "binary_correct": 7,
+                    "multiclass_correct": 7,
+                    "maint_aligned": 9
+                },
+                "MAFLowDrift_70": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 3,
+                    "maint_aligned": 6
+                },
+                "MAFLowDrift_80": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 2,
+                    "maint_aligned": 6
+                },
+                "MAFLowDrift_90": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 2,
+                    "maint_aligned": 6
+                },
+                "MAPLowDrift_70": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 3,
+                    "maint_aligned": 6
+                },
+                "MAPLowDrift_80": {
+                    "n": 6,
+                    "binary_correct": 6,
+                    "multiclass_correct": 4,
+                    "maint_aligned": 6
+                },
+                "MAPLowDrift_90": {
+                    "n": 6,
+                    "binary_correct": 5,
+                    "multiclass_correct": 3,
+                    "maint_aligned": 6
+                }
+            }
+        }
+    },
+    "manual_cases": [
+        {
+            "name": "manual_idle_nominal",
+            "expected_behavior": "Healthy nominal",
+            "binary_prediction": "Healthy",
+            "fault_probability": 2e-05,
+            "multiclass_prediction": "Healthy",
+            "multiclass_confidence": 0.999808,
+            "top_residuals_z": {
+                "ExTemp": -0.1343,
+                "TempEGR": 0.1208,
+                "CACOutTemp": 0.1173,
+                "PrsEGR": 0.1149,
+                "HPCInPrs": -0.1012
+            },
+            "health_residual_norm": 0.0843,
+            "priority": "Low",
+            "suspected_fault": "Healthy",
+            "evidence_warnings": [
+                "Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification."
+            ],
+            "range_warnings": [],
+            "ignored_unsupported_fields": [],
+            "api_roundtrip_ms": 54.66
+        },
+        {
+            "name": "manual_cruising_healthy",
+            "expected_behavior": "Healthy cruise",
+            "binary_prediction": "Healthy",
+            "fault_probability": 0.275088,
+            "multiclass_prediction": "Healthy",
+            "multiclass_confidence": 0.971596,
+            "top_residuals_z": {
+                "HPCInPrs": -4.014,
+                "MAP": 3.3635,
+                "InThrPos": 3.0838,
+                "MAF": 2.1001,
+                "O2concEx": -0.8298
+            },
+            "health_residual_norm": 1.7071,
+            "priority": "Low",
+            "suspected_fault": "Healthy",
+            "evidence_warnings": [
+                "Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification."
+            ],
+            "range_warnings": [],
+            "ignored_unsupported_fields": [],
+            "api_roundtrip_ms": 52.86
+        },
+        {
+            "name": "manual_perturbed_maf_drop",
+            "expected_behavior": "Detect MAF/airflow anomaly",
+            "binary_prediction": "Faulty",
+            "fault_probability": 1.0,
+            "multiclass_prediction": "MAFLowDrift_70",
+            "multiclass_confidence": 1.0,
+            "top_residuals_z": {
+                "MAF": -12.2776,
+                "O2concEx": 8.3752,
+                "ExTemp": 4.9178,
+                "EGR_position_desired": -4.6376,
+                "TempEGR": -3.5711
+            },
+            "health_residual_norm": 4.6638,
+            "priority": "Critical",
+            "suspected_fault": "MAFLowDrift_70",
+            "evidence_warnings": [
+                "Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification."
+            ],
+            "range_warnings": [],
+            "ignored_unsupported_fields": [],
+            "api_roundtrip_ms": 56.73
+        },
+        {
+            "name": "manual_perturbed_map_drop",
+            "expected_behavior": "Detect MAP/boost anomaly",
+            "binary_prediction": "Faulty",
+            "fault_probability": 1.0,
+            "multiclass_prediction": "MAPLowDrift_70",
+            "multiclass_confidence": 1.0,
+            "top_residuals_z": {
+                "MAP": -30.9524,
+                "HPCInPrs": 23.7078,
+                "InThrPos": -9.4674,
+                "PrsEGR": 8.344,
+                "EGR_position_desired": 7.3693
+            },
+            "health_residual_norm": 11.312,
+            "priority": "Critical",
+            "suspected_fault": "MAPLowDrift_70",
+            "evidence_warnings": [
+                "Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification."
+            ],
+            "range_warnings": [],
+            "ignored_unsupported_fields": [],
+            "api_roundtrip_ms": 57.06
+        },
+        {
+            "name": "manual_perturbed_egr_clog",
+            "expected_behavior": "Detect EGR/NOx anomaly",
+            "binary_prediction": "Healthy",
+            "fault_probability": 1e-06,
+            "multiclass_prediction": "MAFLowDrift_90",
+            "multiclass_confidence": 0.999998,
+            "top_residuals_z": {
+                "TempEGR": -20.1617,
+                "ExTemp": 19.0676,
+                "PrsEGR": -12.9799,
+                "HPCOutTemp": 10.7076,
+                "InTemp": 9.5131
+            },
+            "health_residual_norm": 9.558,
+            "priority": "Medium",
+            "suspected_fault": "Unconfirmed / Conflicting Pattern (MAFLowDrift_90 vs Healthy Screening)",
+            "evidence_warnings": [
+                "Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification.",
+                "Model disagreement: binary fault probability is low (0.0%) while multiclass argmax leaned toward MAFLowDrift_90. Treat as unconfirmed watch signal."
+            ],
+            "range_warnings": [],
+            "ignored_unsupported_fields": [],
+            "api_roundtrip_ms": 55.72
+        },
+        {
+            "name": "manual_exprs_alias_and_unsupported",
+            "expected_behavior": "Accept ExPrs alias & ignore unsupported channels cleanly",
+            "binary_prediction": "Healthy",
+            "fault_probability": 0.275088,
+            "multiclass_prediction": "Healthy",
+            "multiclass_confidence": 0.971596,
+            "top_residuals_z": {
+                "HPCInPrs": -4.014,
+                "MAP": 3.3635,
+                "InThrPos": 3.0838,
+                "MAF": 2.1001,
+                "O2concEx": -0.8298
+            },
+            "health_residual_norm": 1.7071,
+            "priority": "Low",
+            "suspected_fault": "Healthy",
+            "evidence_warnings": [
+                "Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification."
+            ],
+            "range_warnings": [
+                "Auxiliary unsupported parameters ['CHT', 'FuelFlow', 'OilTemp', 'OilPrs', 'Vibration', 'BatteryVoltage', 'AlternatorCurrent'] were logged for reference only and NOT used in ML inference."
+            ],
+            "ignored_unsupported_fields": [
+                "CHT",
+                "FuelFlow",
+                "OilTemp",
+                "OilPrs",
+                "Vibration",
+                "BatteryVoltage",
+                "AlternatorCurrent"
+            ],
+            "api_roundtrip_ms": 60.91
+        },
+        {
+            "name": "manual_wrong_unit_physical_rpm",
+            "expected_behavior": "Emit out-of-range warning and block Critical escalation",
+            "binary_prediction": "Faulty",
+            "fault_probability": 1.0,
+            "multiclass_prediction": "EGVClog_10",
+            "multiclass_confidence": 1.0,
+            "top_residuals_z": {
+                "PrsEGR": -4443.3721,
+                "EGR_position_desired": -2806.3645,
+                "MAP": 2444.5398,
+                "LPTOutTemp": -2108.5181,
+                "HPCInPrs": -1960.3834
+            },
+            "health_residual_norm": 1916.4369,
+            "priority": "High",
+            "suspected_fault": "EGVClog_10",
+            "evidence_warnings": [
+                "Out-of-training-range inputs detected. Verify standardized z-score scaling/units before taking mechanical action on classifier outputs.",
+                "Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification."
+            ],
+            "range_warnings": [
+                "EngRPM outside training range [-1.818, 2.119] (observed [2400.000, 2400.000])"
+            ],
+            "ignored_unsupported_fields": [],
+            "api_roundtrip_ms": 58.51
+        }
+    ],
+    "workflow_checks": {
+        "forecast_status": 200,
+        "forecast_horizons": [
+            1,
+            3,
+            5,
+            10
+        ],
+        "digital_twin_overall_health": 40.0,
+        "digital_twin_subsystems": [
+            {
+                "id": "egr_subsystem",
+                "status": "Critical",
+                "health_score": 8.8
+            },
+            {
+                "id": "intake_maf_subsystem",
+                "status": "Watch",
+                "health_score": 67.9
+            },
+            {
+                "id": "boost_map_subsystem",
+                "status": "Watch",
+                "health_score": 76.1
+            },
+            {
+                "id": "exhaust_subsystem",
+                "status": "Normal",
+                "health_score": 90.2
+            }
+        ],
+        "maintenance_update_status": "Resolved",
+        "saved_predictions_count": 27
+    }
+}

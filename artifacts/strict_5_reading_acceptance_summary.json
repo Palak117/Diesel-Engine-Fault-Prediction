@@ -1,0 +1,104 @@
+[
+  {
+    "engine_id": "ENG-REJECT-0",
+    "readings_stored": 0,
+    "expected": "REJECT_422",
+    "status": 422,
+    "history_rows_used": null,
+    "reading_ids_used": [],
+    "passed": true
+  },
+  {
+    "engine_id": "ENG-REJECT-1",
+    "readings_stored": 1,
+    "expected": "REJECT_422",
+    "status": 422,
+    "history_rows_used": null,
+    "reading_ids_used": [],
+    "passed": true
+  },
+  {
+    "engine_id": "ENG-REJECT-4",
+    "readings_stored": 4,
+    "expected": "REJECT_422",
+    "status": 422,
+    "history_rows_used": null,
+    "reading_ids_used": [],
+    "passed": true
+  },
+  {
+    "engine_id": "ENG-ACCEPT-5",
+    "readings_stored": 5,
+    "expected": "SUCCESS_5_ROWS",
+    "status": 200,
+    "history_rows_used": 5,
+    "reading_ids_used": [
+      275,
+      276,
+      277,
+      278,
+      279
+    ],
+    "passed": true
+  },
+  {
+    "engine_id": "ENG-ACCEPT-6",
+    "readings_stored": 6,
+    "expected": "SUCCESS_5_ROWS",
+    "status": 200,
+    "history_rows_used": 5,
+    "reading_ids_used": [
+      281,
+      282,
+      283,
+      284,
+      285
+    ],
+    "passed": true
+  },
+  {
+    "engine_id": "ENG-ACCEPT-11",
+    "readings_stored": 11,
+    "expected": "SUCCESS_5_ROWS",
+    "status": 200,
+    "history_rows_used": 5,
+    "reading_ids_used": [
+      292,
+      293,
+      294,
+      295,
+      296
+    ],
+    "passed": true
+  },
+  {
+    "engine_id": "ENG-ACCEPT-25",
+    "readings_stored": 25,
+    "expected": "SUCCESS_5_ROWS",
+    "status": 200,
+    "history_rows_used": 5,
+    "reading_ids_used": [
+      317,
+      318,
+      319,
+      320,
+      321
+    ],
+    "passed": true
+  },
+  {
+    "engine_id": "ENG-ACCEPT-100",
+    "readings_stored": 100,
+    "expected": "SUCCESS_5_ROWS",
+    "status": 200,
+    "history_rows_used": 5,
+    "reading_ids_used": [
+      417,
+      418,
+      419,
+      420,
+      421
+    ],
+    "passed": true
+  }
+]

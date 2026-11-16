@@ -1,0 +1,225 @@
+{
+  "model": "Two-Stage Cascaded Classifier (Binary MLP 128,64 + Fault Isolator MLP 192,96)",
+  "feature_set": "combined166 (102 causal + 64 Healthy-only physics residuals)",
+  "gating_threshold": 0.4,
+  "test_rows": 314475,
+  "test_accuracy": 0.8118801176564114,
+  "balanced_accuracy": 0.7823391449025965,
+  "macro_precision": 0.8822887175105661,
+  "macro_recall": 0.7823391449025965,
+  "macro_f1": 0.8127661759270364,
+  "binary_equiv_accuracy": 0.8644884331027903,
+  "binary_equiv_fault_precision": 0.9927039971353118,
+  "binary_equiv_fault_recall": 0.8290841121495327,
+  "binary_equiv_fault_f1": 0.9035464749139354,
+  "inference_ms_per_sample": 0.001542593036132735,
+  "total_train_time_sec": 203.8553705215454,
+  "classes": [
+    "EGVClog_10",
+    "EGVClog_20",
+    "EGVClog_30",
+    "Healthy",
+    "MAFLowDrift_70",
+    "MAFLowDrift_80",
+    "MAFLowDrift_90",
+    "MAPLowDrift_70",
+    "MAPLowDrift_80",
+    "MAPLowDrift_90"
+  ],
+  "per_class": {
+    "EGVClog_10": {
+      "precision": 0.7838900568403021,
+      "recall": 0.7527102803738318,
+      "f1": 0.767983827904493,
+      "support": 26750
+    },
+    "EGVClog_20": {
+      "precision": 0.970035587188612,
+      "recall": 0.5094953271028038,
+      "f1": 0.6680882352941176,
+      "support": 26750
+    },
+    "EGVClog_30": {
+      "precision": 0.7534715234453613,
+      "recall": 0.4198878504672897,
+      "f1": 0.5392611085771898,
+      "support": 26750
+    },
+    "Healthy": {
+      "precision": 0.6371620549177293,
+      "recall": 0.9801017293997966,
+      "f1": 0.7722718309633357,
+      "support": 73725
+    },
+    "MAFLowDrift_70": {
+      "precision": 0.9885115515717713,
+      "recall": 0.8781308411214953,
+      "f1": 0.9300576089323541,
+      "support": 26750
+    },
+    "MAFLowDrift_80": {
+      "precision": 0.8724414433424773,
+      "recall": 0.9273644859813084,
+      "f1": 0.8990649463612642,
+      "support": 26750
+    },
+    "MAFLowDrift_90": {
+      "precision": 0.8635738156084136,
+      "recall": 0.8211214953271028,
+      "f1": 0.8418127814506083,
+      "support": 26750
+    },
+    "MAPLowDrift_70": {
+      "precision": 0.9852330236422691,
+      "recall": 0.975214953271028,
+      "f1": 0.980198391823852,
+      "support": 26750
+    },
+    "MAPLowDrift_80": {
+      "precision": 0.993329808435352,
+      "recall": 0.9130093457943925,
+      "f1": 0.9514774918674641,
+      "support": 26750
+    },
+    "MAPLowDrift_90": {
+      "precision": 0.9752383101133736,
+      "recall": 0.6463551401869159,
+      "f1": 0.7774455360956857,
+      "support": 26750
+    }
+  },
+  "confusion_matrix": [
+    [
+      20135,
+      7,
+      0,
+      6608,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      386,
+      13629,
+      2053,
+      10630,
+      0,
+      0,
+      10,
+      0,
+      2,
+      40
+    ],
+    [
+      1,
+      101,
+      11232,
+      15053,
+      0,
+      1,
+      201,
+      0,
+      0,
+      161
+    ],
+    [
+      124,
+      290,
+      903,
+      72258,
+      0,
+      1,
+      145,
+      0,
+      0,
+      4
+    ],
+    [
+      4,
+      0,
+      0,
+      0,
+      23490,
+      3256,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      824,
+      0,
+      0,
+      0,
+      271,
+      24807,
+      848,
+      0,
+      0,
+      0
+    ],
+    [
+      773,
+      0,
+      4,
+      3645,
+      1,
+      362,
+      21965,
+      0,
+      0,
+      0
+    ],
+    [
+      593,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      26087,
+      68,
+      0
+    ],
+    [
+      1687,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      391,
+      24423,
+      234
+    ],
+    [
+      1159,
+      23,
+      715,
+      5195,
+      1,
+      7,
+      2266,
+      0,
+      94,
+      17290
+    ]
+  ],
+  "baseline_comparison": {
+    "baseline_accuracy": 0.7759599332220367,
+    "candidate_accuracy": 0.8118801176564114,
+    "accuracy_delta": 0.035920184434374725,
+    "baseline_balanced_accuracy": 0.740804247915498,
+    "candidate_balanced_accuracy": 0.7823391449025965,
+    "balanced_accuracy_delta": 0.041534896987098446,
+    "baseline_macro_f1": 0.7802959740958298,
+    "candidate_macro_f1": 0.8127661759270364,
+    "macro_f1_delta": 0.032470201831206524,
+    "target_85_achieved": false
+  }
+}

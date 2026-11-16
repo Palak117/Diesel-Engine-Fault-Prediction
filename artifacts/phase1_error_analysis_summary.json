@@ -1,0 +1,242 @@
+{
+  "total_test_rows": 314475,
+  "total_correct": 244020,
+  "total_errors": 70455,
+  "overall_accuracy": 0.7759599332220367,
+  "balanced_accuracy": 0.740804247915498,
+  "macro_f1": 0.7802959740958298,
+  "error_decomposition": {
+    "fault_to_healthy": {
+      "count": 49128,
+      "pct_of_errors": 0.6972961464764743,
+      "breakdown": {
+        "EGVClog_10": 6000,
+        "EGVClog_20": 12260,
+        "EGVClog_30": 14823,
+        "MAFLowDrift_70": 0,
+        "MAFLowDrift_80": 0,
+        "MAFLowDrift_90": 11257,
+        "MAPLowDrift_70": 0,
+        "MAPLowDrift_80": 54,
+        "MAPLowDrift_90": 4734
+      }
+    },
+    "within_family_adjacent_severity": {
+      "count": 19023,
+      "pct_of_errors": 0.27000212901852244,
+      "breakdown": {
+        "EGVClog_10 -> EGVClog_20": 8,
+        "EGVClog_10 -> EGVClog_30": 0,
+        "EGVClog_20 -> EGVClog_10": 399,
+        "EGVClog_20 -> EGVClog_30": 198,
+        "EGVClog_30 -> EGVClog_10": 27,
+        "EGVClog_30 -> EGVClog_20": 242,
+        "MAFLowDrift_70 -> MAFLowDrift_80": 6516,
+        "MAFLowDrift_70 -> MAFLowDrift_90": 0,
+        "MAFLowDrift_80 -> MAFLowDrift_70": 182,
+        "MAFLowDrift_80 -> MAFLowDrift_90": 9267,
+        "MAFLowDrift_90 -> MAFLowDrift_70": 1,
+        "MAFLowDrift_90 -> MAFLowDrift_80": 61,
+        "MAPLowDrift_70 -> MAPLowDrift_80": 1071,
+        "MAPLowDrift_70 -> MAPLowDrift_90": 0,
+        "MAPLowDrift_80 -> MAPLowDrift_70": 128,
+        "MAPLowDrift_80 -> MAPLowDrift_90": 900,
+        "MAPLowDrift_90 -> MAPLowDrift_70": 0,
+        "MAPLowDrift_90 -> MAPLowDrift_80": 23
+      }
+    },
+    "healthy_to_fault_false_alarms": {
+      "count": 1758,
+      "pct_of_errors": 0.024952097083244626,
+      "breakdown": {
+        "EGVClog_10": 42,
+        "EGVClog_20": 422,
+        "EGVClog_30": 1246,
+        "MAFLowDrift_70": 0,
+        "MAFLowDrift_80": 1,
+        "MAFLowDrift_90": 36,
+        "MAPLowDrift_70": 0,
+        "MAPLowDrift_80": 0,
+        "MAPLowDrift_90": 11
+      }
+    },
+    "cross_family_errors": {
+      "count": 546,
+      "pct_of_errors": 0.007749627421758569
+    }
+  },
+  "top_10_confused_pairs": [
+    {
+      "actual": "EGVClog_30",
+      "predicted": "Healthy",
+      "count": 14823,
+      "pct_of_class_errors": 0.9789327697794215,
+      "pct_of_all_errors": 0.21038961038961038
+    },
+    {
+      "actual": "EGVClog_20",
+      "predicted": "Healthy",
+      "count": 12260,
+      "pct_of_class_errors": 0.9531954594930804,
+      "pct_of_all_errors": 0.17401178056915761
+    },
+    {
+      "actual": "MAFLowDrift_90",
+      "predicted": "Healthy",
+      "count": 11257,
+      "pct_of_class_errors": 0.9942589648472001,
+      "pct_of_all_errors": 0.15977574338230077
+    },
+    {
+      "actual": "MAFLowDrift_80",
+      "predicted": "MAFLowDrift_90",
+      "count": 9267,
+      "pct_of_class_errors": 0.9805311607237329,
+      "pct_of_all_errors": 0.13153076431764957
+    },
+    {
+      "actual": "MAFLowDrift_70",
+      "predicted": "MAFLowDrift_80",
+      "count": 6516,
+      "pct_of_class_errors": 1.0,
+      "pct_of_all_errors": 0.09248456461571215
+    },
+    {
+      "actual": "EGVClog_10",
+      "predicted": "Healthy",
+      "count": 6000,
+      "pct_of_class_errors": 0.9970089730807578,
+      "pct_of_all_errors": 0.08516074089844582
+    },
+    {
+      "actual": "MAPLowDrift_90",
+      "predicted": "Healthy",
+      "count": 4734,
+      "pct_of_class_errors": 0.9169087739686229,
+      "pct_of_all_errors": 0.06719182456887375
+    },
+    {
+      "actual": "Healthy",
+      "predicted": "EGVClog_30",
+      "count": 1246,
+      "pct_of_class_errors": 0.7087599544937428,
+      "pct_of_all_errors": 0.017685047193243916
+    },
+    {
+      "actual": "MAPLowDrift_70",
+      "predicted": "MAPLowDrift_80",
+      "count": 1071,
+      "pct_of_class_errors": 0.9870967741935484,
+      "pct_of_all_errors": 0.015201192250372579
+    },
+    {
+      "actual": "MAPLowDrift_80",
+      "predicted": "MAPLowDrift_90",
+      "count": 900,
+      "pct_of_class_errors": 0.7908611599297012,
+      "pct_of_all_errors": 0.012774111134766872
+    }
+  ],
+  "per_class": {
+    "EGVClog_10": {
+      "support": 26750,
+      "tp": 20732,
+      "fn": 6018,
+      "fp": 664,
+      "precision": 0.9689661618994204,
+      "recall": 0.7750280373831776,
+      "f1": 0.8612138080006647
+    },
+    "EGVClog_20": {
+      "support": 26750,
+      "tp": 13888,
+      "fn": 12862,
+      "fp": 693,
+      "precision": 0.9524723955832933,
+      "recall": 0.519177570093458,
+      "f1": 0.6720379376255112
+    },
+    "EGVClog_30": {
+      "support": 26750,
+      "tp": 11608,
+      "fn": 15142,
+      "fp": 1674,
+      "precision": 0.8739647643427195,
+      "recall": 0.43394392523364483,
+      "f1": 0.5799360511590728
+    },
+    "Healthy": {
+      "support": 73725,
+      "tp": 71967,
+      "fn": 1758,
+      "fp": 49128,
+      "precision": 0.5943019943019943,
+      "recall": 0.9761546286876908,
+      "f1": 0.7388050508161379
+    },
+    "MAFLowDrift_70": {
+      "support": 26750,
+      "tp": 20234,
+      "fn": 6516,
+      "fp": 185,
+      "precision": 0.9909398109603801,
+      "recall": 0.756411214953271,
+      "f1": 0.8579363565053318
+    },
+    "MAFLowDrift_80": {
+      "support": 26750,
+      "tp": 17299,
+      "fn": 9451,
+      "fp": 6589,
+      "precision": 0.7241711319490958,
+      "recall": 0.6466915887850467,
+      "f1": 0.6832418341956633
+    },
+    "MAFLowDrift_90": {
+      "support": 26750,
+      "tp": 15428,
+      "fn": 11322,
+      "fp": 9324,
+      "precision": 0.6233031674208145,
+      "recall": 0.5767476635514018,
+      "f1": 0.5991223641800317
+    },
+    "MAPLowDrift_70": {
+      "support": 26750,
+      "tp": 25665,
+      "fn": 1085,
+      "fp": 132,
+      "precision": 0.9948831259448773,
+      "recall": 0.9594392523364486,
+      "f1": 0.976839781528917
+    },
+    "MAPLowDrift_80": {
+      "support": 26750,
+      "tp": 25612,
+      "fn": 1138,
+      "fp": 1094,
+      "precision": 0.9590354227514416,
+      "recall": 0.9574579439252336,
+      "f1": 0.9582460341215205
+    },
+    "MAPLowDrift_90": {
+      "support": 26750,
+      "tp": 21587,
+      "fn": 5163,
+      "fp": 972,
+      "precision": 0.9569129837315484,
+      "recall": 0.8069906542056074,
+      "f1": 0.8755805228254476
+    }
+  },
+  "standard_vs_rde": {
+    "standard_cycles": {
+      "count": 46975,
+      "accuracy": 0.9723895689196381
+    },
+    "rde_eifel_cycles": {
+      "count": 267500,
+      "accuracy": 0.7414654205607477
+    }
+  }
+}

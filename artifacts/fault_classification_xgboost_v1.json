@@ -1,0 +1,29 @@
+{
+    "model": "XGBoost",
+    "test_accuracy": 0.5921996979092138,
+    "balanced_accuracy": 0.5246862101203323,
+    "macro_precision": 0.8418414922591607,
+    "macro_recall": 0.5246862101203323,
+    "macro_f1": 0.5844881658879904,
+    "training_rows": 1257768,
+    "test_rows": 314475,
+    "feature_count": 108,
+    "classes": [
+        "EGVClog_10",
+        "EGVClog_20",
+        "EGVClog_30",
+        "Healthy",
+        "MAFLowDrift_70",
+        "MAFLowDrift_80",
+        "MAFLowDrift_90",
+        "MAPLowDrift_70",
+        "MAPLowDrift_80",
+        "MAPLowDrift_90"
+    ],
+    "split": "Existing chronological 80/20 split within each recording",
+    "limitations": [
+        "Test data comes from later portions of the same recordings.",
+        "This does not establish generalization to entirely unseen experiments.",
+        "Dataset is simulated automotive diesel-engine data."
+    ]
+}
