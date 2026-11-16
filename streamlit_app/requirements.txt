@@ -1,0 +1,11 @@
+# AutoGuard AI V2 — Streamlit Community Cloud Dependencies
+# Target Python Version: 3.10 or 3.11
+
+streamlit==1.55.0
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy==2.2.6
+joblib==1.5.3
+plotly==7.1.0
+pydantic==2.11.7
+scipy==1.15.3
