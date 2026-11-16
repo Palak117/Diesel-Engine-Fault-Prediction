@@ -62,3 +62,18 @@ def test_postgres_schema_and_tables():
 def test_url_normalization():
     assert normalize_postgres_url("postgres://user:pass@host/db") == "postgresql://user:pass@host/db"
     assert normalize_postgres_url("postgresql://user:pass@host/db") == "postgresql://user:pass@host/db"
+    
+    # Test stripping channel_binding while preserving sslmode and credentials
+    neon_url = "postgresql://neondb_owner:npg_secret123@ep-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+    clean_url = normalize_postgres_url(neon_url)
+    assert "channel_binding" not in clean_url
+    assert "sslmode=require" in clean_url
+    assert "neondb_owner:npg_secret123" in clean_url
+    assert "ep-pooler.ap-southeast-1.aws.neon.tech/neondb" in clean_url
+
+    # Test reverse parameter order
+    neon_url2 = "postgres://neondb_owner:npg_secret123@ep-pooler.neon.tech/neondb?channel_binding=require&sslmode=require"
+    clean_url2 = normalize_postgres_url(neon_url2)
+    assert clean_url2.startswith("postgresql://")
+    assert "channel_binding" not in clean_url2
+    assert "sslmode=require" in clean_url2

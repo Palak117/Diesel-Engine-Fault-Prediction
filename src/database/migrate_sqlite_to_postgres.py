@@ -14,6 +14,7 @@ import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 # Ensure project root is on sys.path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -198,11 +199,18 @@ TABLES_IN_ORDER = [
 
 
 def normalize_postgres_url(url: str) -> str:
-    """Ensure standard postgresql:// prefix instead of legacy postgres://."""
+    """Ensure standard postgresql:// prefix and strip unsupported channel_binding while preserving sslmode."""
     url = url.strip()
     if url.startswith("postgres://"):
         url = "postgresql://" + url[len("postgres://"):]
-    return url
+    parsed = urlparse(url)
+    if parsed.query:
+        q_pairs = parse_qsl(parsed.query, keep_blank_values=True)
+        # Filter out channel_binding parameter unsupported by psycopg2/libpq
+        filtered_pairs = [(k, v) for k, v in q_pairs if k != "channel_binding"]
+        new_query = urlencode(filtered_pairs)
+        parsed = parsed._replace(query=new_query)
+    return urlunparse(parsed)
 
 
 def migrate_database(sqlite_path: Path, pg_url: str) -> dict[str, Any]:

@@ -19,6 +19,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from backend.config import get_db_path
 
@@ -334,10 +335,17 @@ CREATE INDEX IF NOT EXISTS idx_engine_del_audit_time ON engine_deletion_audit(de
 
 
 def normalize_postgres_url(url: str) -> str:
+    """Ensure standard postgresql:// prefix and strip unsupported channel_binding while preserving sslmode."""
     url = url.strip()
     if url.startswith("postgres://"):
         url = "postgresql://" + url[len("postgres://"):]
-    return url
+    parsed = urlparse(url)
+    if parsed.query:
+        q_pairs = parse_qsl(parsed.query, keep_blank_values=True)
+        filtered_pairs = [(k, v) for k, v in q_pairs if k != "channel_binding"]
+        new_query = urlencode(filtered_pairs)
+        parsed = parsed._replace(query=new_query)
+    return urlunparse(parsed)
 
 
 class DualAccessRow(dict):
