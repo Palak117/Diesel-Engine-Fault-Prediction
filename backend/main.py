@@ -78,6 +78,8 @@ def create_app(
     # ------------------------------------------------------------------
     # Health, Schema, Metrics & Presets
     # ------------------------------------------------------------------
+    @app.get("/", tags=["System"], include_in_schema=False)
+    @app.get("/health", tags=["System"], include_in_schema=False)
     @app.get("/api/v1/health", tags=["System"])
     def health_check() -> dict[str, Any]:
         ml.ensure_loaded()
