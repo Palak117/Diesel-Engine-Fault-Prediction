@@ -624,17 +624,22 @@ class DatabaseManager:
             row = conn.execute("SELECT * FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
             if row:
                 return dict(row)
+            active_row = conn.execute(
+                "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+            ).fetchone()
+            auto_cls = "Operational" if int(active_row["cnt"]) < 10 else "Archived"
             now = utc_now_iso()
             conn.execute(
                 """
                 INSERT INTO engines (engine_id, name, engine_model, manufacturer, location, classification, status, notes, created_at, updated_at)
-                VALUES (?, ?, ?, '', ?, 'Operational', 'Healthy', ?, ?, ?)
+                VALUES (?, ?, ?, '', ?, ?, 'Healthy', ?, ?, ?)
                 """,
                 (
                     engine_id,
                     name or f"Engine {engine_id}",
                     "Automotive Diesel Engine V2 (17-Signal RDE)",
                     "Registered Telemetry Unit",
+                    auto_cls,
                     "Auto-registered from incoming telemetry.",
                     now,
                     now,
@@ -642,6 +647,14 @@ class DatabaseManager:
             )
             created = conn.execute("SELECT * FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
             return dict(created)
+
+    def count_active_engines(self) -> int:
+        """Count currently registered engines with classification != 'Archived'."""
+        with self.connection() as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+            ).fetchone()
+            return int(row["cnt"]) if row else 0
 
     def register_engine(
         self,
@@ -658,6 +671,17 @@ class DatabaseManager:
         with self.connection() as conn:
             existing = conn.execute("SELECT * FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
             if existing:
+                existing_class = existing["classification"]
+                # Transitioning from Archived to active (Operational or Test): verify 10-engine limit
+                if existing_class == "Archived" and valid_class != "Archived":
+                    active_row = conn.execute(
+                        "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+                    ).fetchone()
+                    if int(active_row["cnt"]) >= 10:
+                        raise ValueError(
+                            "Maximum limit of 10 registered engines reached. Archive or remove an existing active engine before reactivating this one."
+                        )
+
                 conn.execute(
                     """
                     UPDATE engines SET name = ?, engine_model = ?, location = ?, notes = ?, manufacturer = ?, classification = ?, updated_at = ?
@@ -666,6 +690,16 @@ class DatabaseManager:
                     (name, engine_model, location, notes, manufacturer, valid_class, now, engine_id),
                 )
             else:
+                # Brand new engine registration: enforce strict 10 active engines limit
+                if valid_class != "Archived":
+                    active_row = conn.execute(
+                        "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+                    ).fetchone()
+                    if int(active_row["cnt"]) >= 10:
+                        raise ValueError(
+                            "Maximum limit of 10 registered engines reached. Cannot register more than 10 active engines."
+                        )
+
                 conn.execute(
                     """
                     INSERT INTO engines (engine_id, name, engine_model, manufacturer, location, classification, status, notes, created_at, updated_at)
@@ -686,11 +720,20 @@ class DatabaseManager:
         if "classification" in filtered and filtered["classification"] not in ("Operational", "Test", "Archived"):
             filtered["classification"] = "Operational"
 
-        filtered["updated_at"] = utc_now_iso()
-        set_clauses = [f"{col} = ?" for col in filtered.keys()]
-        values = list(filtered.values()) + [engine_id]
-
         with self.connection() as conn:
+            existing = conn.execute("SELECT classification FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
+            if existing and existing["classification"] == "Archived" and filtered.get("classification") in ("Operational", "Test"):
+                active_row = conn.execute(
+                    "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+                ).fetchone()
+                if int(active_row["cnt"]) >= 10:
+                    raise ValueError(
+                        "Maximum limit of 10 registered engines reached. Cannot change classification to active while 10 engines are registered."
+                    )
+
+            filtered["updated_at"] = utc_now_iso()
+            set_clauses = [f"{col} = ?" for col in filtered.keys()]
+            values = list(filtered.values()) + [engine_id]
             conn.execute(
                 f"UPDATE engines SET {', '.join(set_clauses)} WHERE engine_id = ?",
                 values,
@@ -743,11 +786,20 @@ class DatabaseManager:
             return dict(row)
 
     def reactivate_engine(self, engine_id: str) -> dict[str, Any]:
-        """Reactivate an Archived engine back to Operational status."""
+        """Reactivate an Archived engine back to Operational status if under 10-engine limit."""
         with self.connection() as conn:
             existing = conn.execute("SELECT * FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
             if not existing:
                 raise ValueError(f"Engine '{engine_id}' not found.")
+            if existing["classification"] != "Archived":
+                return dict(existing)
+            active_row = conn.execute(
+                "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+            ).fetchone()
+            if int(active_row["cnt"]) >= 10:
+                raise ValueError(
+                    "Maximum limit of 10 registered engines reached. Cannot reactivate engine while 10 engines are currently active."
+                )
             now = utc_now_iso()
             conn.execute(
                 "UPDATE engines SET classification = 'Operational', updated_at = ? WHERE engine_id = ?",

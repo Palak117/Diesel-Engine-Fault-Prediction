@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { BarChart3, Download, FileText, RefreshCw, ShieldAlert } from 'lucide-react';
+import { BarChart3, Download, FileText, Info, RefreshCw, ShieldAlert } from 'lucide-react';
 import { api } from '../api/client';
-import { priorityBadgeClass, statusBadgeClass } from './Charts';
+import {
+  priorityBadgeClass,
+  statusBadgeClass,
+  EnginePredictionTrendChart,
+  MaintenanceOverviewChart,
+} from './Charts';
 import { ModelPerformanceSection } from './ModelPerformanceSection';
 
 export function AnalyticsAuditView({ selectedEngineId, metrics, refreshTick, isActive }) {
   const [scope, setScope] = useState('engine'); // 'engine' | 'fleet'
   const [summary, setSummary] = useState(null);
+  const [scopePredictions, setScopePredictions] = useState([]);
+  const [scopeMaintenance, setScopeMaintenance] = useState([]);
   const [report, setReport] = useState(null);
   const [loadingReport, setLoadingReport] = useState(false);
   const [error, setError] = useState('');
@@ -25,8 +32,20 @@ export function AnalyticsAuditView({ selectedEngineId, metrics, refreshTick, isA
       } else if (scope === 'archived') {
         targetClassification = 'Archived';
       }
-      const s = await api.getAnalyticsSummary(targetEngineId, targetClassification);
+      const [s, pRes, mRes] = await Promise.all([
+        api.getAnalyticsSummary(targetEngineId, targetClassification),
+        api.listPredictionHistory({
+          engine_id: scope === 'engine' ? selectedEngineId : undefined,
+          limit: 30,
+        }),
+        api.listMaintenance({
+          engine_id: scope === 'engine' ? selectedEngineId : undefined,
+          limit: 50,
+        }),
+      ]);
       setSummary(s);
+      setScopePredictions(pRes.items || []);
+      setScopeMaintenance(mRes.items || []);
     } catch (e) {
       setError(e.message || 'Failed to load analytics.');
     }
@@ -240,6 +259,47 @@ export function AnalyticsAuditView({ selectedEngineId, metrics, refreshTick, isA
           </div>
         </div>
       )}
+
+      {/* Operational Data Transparency & Integrity Callout */}
+      <div className="alert alert-info" style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+        <Info size={18} style={{ color: '#38bdf8', flexShrink: 0, marginTop: 2 }} />
+        <div style={{ flex: 1, fontSize: 12.5, lineHeight: 1.5 }}>
+          <strong>Operational Data Integrity:</strong> Live fleet analytics reflect actual persisted telemetry, inference latency, and work order tracking. Per rigorous machine learning methodology, production telemetry is not assigned synthetic "live accuracy" scores without verified ground-truth labels. Rigorous offline model benchmarks (evaluated on the untouched 314,000+ sample test split) are documented in Section 3 below.
+        </div>
+      </div>
+
+      {/* Real-Data Graphs: Prediction Trend & Maintenance Distribution */}
+      <div className="grid-2">
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">
+                <BarChart3 size={16} color="#22d3ee" />
+                Prediction Trend Timeline ({scope === 'engine' ? selectedEngineId : 'Fleet Samples'})
+              </h3>
+              <p className="section-sub">
+                Chronological timeline of model fault probability vs 0.45 decision threshold.
+              </p>
+            </div>
+          </div>
+          <EnginePredictionTrendChart predictions={scopePredictions} maxPoints={25} />
+        </div>
+
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">
+                <FileText size={16} color="#f59e0b" />
+                Work Order Distribution ({scope === 'engine' ? selectedEngineId : 'Fleet Tickets'})
+              </h3>
+              <p className="section-sub">
+                Breakdown of Open, In Progress, and Verified Resolved maintenance tickets.
+              </p>
+            </div>
+          </div>
+          <MaintenanceOverviewChart records={scopeMaintenance} />
+        </div>
+      </div>
 
       {/* 2. Engine Diagnostic Report Compiler (No RUL Section — Section 9.5 & 9.7) */}
       <div className="card">

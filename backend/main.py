@@ -251,28 +251,42 @@ def create_app(
     # ------------------------------------------------------------------
     @app.post("/api/v1/engines", tags=["Engines"], status_code=201)
     def create_or_update_engine(req: EngineCreateRequest) -> dict[str, Any]:
-        engine = db.register_engine(
-            engine_id=req.engine_id,
-            name=req.name,
-            engine_model=req.engine_model,
-            location=req.location,
-            notes=req.notes,
-            manufacturer=req.manufacturer,
-            classification=req.classification,
-        )
-        return {"engine": engine}
+        try:
+            engine = db.register_engine(
+                engine_id=req.engine_id,
+                name=req.name,
+                engine_model=req.engine_model,
+                location=req.location,
+                notes=req.notes,
+                manufacturer=req.manufacturer,
+                classification=req.classification,
+            )
+            return {"engine": engine}
+        except ValueError as err:
+            raise HTTPException(status_code=400, detail=str(err))
 
     @app.patch("/api/v1/engines/{engine_id}", tags=["Engines"])
     def update_engine(engine_id: str, req: EngineUpdateRequest) -> dict[str, Any]:
         existing = db.get_engine(engine_id)
         if not existing:
             raise HTTPException(status_code=404, detail=f"Engine '{engine_id}' not found.")
-        updated = db.update_engine(engine_id=engine_id, updates=req.model_dump(exclude_unset=True))
-        return {"engine": updated}
+        try:
+            updated = db.update_engine(engine_id=engine_id, updates=req.model_dump(exclude_unset=True))
+            return {"engine": updated}
+        except ValueError as err:
+            raise HTTPException(status_code=400, detail=str(err))
 
     @app.get("/api/v1/engines", tags=["Engines"])
-    def list_engines() -> dict[str, Any]:
-        return {"engines": db.list_engines()}
+    def list_engines(include_archived: bool = True) -> dict[str, Any]:
+        all_engines = db.list_engines()
+        active_count = sum(1 for e in all_engines if e.get("classification") != "Archived")
+        engines_out = all_engines if include_archived else [e for e in all_engines if e.get("classification") != "Archived"]
+        return {
+            "engines": engines_out,
+            "active_count": active_count,
+            "max_registered_limit": 10,
+            "limit_reached": active_count >= 10,
+        }
 
     @app.get("/api/v1/engines/{engine_id}", tags=["Engines"])
     def get_engine(engine_id: str) -> dict[str, Any]:
@@ -301,8 +315,11 @@ def create_app(
         existing = db.get_engine(engine_id)
         if not existing:
             raise HTTPException(status_code=404, detail=f"Engine '{engine_id}' not found.")
-        engine = db.reactivate_engine(engine_id)
-        return {"engine": engine, "message": f"Engine '{engine_id}' has been restored to Operational status."}
+        try:
+            engine = db.reactivate_engine(engine_id)
+            return {"engine": engine, "message": f"Engine '{engine_id}' has been restored to Operational status."}
+        except ValueError as err:
+            raise HTTPException(status_code=400, detail=str(err))
 
     @app.delete("/api/v1/engines/{engine_id}", tags=["Engines"])
     def delete_engine(engine_id: str, req: EngineDeleteRequest) -> dict[str, Any]:

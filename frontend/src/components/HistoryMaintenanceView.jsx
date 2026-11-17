@@ -13,7 +13,14 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../api/client';
-import { ProbabilityBars, ResidualBars, priorityBadgeClass, statusBadgeClass } from './Charts';
+import {
+  ProbabilityBars,
+  ResidualBars,
+  priorityBadgeClass,
+  statusBadgeClass,
+  EnginePredictionTrendChart,
+  MaintenanceOverviewChart,
+} from './Charts';
 
 const ALL_17_SIGNALS = [
   'EngRPM', 'EngTq', 'TempEGR', 'TempCoEGR', 'PrsEGR', 'EGR_position_desired',
@@ -40,11 +47,11 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
   const [diagRuns, setDiagRuns] = useState([]);
   const [readingRows, setReadingRows] = useState([]);
 
-  // Compact 5-record list states with independent View More / View Less toggles
-  const [showAllMaint, setShowAllMaint] = useState(false);
-  const [showAllPreds, setShowAllPreds] = useState(false);
-  const [showAllDiag, setShowAllDiag] = useState(false);
-  const [showAllReadings, setShowAllReadings] = useState(false);
+  // 5-record batch pagination states with independent View More (5 additional) controls
+  const [maintVisibleCount, setMaintVisibleCount] = useState(5);
+  const [predVisibleCount, setPredVisibleCount] = useState(5);
+  const [diagVisibleCount, setDiagVisibleCount] = useState(5);
+  const [readingVisibleCount, setReadingVisibleCount] = useState(5);
 
   const [draftEdits, setDraftEdits] = useState({});
   const [savingId, setSavingId] = useState(null);
@@ -220,19 +227,19 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
   }
 
   useEffect(() => {
-    setShowAllMaint(false);
-    setShowAllPreds(false);
-    setShowAllDiag(false);
-    setShowAllReadings(false);
+    setMaintVisibleCount(5);
+    setPredVisibleCount(5);
+    setDiagVisibleCount(5);
+    setReadingVisibleCount(5);
   }, [selectedEngineId]);
 
   const latestPred = predictionRows.length > 0 ? predictionRows[0] : null;
   const olderPreds = predictionRows.length > 1 ? predictionRows.slice(1) : [];
 
-  const visibleMaintRows = showAllMaint ? maintenanceRows : maintenanceRows.slice(0, 5);
-  const visibleOlderPreds = showAllPreds ? olderPreds : olderPreds.slice(0, 5);
-  const visibleDiagRuns = showAllDiag ? diagRuns : diagRuns.slice(0, 5);
-  const visibleReadingRows = showAllReadings ? readingRows : readingRows.slice(0, 5);
+  const visibleMaintRows = maintenanceRows.slice(0, maintVisibleCount);
+  const visibleOlderPreds = olderPreds.slice(0, predVisibleCount);
+  const visibleDiagRuns = diagRuns.slice(0, diagVisibleCount);
+  const visibleReadingRows = readingRows.slice(0, readingVisibleCount);
 
   return (
     <div className="stack-md">
@@ -310,6 +317,39 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
             </div>
           </div>
         )}
+      </div>
+
+      {/* Engine Prediction Trend & Maintenance Visual Overview */}
+      <div className="grid-2">
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">
+                <Activity size={16} color="#22d3ee" />
+                Prediction Trend Timeline — {selectedEngineId}
+              </h3>
+              <p className="section-sub">
+                Chronological timeline of model fault probability vs 0.45 decision threshold.
+              </p>
+            </div>
+          </div>
+          <EnginePredictionTrendChart predictions={predictionRows} maxPoints={25} />
+        </div>
+
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">
+                <ClipboardList size={16} color="#f59e0b" />
+                Work Order Distribution — {selectedEngineId}
+              </h3>
+              <p className="section-sub">
+                Current breakdown of active, in-progress, and verified resolved tickets.
+              </p>
+            </div>
+          </div>
+          <MaintenanceOverviewChart records={maintenanceRows} />
+        </div>
       </div>
 
       {/* Maintenance Work Orders */}
@@ -663,16 +703,30 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
             })}
             </div>
             {maintenanceRows.length > 5 && (
-              <div style={{ textAlign: 'center', marginTop: 12 }}>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline"
-                  onClick={() => setShowAllMaint(!showAllMaint)}
-                >
-                  {showAllMaint
-                    ? 'View Less (Show Latest 5)'
-                    : `View More (${maintenanceRows.length - 5} additional work orders)`}
-                </button>
+              <div style={{ textAlign: 'center', marginTop: 12, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                {maintVisibleCount < maintenanceRows.length ? (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline"
+                    onClick={() => setMaintVisibleCount((c) => Math.min(maintenanceRows.length, c + 5))}
+                  >
+                    View More (5 additional of {maintenanceRows.length - maintVisibleCount} remaining)
+                  </button>
+                ) : (
+                  <span className="mono" style={{ fontSize: 11.5, color: '#64748b' }}>
+                    All {maintenanceRows.length} work orders displayed
+                  </span>
+                )}
+                {maintVisibleCount > 5 && (
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ color: '#94a3b8' }}
+                    onClick={() => setMaintVisibleCount(5)}
+                  >
+                    Collapse to 5
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -736,16 +790,30 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
                 </table>
               </div>
               {olderPreds.length > 5 && (
-                <div style={{ textAlign: 'center', marginTop: 10 }}>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-outline"
-                    onClick={() => setShowAllPreds(!showAllPreds)}
-                  >
-                    {showAllPreds
-                      ? 'View Less (Show Latest 5)'
-                      : `View More (${olderPreds.length - 5} additional predictions)`}
-                  </button>
+                <div style={{ textAlign: 'center', marginTop: 10, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  {predVisibleCount < olderPreds.length ? (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline"
+                      onClick={() => setPredVisibleCount((c) => Math.min(olderPreds.length, c + 5))}
+                    >
+                      View More (5 additional of {olderPreds.length - predVisibleCount} remaining)
+                    </button>
+                  ) : (
+                    <span className="mono" style={{ fontSize: 11.5, color: '#64748b' }}>
+                      All {olderPreds.length} prior predictions displayed
+                    </span>
+                  )}
+                  {predVisibleCount > 5 && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      style={{ color: '#94a3b8' }}
+                      onClick={() => setPredVisibleCount(5)}
+                    >
+                      Collapse to 5
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -795,16 +863,30 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
                 </table>
               </div>
               {diagRuns.length > 5 && (
-                <div style={{ textAlign: 'center', marginTop: 10 }}>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-outline"
-                    onClick={() => setShowAllDiag(!showAllDiag)}
-                  >
-                    {showAllDiag
-                      ? 'View Less (Show Latest 5)'
-                      : `View More (${diagRuns.length - 5} additional runs)`}
-                  </button>
+                <div style={{ textAlign: 'center', marginTop: 10, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  {diagVisibleCount < diagRuns.length ? (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline"
+                      onClick={() => setDiagVisibleCount((c) => Math.min(diagRuns.length, c + 5))}
+                    >
+                      View More (5 additional of {diagRuns.length - diagVisibleCount} remaining)
+                    </button>
+                  ) : (
+                    <span className="mono" style={{ fontSize: 11.5, color: '#64748b' }}>
+                      All {diagRuns.length} diagnostic runs displayed
+                    </span>
+                  )}
+                  {diagVisibleCount > 5 && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      style={{ color: '#94a3b8' }}
+                      onClick={() => setDiagVisibleCount(5)}
+                    >
+                      Collapse to 5
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -857,16 +939,30 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
               </table>
             </div>
             {readingRows.length > 5 && (
-              <div style={{ textAlign: 'center', marginTop: 10 }}>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline"
-                  onClick={() => setShowAllReadings(!showAllReadings)}
-                >
-                  {showAllReadings
-                    ? 'View Less (Show Latest 5)'
-                    : `View More (${readingRows.length - 5} additional readings)`}
-                </button>
+              <div style={{ textAlign: 'center', marginTop: 10, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                {readingVisibleCount < readingRows.length ? (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline"
+                    onClick={() => setReadingVisibleCount((c) => Math.min(readingRows.length, c + 5))}
+                  >
+                    View More (5 additional of {readingRows.length - readingVisibleCount} remaining)
+                  </button>
+                ) : (
+                  <span className="mono" style={{ fontSize: 11.5, color: '#64748b' }}>
+                    All {readingRows.length} readings displayed
+                  </span>
+                )}
+                {readingVisibleCount > 5 && (
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ color: '#94a3b8' }}
+                    onClick={() => setReadingVisibleCount(5)}
+                  >
+                    Collapse to 5
+                  </button>
+                )}
               </div>
             )}
           </div>
