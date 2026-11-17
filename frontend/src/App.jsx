@@ -448,10 +448,20 @@ export default function App() {
                     : cls === 'Test'
                       ? 'badge-info'
                       : 'badge-muted';
+                const testCnt = Number(cur?.test_count ?? cur?.reading_count ?? 0);
+                const testLimit = testCnt >= 10;
                 return (
-                  <span className={`badge ${badgeStyle} mono`} title={`Engine classification: ${cls}`}>
-                    {cls}
-                  </span>
+                  <>
+                    <span className={`badge ${badgeStyle} mono`} title={`Engine classification: ${cls}`}>
+                      {cls}
+                    </span>
+                    <span
+                      className={`badge ${testLimit ? 'badge-high' : 'badge-info'} mono`}
+                      title={`Each registered engine has an independent allowance of up to 10 test runs (${testCnt}/10 used)`}
+                    >
+                      Tests: {testCnt}/10{testLimit ? ' (Limit)' : ''}
+                    </span>
+                  </>
                 );
               })()}
               <button
@@ -517,6 +527,7 @@ export default function App() {
           <div style={{ display: activeTab === 'workbench' ? 'block' : 'none' }}>
             <DiagnosticWorkbench
               selectedEngineId={selectedEngineId}
+              selectedEngine={engines.find((e) => e.engine_id === selectedEngineId)}
               schema={schema}
               capabilities={capabilities}
               presets={presets}
@@ -737,6 +748,7 @@ export default function App() {
                         <th>Engine ID</th>
                         <th>Name</th>
                         <th>Classification</th>
+                        <th>Tests (Max 10)</th>
                         <th>Status</th>
                         <th>Actions</th>
                       </tr>
@@ -744,6 +756,8 @@ export default function App() {
                     <tbody>
                       {activeEngines.map((e) => {
                         const isCurrent = e.engine_id === selectedEngineId;
+                        const testCnt = Number(e.test_count ?? e.reading_count ?? 0);
+                        const testLimit = testCnt >= 10;
                         return (
                           <tr key={e.engine_id} style={{ background: isCurrent ? 'rgba(34, 211, 238, 0.06)' : undefined }}>
                             <td className="mono" style={{ fontWeight: 600, color: isCurrent ? '#22d3ee' : '#fff' }}>
@@ -760,6 +774,15 @@ export default function App() {
                                 } mono`}
                               >
                                 {e.classification || 'Operational'}
+                              </span>
+                            </td>
+                            <td>
+                              <span
+                                className={`badge ${testLimit ? 'badge-high' : 'badge-healthy'} mono`}
+                                style={{ fontSize: 11 }}
+                                title={`${testCnt}/10 test runs used`}
+                              >
+                                {testCnt}/10{testLimit ? ' (Max)' : ''}
                               </span>
                             </td>
                             <td>

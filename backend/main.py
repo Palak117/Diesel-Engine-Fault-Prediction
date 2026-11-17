@@ -48,6 +48,7 @@ def create_app(
     async def lifespan(_app: FastAPI):
         ml.ensure_loaded()
         yield
+        db.close()
 
     app = FastAPI(
         title=APP_TITLE,
@@ -120,6 +121,19 @@ def create_app(
 
     @app.post("/api/v1/sensors/diagnose", tags=["Sensors"])
     def diagnose_individual_sensors(req: SensorDiagnoseRequest) -> dict[str, Any]:
+        db.ensure_engine(req.engine_id)
+        engine_info = db.get_engine(req.engine_id)
+        current_tests = int(engine_info.get("reading_count", 0)) if engine_info else 0
+        if current_tests >= 10:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Engine '{req.engine_id}' has reached the maximum allowance of 10 test runs ({current_tests}/10). "
+                    "Testing is completed for this engine. Additional test submissions are disabled. "
+                    "Please select another registered engine or archive an engine to register a new one."
+                ),
+            )
+
         input_mode = req.input_mode or req.reading.input_mode or "standardized_zscore"
         if input_mode == "physical_measurement":
             audit = convert_and_audit_inputs(
@@ -348,6 +362,20 @@ def create_app(
     def predict(req: PredictRequest) -> dict[str, Any]:
         db.ensure_engine(req.engine_id)
 
+        # Enforce Limit 2: Testing Per Engine (Maximum 10 test runs per registered engine)
+        engine_info = db.get_engine(req.engine_id)
+        current_tests = int(engine_info.get("reading_count", 0)) if engine_info else 0
+        new_tests = len(req.sequence) if req.sequence else 1
+        if current_tests >= 10:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Engine '{req.engine_id}' has reached the maximum allowance of 10 test runs ({current_tests}/10). "
+                    "Testing is completed for this engine. Additional test submissions are disabled. "
+                    "Please select another registered engine or archive an engine to register a new one."
+                ),
+            )
+
         effective_mode = req.input_mode
         if req.reading and getattr(req.reading, "input_mode", None) == "physical_measurement":
             effective_mode = "physical_measurement"
@@ -457,6 +485,10 @@ def create_app(
                 "latency_ms": result["latency_ms"],
                 "forecast": None,
                 "rul": ml.get_rul_capability_payload(health_residual_norm=result["health_residual_norm"]),
+                "engine_test_count": current_tests + (1 if req.save_to_history else 0),
+                "max_tests_per_engine": 10,
+                "test_limit_reached": (current_tests + (1 if req.save_to_history else 0)) >= 10,
+                "tests_remaining": max(0, 10 - (current_tests + (1 if req.save_to_history else 0))),
                 "raw_inputs": audit["raw_inputs"],
                 "converted_signals": audit["converted_signals"],
                 "unconverted_signals": [],
@@ -576,6 +608,10 @@ def create_app(
             "latency_ms": result["latency_ms"],
             "forecast": forecast_payload,
             "rul": ml.get_rul_capability_payload(health_residual_norm=result["health_residual_norm"]),
+            "engine_test_count": current_tests + (new_tests if req.save_to_history else 0),
+            "max_tests_per_engine": 10,
+            "test_limit_reached": (current_tests + (new_tests if req.save_to_history else 0)) >= 10,
+            "tests_remaining": max(0, 10 - (current_tests + (new_tests if req.save_to_history else 0))),
         }
 
     @app.get("/api/v1/predictions/history", tags=["Prediction"])

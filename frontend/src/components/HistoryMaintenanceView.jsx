@@ -899,7 +899,7 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
         <div className="card-header">
           <h3 className="card-title">
             <Database size={16} color="#22d3ee" />
-            Stored Sensor Readings History ({readingRows.length} most recent for {selectedEngineId})
+            Stored Sensor Readings History · Tests: {Math.min(readingRows.length, 10)}/10 runs recorded ({selectedEngineId})
           </h3>
         </div>
         {readingRows.length === 0 ? (

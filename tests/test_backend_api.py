@@ -721,9 +721,10 @@ def test_four_workflow_enhancements_and_scenarios(client: TestClient, sample_pre
     assert eng_verified["status"] == "Healthy"
 
     # Also test verification retest with STILL FAULTY readings
+    client.post("/api/v1/engines", json={"engine_id": "ENG-WO-RETEST", "name": "Work Order Retest Unit", "location": "Bay 4"})
     r_fault2 = client.post(
         "/api/v1/predict",
-        json={"engine_id": "ENG-WO-TEST", "sequence": map_seq, "save_to_history": True},
+        json={"engine_id": "ENG-WO-RETEST", "sequence": map_seq, "save_to_history": True},
     )
     wo_id2 = r_fault2.json()["maintenance_ticket_id"]
     r_verify_fail = client.post(
@@ -738,7 +739,7 @@ def test_four_workflow_enhancements_and_scenarios(client: TestClient, sample_pre
     v_fail_data = r_verify_fail.json()
     assert "Verification Failed" in v_fail_data["record"]["verification_status"]
     assert v_fail_data["comparison"]["after_repair"]["condition"] == "Faulty"
-    eng_still_faulty = client.get("/api/v1/engines/ENG-WO-TEST").json()["engine"]
+    eng_still_faulty = client.get("/api/v1/engines/ENG-WO-RETEST").json()["engine"]
     assert eng_still_faulty["status"] == "MAPLowDrift_70"
 
     # -------------------------------------------------------------------------

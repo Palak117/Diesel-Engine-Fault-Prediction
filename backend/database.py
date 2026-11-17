@@ -461,6 +461,7 @@ class DatabaseManager:
     def __init__(self, db_path: Path | None = None, database_url: str | None = None) -> None:
         raw_url = (database_url or os.environ.get("DATABASE_URL") or "").strip()
         self.is_postgres = raw_url.startswith("postgres://") or raw_url.startswith("postgresql://")
+        self._pg_pool: Any = None
         if self.is_postgres:
             self.database_url = normalize_postgres_url(raw_url)
             self.db_path = None
@@ -471,11 +472,26 @@ class DatabaseManager:
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
             self.init_db()
 
+    def _get_pg_pool(self) -> Any:
+        if self._pg_pool is None:
+            from psycopg2.pool import ThreadedConnectionPool
+            self._pg_pool = ThreadedConnectionPool(minconn=1, maxconn=10, dsn=self.database_url)
+        return self._pg_pool
+
+    def close(self) -> None:
+        """Close PostgreSQL connection pool gracefully on shutdown."""
+        if self.is_postgres and self._pg_pool is not None:
+            try:
+                self._pg_pool.closeall()
+            except Exception:
+                pass
+            self._pg_pool = None
+
     @contextmanager
     def connection(self) -> Iterator[Any]:
         if self.is_postgres:
-            import psycopg2
-            conn = psycopg2.connect(self.database_url)
+            pool = self._get_pg_pool()
+            conn = pool.getconn()
             wrapped = PostgresConnectionWrapper(conn)
             try:
                 yield wrapped
@@ -484,7 +500,7 @@ class DatabaseManager:
                 conn.rollback()
                 raise
             finally:
-                conn.close()
+                pool.putconn(conn)
         else:
             conn = sqlite3.connect(str(self.db_path), timeout=15.0, check_same_thread=False)
             conn.row_factory = sqlite3.Row
@@ -754,7 +770,16 @@ class DatabaseManager:
                 ORDER BY e.updated_at DESC
                 """
             ).fetchall()
-            return [dict(r) for r in rows]
+            out = []
+            for r in rows:
+                d = dict(r)
+                cnt = int(d.get("reading_count") or 0)
+                d["test_count"] = cnt
+                d["max_tests_limit"] = 10
+                d["test_limit_reached"] = cnt >= 10
+                d["tests_remaining"] = max(0, 10 - cnt)
+                out.append(d)
+            return out
 
     def get_engine(self, engine_id: str) -> dict[str, Any] | None:
         with self.connection() as conn:
@@ -769,7 +794,15 @@ class DatabaseManager:
                 """,
                 (engine_id,),
             ).fetchone()
-            return dict(row) if row else None
+            if not row:
+                return None
+            d = dict(row)
+            cnt = int(d.get("reading_count") or 0)
+            d["test_count"] = cnt
+            d["max_tests_limit"] = 10
+            d["test_limit_reached"] = cnt >= 10
+            d["tests_remaining"] = max(0, 10 - cnt)
+            return d
 
     def archive_engine(self, engine_id: str) -> dict[str, Any]:
         """Mark an engine as Archived while strictly preserving all historical records."""

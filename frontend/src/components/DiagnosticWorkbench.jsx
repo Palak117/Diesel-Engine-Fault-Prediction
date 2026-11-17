@@ -86,6 +86,7 @@ const PHYSICAL_UNITS_CONFIG = {
 
 export function DiagnosticWorkbench({
   selectedEngineId,
+  selectedEngine,
   schema,
   capabilities,
   presets,
@@ -160,6 +161,9 @@ export function DiagnosticWorkbench({
     setPartialResult(null);
     setError('');
   }, [selectedEngineId]);
+
+  const testCount = Number(selectedEngine?.test_count ?? selectedEngine?.reading_count ?? 0);
+  const isTestLimitReached = testCount >= 10;
 
   const filledCount = useMemo(
     () => ALL_17_SIGNALS.filter((s) => String(formValues[s] ?? '').trim() !== '').length,
@@ -418,7 +422,10 @@ export function DiagnosticWorkbench({
               <p className="section-sub">
                 Active Engine: <strong className="mono">{selectedEngineId}</strong> ·{' '}
                 <span className="mono">{filledCount}/17</span> entered
-                {filledCount > 0 && filledCount < 17 ? ' (Partial Sensor Check mode)' : ''}
+                {filledCount > 0 && filledCount < 17 ? ' (Partial Sensor Check mode)' : ''} ·{' '}
+                <span className={`badge ${isTestLimitReached ? 'badge-high' : 'badge-healthy'} mono`} style={{ fontSize: 11 }}>
+                  Tests: {testCount}/10{isTestLimitReached ? ' (Limit Reached)' : ''}
+                </span>
               </p>
             </div>
             <div className="row-gap" style={{ flexWrap: 'wrap' }}>
@@ -701,6 +708,17 @@ export function DiagnosticWorkbench({
             </div>
           </div>
 
+          {isTestLimitReached && (
+            <div className="alert alert-warning" style={{ marginTop: 12 }}>
+              <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
+              <div style={{ flex: 1, fontSize: 12 }}>
+                <strong>Test Limit Reached (10/10):</strong> Engine <code className="mono">{selectedEngineId}</code> has completed its full allowance of 10 test runs.
+                Additional test submissions are disabled for this engine.
+                To run further tests, please select another registered engine from the header or archive an engine to register a new one.
+              </div>
+            </div>
+          )}
+
           {error && (
             <div className="alert alert-danger" style={{ marginTop: 12 }}>
               <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
@@ -709,9 +727,15 @@ export function DiagnosticWorkbench({
           )}
 
           <div className="row-gap" style={{ marginTop: 14 }}>
-            <button type="submit" className="btn btn-primary" disabled={loading} style={{ flex: 1 }}>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={loading || isTestLimitReached}
+              title={isTestLimitReached ? `Engine ${selectedEngineId} has completed all 10 allowed test runs (10/10).` : 'Run Engine & Sensor Diagnosis'}
+              style={{ flex: 1, opacity: isTestLimitReached ? 0.6 : 1, cursor: isTestLimitReached ? 'not-allowed' : 'pointer' }}
+            >
               <Play size={15} />
-              {loading ? 'Running Backend Diagnosis...' : 'Run Engine & Sensor Diagnosis'}
+              {loading ? 'Running Backend Diagnosis...' : isTestLimitReached ? 'Test Limit Reached (10/10 Completed)' : 'Run Engine & Sensor Diagnosis'}
             </button>
           </div>
         </form>
