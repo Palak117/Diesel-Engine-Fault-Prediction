@@ -270,9 +270,7 @@ CREATE TABLE IF NOT EXISTS maintenance_records (
 CREATE INDEX IF NOT EXISTS idx_maintenance_engine_status
     ON maintenance_records(engine_id, status, id DESC);
 
-CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_open_work_orders
-    ON maintenance_records(engine_id, fault_category)
-    WHERE status IN ('Open', 'In Progress');
+DROP INDEX IF EXISTS idx_unique_open_work_orders;
 
 CREATE TABLE IF NOT EXISTS forecasts (
     id SERIAL PRIMARY KEY,

@@ -57,6 +57,9 @@ def test_postgres_schema_and_tables():
     assert len(TABLES_IN_ORDER) == 8
     for tbl in TABLES_IN_ORDER:
         assert f"CREATE TABLE IF NOT EXISTS {tbl}" in POSTGRES_SCHEMA_SQL
+    # Verify the faulty partial unique index is not created and is explicitly dropped
+    assert "CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_open_work_orders" not in POSTGRES_SCHEMA_SQL
+    assert "DROP INDEX IF EXISTS idx_unique_open_work_orders" in POSTGRES_SCHEMA_SQL
 
 
 def test_url_normalization():

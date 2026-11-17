@@ -119,9 +119,7 @@ CREATE TABLE IF NOT EXISTS maintenance_records (
 CREATE INDEX IF NOT EXISTS idx_maintenance_engine_status
     ON maintenance_records(engine_id, status, id DESC);
 
-CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_open_work_orders
-    ON maintenance_records(engine_id, fault_category)
-    WHERE status IN ('Open', 'In Progress');
+DROP INDEX IF EXISTS idx_unique_open_work_orders;
 
 -- 5. Forecasts Table
 CREATE TABLE IF NOT EXISTS forecasts (
@@ -231,12 +229,15 @@ def migrate_database(sqlite_path: Path, pg_url: str) -> dict[str, Any]:
 
     try:
         with p_conn.cursor() as cur:
-            print("1. Creating PostgreSQL schema and indexes...")
+            print("1. Creating PostgreSQL schema and dropping legacy unique index...")
             cur.execute(POSTGRES_SCHEMA_SQL)
+            print("2. Clearing any partial/incomplete records from previous attempt...")
+            tables_reversed = ", ".join(reversed(TABLES_IN_ORDER))
+            cur.execute(f"TRUNCATE TABLE {tables_reversed} CASCADE;")
             p_conn.commit()
-            print("   Schema created successfully.")
+            print("   Schema verified and staging tables cleared successfully.")
 
-        # Migrate each table in dependency order
+        # Migrate each table in dependency order within a single atomic transaction
         for table in TABLES_IN_ORDER:
             # Read columns and rows from SQLite
             s_cur = s_conn.execute(f"SELECT * FROM {table}")
@@ -244,7 +245,7 @@ def migrate_database(sqlite_path: Path, pg_url: str) -> dict[str, Any]:
             rows = [tuple(r) for r in s_cur.fetchall()]
             sqlite_count = len(rows)
 
-            print(f"2. Migrating {table}: {sqlite_count} rows...")
+            print(f"3. Migrating {table}: {sqlite_count} rows...")
 
             if rows:
                 col_names = ", ".join(cols)
@@ -253,7 +254,6 @@ def migrate_database(sqlite_path: Path, pg_url: str) -> dict[str, Any]:
 
                 with p_conn.cursor() as cur:
                     execute_batch(cur, insert_sql, rows, page_size=100)
-                p_conn.commit()
 
             # Verify PostgreSQL count
             with p_conn.cursor() as cur:
@@ -266,11 +266,10 @@ def migrate_database(sqlite_path: Path, pg_url: str) -> dict[str, Any]:
                     cur.execute(
                         f"SELECT setval(pg_get_serial_sequence('{table}', 'id'), COALESCE((SELECT MAX(id) FROM {table}), 1));"
                     )
-                p_conn.commit()
 
             stats[table] = {"sqlite": sqlite_count, "postgres": pg_count}
             print(f"   -> {table}: SQLite={sqlite_count} | Postgres={pg_count} | MATCH: {sqlite_count == pg_count}")
-            assert sqlite_count == pg_count, f"Count mismatch on {table}: {sqlite_count} != {pg_count}"
+            assert sqlite_count == pg_count, f"Count mismatch on {table}: SQLite={sqlite_count} != Postgres={pg_count}"
 
         p_conn.commit()
         print("\nAll tables migrated and verified successfully!")
