@@ -370,6 +370,10 @@ class PostgresCursorWrapper:
     def description(self) -> Any:
         return self._cur.description
 
+    @property
+    def rowcount(self) -> int:
+        return int(self._cur.rowcount or 0)
+
     def fetchone(self) -> DualAccessRow | None:
         row = self._cur.fetchone()
         if row is None:
