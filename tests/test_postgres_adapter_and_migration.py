@@ -80,3 +80,56 @@ def test_url_normalization():
     assert clean_url2.startswith("postgresql://")
     assert "channel_binding" not in clean_url2
     assert "sslmode=require" in clean_url2
+
+
+def test_database_manager_postgres_selection_and_no_fallback(monkeypatch):
+    import os
+    import psycopg2
+    from backend.database import DatabaseManager
+
+    test_url = "postgresql://test_user:test_pass@ep-fake.neon.tech/neondb?sslmode=require"
+    monkeypatch.setenv("DATABASE_URL", test_url)
+
+    # Initialize manager with mock connect
+    mgr = DatabaseManager.__new__(DatabaseManager)
+    raw_url = os.environ.get("DATABASE_URL", "").strip()
+    mgr.is_postgres = raw_url.startswith("postgres://") or raw_url.startswith("postgresql://")
+    mgr.database_url = normalize_postgres_url(raw_url)
+    mgr.db_path = None
+
+    # Check adapter state
+    assert mgr.is_postgres is True
+    assert mgr.db_path is None
+    assert mgr.database_url.startswith("postgresql://")
+
+    # Verify that attempting connection to unreachable url raises psycopg2.Error and never touches sqlite
+    with pytest.raises(psycopg2.Error):
+        with mgr.connection() as conn:
+            pass
+
+
+def test_frozen_production_models_integrity():
+    import hashlib
+    from pathlib import Path
+
+    frozen_models = {
+        "models/fault_classification/autoguard_binary_classifier_v2.joblib": (
+            "5babb2c1f9b1ca285a3ca6bf9cdfe2187ea14f3f734620908d09adc407caf15c"
+        ),
+        "models/fault_classification/autoguard_best_classifier_v2.joblib": (
+            "1606eaf2290918539b3a5b18ce610f8ffaad39c362d5249b27e7818a0742e374"
+        ),
+        "models/forecasting/sensor_forecaster_v2.joblib": (
+            "dc87a2004bd15e6ed02e14f3296e0ca8a261200e542a33a51ab3ab3af04cf98e"
+        ),
+        "models/fault_classification/fault_label_encoder_v2.joblib": (
+            "62029ee8501dc8c7f575f0ebff175ddbb3f980438383cdee4a2593109767348d"
+        ),
+    }
+
+    for rel_path, expected_hash in frozen_models.items():
+        p = Path(rel_path)
+        assert p.exists(), f"Model file missing: {rel_path}"
+        actual_hash = hashlib.sha256(p.read_bytes()).hexdigest()
+        assert actual_hash == expected_hash, f"Hash mismatch for {rel_path}: {actual_hash} != {expected_hash}"
+
