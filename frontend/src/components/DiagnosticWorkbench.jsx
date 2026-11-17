@@ -163,7 +163,7 @@ export function DiagnosticWorkbench({
   }, [selectedEngineId]);
 
   const testCount = Number(selectedEngine?.test_count ?? selectedEngine?.reading_count ?? 0);
-  const isTestLimitReached = testCount >= 10;
+  const isTestLimitReached = testCount >= 20;
 
   const filledCount = useMemo(
     () => ALL_17_SIGNALS.filter((s) => String(formValues[s] ?? '').trim() !== '').length,
@@ -289,6 +289,21 @@ export function DiagnosticWorkbench({
 
       if (Object.keys(provided).length === 0) {
         throw new Error('Enter at least one supported sensor reading before running diagnosis.');
+      }
+
+      if (inputMode === 'standardized_zscore') {
+        // Guard against physical magnitudes in Z-score mode (e.g. 1850 RPM or 235 °C)
+        for (const [sig, val] of Object.entries(provided)) {
+          if (sig === 'EGR_position_desired') {
+            if (val < -5 || val > 105) {
+              throw new Error(`Signal '${sig}' value (${val}) is outside valid percentage range [0, 100%].`);
+            }
+          } else if (['EngRPM', 'TempEGR', 'ExTemp', 'MAP', 'HPCOutTemp', 'HPCInTemp', 'EngTq'].includes(sig) && Math.abs(val) > 50) {
+            throw new Error(`Signal '${sig}' value (${val}) appears to be a physical measurement. Standardized Z-Score mode expects normalized values (-15σ to +15σ). Please switch to 'Actual Physical Measurements' mode to submit raw engineering units.`);
+          } else if (Math.abs(val) > 25) {
+            throw new Error(`Signal '${sig}' value (${val}σ) exceeds realistic standardized range (-25σ to +25σ). Please check your input or switch to 'Actual Physical Measurements' mode.`);
+          }
+        }
       }
 
       if (inputMode === 'physical_measurement') {
@@ -424,7 +439,7 @@ export function DiagnosticWorkbench({
                 <span className="mono">{filledCount}/17</span> entered
                 {filledCount > 0 && filledCount < 17 ? ' (Partial Sensor Check mode)' : ''} ·{' '}
                 <span className={`badge ${isTestLimitReached ? 'badge-high' : 'badge-healthy'} mono`} style={{ fontSize: 11 }}>
-                  Tests: {testCount}/10{isTestLimitReached ? ' (Limit Reached)' : ''}
+                  Tests: {testCount}/20{isTestLimitReached ? ' (Limit Reached)' : ''}
                 </span>
               </p>
             </div>
@@ -712,9 +727,9 @@ export function DiagnosticWorkbench({
             <div className="alert alert-warning" style={{ marginTop: 12 }}>
               <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ flex: 1, fontSize: 12 }}>
-                <strong>Test Limit Reached (10/10):</strong> Engine <code className="mono">{selectedEngineId}</code> has completed its full allowance of 10 test runs.
+                <strong>Test Limit Reached (20/20):</strong> Engine <code className="mono">{selectedEngineId}</code> has completed its full allowance of 20 test runs.
                 Additional test submissions are disabled for this engine.
-                To run further tests, please select another registered engine from the header or archive an engine to register a new one.
+                To run further tests, please select another registered engine from the header or register a new one.
               </div>
             </div>
           )}
@@ -731,11 +746,11 @@ export function DiagnosticWorkbench({
               type="submit"
               className="btn btn-primary"
               disabled={loading || isTestLimitReached}
-              title={isTestLimitReached ? `Engine ${selectedEngineId} has completed all 10 allowed test runs (10/10).` : 'Run Engine & Sensor Diagnosis'}
+              title={isTestLimitReached ? `Engine ${selectedEngineId} has completed all 20 allowed test runs (20/20).` : 'Run Engine & Sensor Diagnosis'}
               style={{ flex: 1, opacity: isTestLimitReached ? 0.6 : 1, cursor: isTestLimitReached ? 'not-allowed' : 'pointer' }}
             >
               <Play size={15} />
-              {loading ? 'Running Backend Diagnosis...' : isTestLimitReached ? 'Test Limit Reached (10/10 Completed)' : 'Run Engine & Sensor Diagnosis'}
+              {loading ? 'Running Backend Diagnosis...' : isTestLimitReached ? 'Test Limit Reached (20/20 Completed)' : 'Run Engine & Sensor Diagnosis'}
             </button>
           </div>
         </form>

@@ -66,10 +66,20 @@ def create_app(
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=[
+            "https://autoguard-ai-frontend-h74t.onrender.com",
+            "http://localhost:5173",
+            "http://localhost:3000",
+            "http://localhost:8000",
+            "http://127.0.0.1:5173",
+            "http://127.0.0.1:3000",
+            "http://127.0.0.1:8000",
+        ],
+        allow_origin_regex=r"^https?://.*\.onrender\.com$",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
+        expose_headers=["*"],
     )
 
     @app.exception_handler(ValueError)
@@ -124,17 +134,18 @@ def create_app(
         db.ensure_engine(req.engine_id)
         engine_info = db.get_engine(req.engine_id)
         current_tests = int(engine_info.get("reading_count", 0)) if engine_info else 0
-        if current_tests >= 10:
+        if current_tests >= 20:
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Engine '{req.engine_id}' has reached the maximum allowance of 10 test runs ({current_tests}/10). "
+                    f"Engine '{req.engine_id}' has reached the maximum allowance of 20 test runs ({current_tests}/20). "
                     "Testing is completed for this engine. Additional test submissions are disabled. "
-                    "Please select another registered engine or archive an engine to register a new one."
+                    "Please select another registered engine or register a new test engine."
                 ),
             )
 
         input_mode = req.input_mode or req.reading.input_mode or "standardized_zscore"
+
         if input_mode == "physical_measurement":
             audit = convert_and_audit_inputs(
                 raw_inputs=req.reading.to_optional_dict(),
@@ -293,13 +304,19 @@ def create_app(
     @app.get("/api/v1/engines", tags=["Engines"])
     def list_engines(include_archived: bool = True) -> dict[str, Any]:
         all_engines = db.list_engines()
-        active_count = sum(1 for e in all_engines if e.get("classification") != "Archived")
+        operational_count = sum(1 for e in all_engines if e.get("classification") == "Operational")
+        test_count = sum(1 for e in all_engines if e.get("classification") == "Test")
+        archived_count = sum(1 for e in all_engines if e.get("classification") == "Archived")
         engines_out = all_engines if include_archived else [e for e in all_engines if e.get("classification") != "Archived"]
         return {
             "engines": engines_out,
-            "active_count": active_count,
-            "max_registered_limit": 10,
-            "limit_reached": active_count >= 10,
+            "active_count": operational_count + test_count,
+            "operational_count": operational_count,
+            "test_count": test_count,
+            "archived_count": archived_count,
+            "max_registered_limit": 15,
+            "max_tests_limit": 20,
+            "limit_reached": operational_count >= 15,
         }
 
     @app.get("/api/v1/engines/{engine_id}", tags=["Engines"])
@@ -362,17 +379,17 @@ def create_app(
     def predict(req: PredictRequest) -> dict[str, Any]:
         db.ensure_engine(req.engine_id)
 
-        # Enforce Limit 2: Testing Per Engine (Maximum 10 test runs per registered engine)
+        # Enforce Limit 2: Testing Per Engine (Maximum 20 test runs per registered engine)
         engine_info = db.get_engine(req.engine_id)
         current_tests = int(engine_info.get("reading_count", 0)) if engine_info else 0
         new_tests = len(req.sequence) if req.sequence else 1
-        if current_tests >= 10:
+        if current_tests >= 20:
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Engine '{req.engine_id}' has reached the maximum allowance of 10 test runs ({current_tests}/10). "
+                    f"Engine '{req.engine_id}' has reached the maximum allowance of 20 test runs ({current_tests}/20). "
                     "Testing is completed for this engine. Additional test submissions are disabled. "
-                    "Please select another registered engine or archive an engine to register a new one."
+                    "Please select another registered engine or register a new test engine."
                 ),
             )
 
@@ -486,9 +503,9 @@ def create_app(
                 "forecast": None,
                 "rul": ml.get_rul_capability_payload(health_residual_norm=result["health_residual_norm"]),
                 "engine_test_count": current_tests + (1 if req.save_to_history else 0),
-                "max_tests_per_engine": 10,
-                "test_limit_reached": (current_tests + (1 if req.save_to_history else 0)) >= 10,
-                "tests_remaining": max(0, 10 - (current_tests + (1 if req.save_to_history else 0))),
+                "max_tests_per_engine": 20,
+                "test_limit_reached": (current_tests + (1 if req.save_to_history else 0)) >= 20,
+                "tests_remaining": max(0, 20 - (current_tests + (1 if req.save_to_history else 0))),
                 "raw_inputs": audit["raw_inputs"],
                 "converted_signals": audit["converted_signals"],
                 "unconverted_signals": [],
@@ -609,9 +626,9 @@ def create_app(
             "forecast": forecast_payload,
             "rul": ml.get_rul_capability_payload(health_residual_norm=result["health_residual_norm"]),
             "engine_test_count": current_tests + (new_tests if req.save_to_history else 0),
-            "max_tests_per_engine": 10,
-            "test_limit_reached": (current_tests + (new_tests if req.save_to_history else 0)) >= 10,
-            "tests_remaining": max(0, 10 - (current_tests + (new_tests if req.save_to_history else 0))),
+            "max_tests_per_engine": 20,
+            "test_limit_reached": (current_tests + (new_tests if req.save_to_history else 0)) >= 20,
+            "tests_remaining": max(0, 20 - (current_tests + (new_tests if req.save_to_history else 0))),
         }
 
     @app.get("/api/v1/predictions/history", tags=["Prediction"])

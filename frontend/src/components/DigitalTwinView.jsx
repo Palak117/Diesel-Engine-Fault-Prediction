@@ -412,26 +412,34 @@ export function DigitalTwinView({ selectedEngineId, onDataMutated, isActive }) {
                   {twin.last_input_mode === 'physical_measurement' ? 'Physical Mode' : 'Z-Score Mode'}
                 </span>
               </div>
-              {twin.last_input_mode === 'physical_measurement' && twin.operating_point_physical ? (
-                <>
-                  <div className="kpi-value mono" style={{ fontSize: 13 }}>
-                    {twin.operating_point_physical.EngRPM ?? '—'} RPM · {twin.operating_point_physical.EngTq ?? '—'} Nm
-                  </div>
-                  <div className="kpi-note mono">
-                    MAP {twin.operating_point_physical.MAP ?? '—'} kPa · MAF {twin.operating_point_physical.MAF ?? '—'} g/s
-                    {' '}(model z: {twin.operating_point?.EngRPM}σ, {twin.operating_point?.MAF}σ)
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="kpi-value mono" style={{ fontSize: 13 }}>
-                    RPM {twin.operating_point?.EngRPM}σ · Tq {twin.operating_point?.EngTq}σ
-                  </div>
-                  <div className="kpi-note mono">
-                    Standardized Z-Score (μ≈0, σ≈1) · MAP {twin.operating_point?.MAP}σ · MAF {twin.operating_point?.MAF}σ
-                  </div>
-                </>
-              )}
+              {(() => {
+                const rpmVal = Number(twin.operating_point?.EngRPM ?? 0);
+                const isPhysMode = twin.last_input_mode === 'physical_measurement' || Math.abs(rpmVal) > 50;
+                if (isPhysMode && (twin.operating_point_physical || Math.abs(rpmVal) > 50)) {
+                  const p = twin.operating_point_physical || twin.operating_point;
+                  return (
+                    <>
+                      <div className="kpi-value mono" style={{ fontSize: 13 }}>
+                        {p?.EngRPM ?? '—'} RPM · {p?.EngTq ?? '—'} Nm
+                      </div>
+                      <div className="kpi-note mono">
+                        MAP {p?.MAP ?? '—'} kPa · MAF {p?.MAF ?? '—'} g/s
+                        {twin.operating_point_physical && twin.operating_point ? ` (model z: ${twin.operating_point?.EngRPM}σ, ${twin.operating_point?.MAF}σ)` : ''}
+                      </div>
+                    </>
+                  );
+                }
+                return (
+                  <>
+                    <div className="kpi-value mono" style={{ fontSize: 13 }}>
+                      RPM {twin.operating_point?.EngRPM}σ · Tq {twin.operating_point?.EngTq}σ
+                    </div>
+                    <div className="kpi-note mono">
+                      Standardized Z-Score (μ≈0, σ≈1) · MAP {twin.operating_point?.MAP}σ · MAF {twin.operating_point?.MAF}σ
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
 
@@ -696,6 +704,7 @@ export function DigitalTwinView({ selectedEngineId, onDataMutated, isActive }) {
         twin={twin}
         streamData={streamData}
         selectedEngineId={selectedEngineId}
+        inputMode={twin?.last_input_mode}
         isSimulated={Boolean(twin?.is_simulated || streamData?.stream_audit?.monitoring_mode?.includes('Simulated'))}
       />
     </div>

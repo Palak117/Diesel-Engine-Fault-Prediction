@@ -282,7 +282,7 @@ function formatTsUtc(ts) {
   return `${String(ts).replace('T', ' ').slice(0, 23)} UTC`;
 }
 
-export function Engine3DView({ twin, streamData, selectedEngineId, isSimulated }) {
+export function Engine3DView({ twin, streamData, selectedEngineId, isSimulated, inputMode: propInputMode }) {
   const mountRef = useRef(null);
   const sceneRef = useRef(null);
   const rendererRef = useRef(null);
@@ -319,7 +319,7 @@ export function Engine3DView({ twin, streamData, selectedEngineId, isSimulated }
     twin && (twin.has_telemetry === true || latestReading || twin.last_recorded_at || twin.current_ml_state)
   );
 
-  const inputMode = latestReading?.input_mode || twin?.last_input_mode || 'standardized_zscore';
+  const inputMode = propInputMode || latestReading?.input_mode || twin?.last_input_mode || 'standardized_zscore';
   const isPhysicalMode = inputMode === 'physical_measurement';
   const rawInputs = latestReading?.raw_inputs || twin?.last_raw_inputs || {};
   const modelZSignals = useMemo(() => extractModelZSignals(twin, latestReading), [twin, latestReading]);
@@ -1394,6 +1394,8 @@ export function Engine3DView({ twin, streamData, selectedEngineId, isSimulated }
                   } else if (hasZ) {
                     if (sig === 'EGR_position_desired') {
                       primaryText = `${Number(zVal).toFixed(2)} % (0–75 raw)`;
+                    } else if (['EngRPM', 'TempEGR', 'ExTemp', 'MAP', 'HPCOutTemp', 'HPCInTemp', 'EngTq'].includes(sig) && Math.abs(Number(zVal)) > 30) {
+                      primaryText = `${Number(zVal).toFixed(2)} ${PHYSICAL_SIGNAL_UNITS[sig] || 'units'} (Raw Physical)`;
                     } else {
                       primaryText = `${Number(zVal).toFixed(3)} z-score (σ)`;
                     }

@@ -18,8 +18,6 @@ import {
   ResidualBars,
   priorityBadgeClass,
   statusBadgeClass,
-  EnginePredictionTrendChart,
-  MaintenanceOverviewChart,
 } from './Charts';
 
 const ALL_17_SIGNALS = [
@@ -319,38 +317,7 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
         )}
       </div>
 
-      {/* Engine Prediction Trend & Maintenance Visual Overview */}
-      <div className="grid-2">
-        <div className="card">
-          <div className="card-header">
-            <div>
-              <h3 className="card-title">
-                <Activity size={16} color="#22d3ee" />
-                Prediction Trend Timeline — {selectedEngineId}
-              </h3>
-              <p className="section-sub">
-                Chronological timeline of model fault probability vs 0.45 decision threshold.
-              </p>
-            </div>
-          </div>
-          <EnginePredictionTrendChart predictions={predictionRows} maxPoints={25} />
-        </div>
 
-        <div className="card">
-          <div className="card-header">
-            <div>
-              <h3 className="card-title">
-                <ClipboardList size={16} color="#f59e0b" />
-                Work Order Distribution — {selectedEngineId}
-              </h3>
-              <p className="section-sub">
-                Current breakdown of active, in-progress, and verified resolved tickets.
-              </p>
-            </div>
-          </div>
-          <MaintenanceOverviewChart records={maintenanceRows} />
-        </div>
-      </div>
 
       {/* Maintenance Work Orders */}
       <div className="card">
@@ -899,7 +866,7 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
         <div className="card-header">
           <h3 className="card-title">
             <Database size={16} color="#22d3ee" />
-            Stored Sensor Readings History · Tests: {Math.min(readingRows.length, 10)}/10 runs recorded ({selectedEngineId})
+            Stored Sensor Readings History · Tests: {Math.min(readingRows.length, 20)}/20 runs recorded ({selectedEngineId})
           </h3>
         </div>
         {readingRows.length === 0 ? (

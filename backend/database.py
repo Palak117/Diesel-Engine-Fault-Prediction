@@ -641,9 +641,9 @@ class DatabaseManager:
             if row:
                 return dict(row)
             active_row = conn.execute(
-                "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+                "SELECT COUNT(*) AS cnt FROM engines WHERE classification = 'Operational'"
             ).fetchone()
-            auto_cls = "Operational" if int(active_row["cnt"]) < 10 else "Archived"
+            auto_cls = "Operational" if int(active_row["cnt"]) < 15 else "Test"
             now = utc_now_iso()
             conn.execute(
                 """
@@ -663,6 +663,14 @@ class DatabaseManager:
             )
             created = conn.execute("SELECT * FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
             return dict(created)
+
+    def count_active_operational_engines(self) -> int:
+        """Count currently registered operational engines (classification == 'Operational')."""
+        with self.connection() as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) AS cnt FROM engines WHERE classification = 'Operational'"
+            ).fetchone()
+            return int(row["cnt"]) if row else 0
 
     def count_active_engines(self) -> int:
         """Count currently registered engines with classification != 'Archived'."""
@@ -686,18 +694,43 @@ class DatabaseManager:
         valid_class = classification if classification in ("Operational", "Test", "Archived") else "Operational"
         with self.connection() as conn:
             existing = conn.execute("SELECT * FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
-            if existing:
-                existing_class = existing["classification"]
-                # Transitioning from Archived to active (Operational or Test): verify 10-engine limit
-                if existing_class == "Archived" and valid_class != "Archived":
-                    active_row = conn.execute(
-                        "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+            existing_class = existing["classification"] if existing else None
+
+            # Automatic FIFO archival when registering or reactivating an Operational engine at 15-capacity
+            if valid_class == "Operational" and existing_class != "Operational":
+                active_op_cnt = int(conn.execute(
+                    "SELECT COUNT(*) AS cnt FROM engines WHERE classification = 'Operational'"
+                ).fetchone()["cnt"])
+
+                if active_op_cnt >= 15:
+                    # Find oldest eligible operational engine to archive (FIFO):
+                    # Safeguard: Never automatically archive an engine with an open work order or repair
+                    eligible = conn.execute(
+                        """
+                        SELECT e.engine_id FROM engines e
+                        WHERE e.classification = 'Operational'
+                          AND e.status != 'In Repair'
+                          AND (SELECT COUNT(*) FROM maintenance_records m WHERE m.engine_id = e.engine_id AND m.status IN ('Open', 'In Progress')) = 0
+                        ORDER BY e.created_at ASC
+                        LIMIT 1
+                        """
                     ).fetchone()
-                    if int(active_row["cnt"]) >= 10:
+
+                    if eligible:
+                        oldest_id = eligible["engine_id"]
+                        conn.execute(
+                            "UPDATE engines SET classification = 'Archived', updated_at = ? WHERE engine_id = ?",
+                            (now, oldest_id),
+                        )
+                    else:
                         raise ValueError(
-                            "Maximum limit of 10 registered engines reached. Archive or remove an existing active engine before reactivating this one."
+                            "Maximum limit of 15 active operational engines reached. "
+                            "Cannot automatically archive oldest engine because all active operational engines have "
+                            "open maintenance work orders or ongoing repairs. "
+                            "Please resolve active work orders or manually archive an engine before registering a new one."
                         )
 
+            if existing:
                 conn.execute(
                     """
                     UPDATE engines SET name = ?, engine_model = ?, location = ?, notes = ?, manufacturer = ?, classification = ?, updated_at = ?
@@ -706,16 +739,6 @@ class DatabaseManager:
                     (name, engine_model, location, notes, manufacturer, valid_class, now, engine_id),
                 )
             else:
-                # Brand new engine registration: enforce strict 10 active engines limit
-                if valid_class != "Archived":
-                    active_row = conn.execute(
-                        "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
-                    ).fetchone()
-                    if int(active_row["cnt"]) >= 10:
-                        raise ValueError(
-                            "Maximum limit of 10 registered engines reached. Cannot register more than 10 active engines."
-                        )
-
                 conn.execute(
                     """
                     INSERT INTO engines (engine_id, name, engine_model, manufacturer, location, classification, status, notes, created_at, updated_at)
@@ -738,14 +761,32 @@ class DatabaseManager:
 
         with self.connection() as conn:
             existing = conn.execute("SELECT classification FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
-            if existing and existing["classification"] == "Archived" and filtered.get("classification") in ("Operational", "Test"):
-                active_row = conn.execute(
-                    "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
-                ).fetchone()
-                if int(active_row["cnt"]) >= 10:
-                    raise ValueError(
-                        "Maximum limit of 10 registered engines reached. Cannot change classification to active while 10 engines are registered."
-                    )
+            if existing and existing["classification"] != "Operational" and filtered.get("classification") == "Operational":
+                active_op_cnt = int(conn.execute(
+                    "SELECT COUNT(*) AS cnt FROM engines WHERE classification = 'Operational'"
+                ).fetchone()["cnt"])
+                if active_op_cnt >= 15:
+                    eligible = conn.execute(
+                        """
+                        SELECT e.engine_id FROM engines e
+                        WHERE e.classification = 'Operational'
+                          AND e.status != 'In Repair'
+                          AND (SELECT COUNT(*) FROM maintenance_records m WHERE m.engine_id = e.engine_id AND m.status IN ('Open', 'In Progress')) = 0
+                        ORDER BY e.created_at ASC
+                        LIMIT 1
+                        """
+                    ).fetchone()
+                    if eligible:
+                        oldest_id = eligible["engine_id"]
+                        now_arch = utc_now_iso()
+                        conn.execute(
+                            "UPDATE engines SET classification = 'Archived', updated_at = ? WHERE engine_id = ?",
+                            (now_arch, oldest_id),
+                        )
+                    else:
+                        raise ValueError(
+                            "Maximum limit of 15 active operational engines reached. Cannot change classification to Operational while 15 engines are operational."
+                        )
 
             filtered["updated_at"] = utc_now_iso()
             set_clauses = [f"{col} = ?" for col in filtered.keys()]
@@ -775,9 +816,9 @@ class DatabaseManager:
                 d = dict(r)
                 cnt = int(d.get("reading_count") or 0)
                 d["test_count"] = cnt
-                d["max_tests_limit"] = 10
-                d["test_limit_reached"] = cnt >= 10
-                d["tests_remaining"] = max(0, 10 - cnt)
+                d["max_tests_limit"] = 20
+                d["test_limit_reached"] = cnt >= 20
+                d["tests_remaining"] = max(0, 20 - cnt)
                 out.append(d)
             return out
 
@@ -799,9 +840,9 @@ class DatabaseManager:
             d = dict(row)
             cnt = int(d.get("reading_count") or 0)
             d["test_count"] = cnt
-            d["max_tests_limit"] = 10
-            d["test_limit_reached"] = cnt >= 10
-            d["tests_remaining"] = max(0, 10 - cnt)
+            d["max_tests_limit"] = 20
+            d["test_limit_reached"] = cnt >= 20
+            d["tests_remaining"] = max(0, 20 - cnt)
             return d
 
     def archive_engine(self, engine_id: str) -> dict[str, Any]:
@@ -819,20 +860,39 @@ class DatabaseManager:
             return dict(row)
 
     def reactivate_engine(self, engine_id: str) -> dict[str, Any]:
-        """Reactivate an Archived engine back to Operational status if under 10-engine limit."""
+        """Reactivate an Archived engine back to Operational status if under 15-engine limit or via FIFO archival."""
         with self.connection() as conn:
             existing = conn.execute("SELECT * FROM engines WHERE engine_id = ?", (engine_id,)).fetchone()
             if not existing:
                 raise ValueError(f"Engine '{engine_id}' not found.")
-            if existing["classification"] != "Archived":
+            if existing["classification"] == "Operational":
                 return dict(existing)
             active_row = conn.execute(
-                "SELECT COUNT(*) AS cnt FROM engines WHERE classification != 'Archived'"
+                "SELECT COUNT(*) AS cnt FROM engines WHERE classification = 'Operational'"
             ).fetchone()
-            if int(active_row["cnt"]) >= 10:
-                raise ValueError(
-                    "Maximum limit of 10 registered engines reached. Cannot reactivate engine while 10 engines are currently active."
-                )
+            if int(active_row["cnt"]) >= 15:
+                # FIFO archival of oldest eligible operational engine
+                eligible = conn.execute(
+                    """
+                    SELECT e.engine_id FROM engines e
+                    WHERE e.classification = 'Operational'
+                      AND e.status != 'In Repair'
+                      AND (SELECT COUNT(*) FROM maintenance_records m WHERE m.engine_id = e.engine_id AND m.status IN ('Open', 'In Progress')) = 0
+                    ORDER BY e.created_at ASC
+                    LIMIT 1
+                    """
+                ).fetchone()
+                if eligible:
+                    oldest_id = eligible["engine_id"]
+                    now_arch = utc_now_iso()
+                    conn.execute(
+                        "UPDATE engines SET classification = 'Archived', updated_at = ? WHERE engine_id = ?",
+                        (now_arch, oldest_id),
+                    )
+                else:
+                    raise ValueError(
+                        "Maximum limit of 15 active operational engines reached. Cannot reactivate engine while 15 operational engines are active."
+                    )
             now = utc_now_iso()
             conn.execute(
                 "UPDATE engines SET classification = 'Operational', updated_at = ? WHERE engine_id = ?",

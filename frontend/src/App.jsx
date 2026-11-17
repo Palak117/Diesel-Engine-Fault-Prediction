@@ -76,10 +76,13 @@ export default function App() {
   const [manageErr, setManageErr] = useState('');
   const [manageSuccessMsg, setManageSuccessMsg] = useState('');
 
-  const activeEngines = engines.filter((e) => e.classification !== 'Archived');
+  const operationalEngines = engines.filter((e) => (e.classification || 'Operational') === 'Operational');
+  const testEngines = engines.filter((e) => e.classification === 'Test');
   const archivedEngines = engines.filter((e) => e.classification === 'Archived');
+  const activeEngines = engines.filter((e) => e.classification !== 'Archived');
+  const operationalCount = operationalEngines.length;
   const activeCount = activeEngines.length;
-  const isLimitReached = activeCount >= 10;
+  const isLimitReached = operationalCount >= 15;
 
   async function loadBootstrap() {
     setBackendError('');
@@ -144,12 +147,6 @@ export default function App() {
 
   async function handleCreateEngine(e) {
     e.preventDefault();
-    if (newEngineForm.classification !== 'Archived' && activeCount >= 10) {
-      setCreateErr(
-        'Maximum limit of 10 registered engines reached. Archive or remove an existing active engine before registering a new one.'
-      );
-      return;
-    }
     setCreatingEngine(true);
     setCreateErr('');
     try {
@@ -223,12 +220,6 @@ export default function App() {
 
   async function handleReactivateEngine(idToReactivate) {
     const targetId = idToReactivate || selectedEngineId;
-    if (activeCount >= 10) {
-      setManageErr(
-        'Maximum limit of 10 registered engines reached. Archive or remove an active engine before reactivating this one.'
-      );
-      return;
-    }
     setManageLoading(true);
     setManageErr('');
     try {
@@ -408,12 +399,24 @@ export default function App() {
               </button>
             )}
 
-            {/* Strict Registered Engine Count Badge (Max 10) */}
+            {/* Engine Fleet Badges */}
             <span
               className={`badge ${isLimitReached ? 'badge-high' : 'badge-healthy'} mono`}
-              title="Strict maximum limit of 10 registered non-archived fleet engines enforced"
+              title="Operational fleet capacity (max 15 active operational engines, FIFO archival enforced)"
             >
-              Registered Engines: {activeCount}/10{isLimitReached ? ' (Limit Reached)' : ''}
+              Operational: {operationalCount}/15{isLimitReached ? ' (Capacity)' : ''}
+            </span>
+            <span
+              className="badge badge-info mono"
+              title="Test & validation rigs (separate from operational fleet)"
+            >
+              Test Rigs: {testEngines.length}
+            </span>
+            <span
+              className="badge badge-muted mono"
+              title="Archived engines (history 100% preserved)"
+            >
+              Archived: {archivedEngines.length}
             </span>
 
             <div className="row-gap">
@@ -426,16 +429,30 @@ export default function App() {
                 value={selectedEngineId}
                 onChange={(e) => handleSelectEngine(e.target.value)}
               >
-                {activeEngines.map((e) => (
-                  <option key={e.engine_id} value={e.engine_id}>
-                    {e.engine_id}{e.name ? ` (${e.name})` : ''} [{e.classification || 'Operational'}]
-                  </option>
-                ))}
-                {/* If selected engine is currently archived (e.g. inspected via Manage), keep it visible */}
+                {operationalEngines.length > 0 && (
+                  <optgroup label={`Operational Fleet (${operationalEngines.length}/15)`}>
+                    {operationalEngines.map((e) => (
+                      <option key={e.engine_id} value={e.engine_id}>
+                        {e.engine_id}{e.name ? ` (${e.name})` : ''}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                {testEngines.length > 0 && (
+                  <optgroup label={`Test & Validation Rigs (${testEngines.length})`}>
+                    {testEngines.map((e) => (
+                      <option key={e.engine_id} value={e.engine_id}>
+                        {e.engine_id}{e.name ? ` (${e.name})` : ''}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
                 {archivedEngines.some((e) => e.engine_id === selectedEngineId) && (
-                  <option value={selectedEngineId}>
-                    {selectedEngineId} [Archived - Read Only]
-                  </option>
+                  <optgroup label="Archived (Inspecting)">
+                    <option value={selectedEngineId}>
+                      {selectedEngineId} [Archived - Read Only]
+                    </option>
+                  </optgroup>
                 )}
                 {activeEngines.length === 0 && <option value="ENG-001">ENG-001</option>}
               </select>
@@ -449,7 +466,7 @@ export default function App() {
                       ? 'badge-info'
                       : 'badge-muted';
                 const testCnt = Number(cur?.test_count ?? cur?.reading_count ?? 0);
-                const testLimit = testCnt >= 10;
+                const testLimit = testCnt >= 20;
                 return (
                   <>
                     <span className={`badge ${badgeStyle} mono`} title={`Engine classification: ${cls}`}>
@@ -457,9 +474,9 @@ export default function App() {
                     </span>
                     <span
                       className={`badge ${testLimit ? 'badge-high' : 'badge-info'} mono`}
-                      title={`Each registered engine has an independent allowance of up to 10 test runs (${testCnt}/10 used)`}
+                      title={`Each registered engine has an independent allowance of up to 20 test runs (${testCnt}/20 used)`}
                     >
-                      Tests: {testCnt}/10{testLimit ? ' (Limit)' : ''}
+                      Tests: {testCnt}/20{testLimit ? ' (Limit)' : ''}
                     </span>
                   </>
                 );
@@ -467,14 +484,8 @@ export default function App() {
               <button
                 type="button"
                 className="btn btn-sm"
-                onClick={() => {
-                  if (isLimitReached) {
-                    alert('Maximum limit of 10 registered engines reached. Archive or remove an existing active engine before registering a new one.');
-                    return;
-                  }
-                  setShowNewEngine(true);
-                }}
-                title={isLimitReached ? 'Maximum active engine registration limit (10) reached' : 'Register new engine profile'}
+                onClick={() => setShowNewEngine(true)}
+                title="Register new engine profile"
               >
                 <Plus size={14} /> Engine
               </button>
@@ -661,7 +672,7 @@ export default function App() {
                   <Settings size={18} /> Manage Registered Engines &amp; Fleet
                 </h3>
                 <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>
-                  Enforcing strict 10 active engines limit · Operational vs Test vs Archived
+                  Enforcing strict 15 active operational limit · Automatic FIFO archival · Operational vs Test vs Archived
                 </div>
               </div>
               <button
@@ -690,7 +701,7 @@ export default function App() {
                 className={`btn btn-sm ${manageModalTab === 'active' ? 'btn-primary' : ''}`}
                 onClick={() => setManageModalTab('active')}
               >
-                Active Fleet ({activeCount}/10)
+                Active Fleet ({activeCount}) · Operational ({operationalCount}/15)
               </button>
               <button
                 type="button"
@@ -728,16 +739,16 @@ export default function App() {
                 <div className="row-between" style={{ padding: '8px 12px', background: '#0b1120', borderRadius: 8 }}>
                   <div>
                     <span style={{ fontSize: 13, fontWeight: 600, color: '#f1f5f9' }}>
-                      Registered Active Fleet: {activeCount} / 10 maximum capacity
+                      Operational Fleet: {operationalCount} / 15 active capacity · Total Active: {activeCount}
                     </span>
                     <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>
                       {isLimitReached
-                        ? 'Capacity full: Must archive or delete an existing engine before registering new ones.'
-                        : `${10 - activeCount} registration slot(s) currently available.`}
+                        ? 'Operational capacity full (15/15): Registering a new operational engine will automatically archive the oldest eligible operational engine via FIFO.'
+                        : `${15 - operationalCount} operational slot(s) available before automatic FIFO archival.`}
                     </div>
                   </div>
                   <span className={`badge ${isLimitReached ? 'badge-high' : 'badge-healthy'} mono`}>
-                    {activeCount}/10 Active
+                    {operationalCount}/15 Operational
                   </span>
                 </div>
 
@@ -748,7 +759,7 @@ export default function App() {
                         <th>Engine ID</th>
                         <th>Name</th>
                         <th>Classification</th>
-                        <th>Tests (Max 10)</th>
+                        <th>Tests (Max 20)</th>
                         <th>Status</th>
                         <th>Actions</th>
                       </tr>
@@ -757,7 +768,7 @@ export default function App() {
                       {activeEngines.map((e) => {
                         const isCurrent = e.engine_id === selectedEngineId;
                         const testCnt = Number(e.test_count ?? e.reading_count ?? 0);
-                        const testLimit = testCnt >= 10;
+                        const testLimit = testCnt >= 20;
                         return (
                           <tr key={e.engine_id} style={{ background: isCurrent ? 'rgba(34, 211, 238, 0.06)' : undefined }}>
                             <td className="mono" style={{ fontWeight: 600, color: isCurrent ? '#22d3ee' : '#fff' }}>
@@ -780,9 +791,9 @@ export default function App() {
                               <span
                                 className={`badge ${testLimit ? 'badge-high' : 'badge-healthy'} mono`}
                                 style={{ fontSize: 11 }}
-                                title={`${testCnt}/10 test runs used`}
+                                title={`${testCnt}/20 test runs used`}
                               >
-                                {testCnt}/10{testLimit ? ' (Max)' : ''}
+                                {testCnt}/20{testLimit ? ' (Max)' : ''}
                               </span>
                             </td>
                             <td>
@@ -844,7 +855,7 @@ export default function App() {
                     Archived Engine Profiles ({archivedEngines.length})
                   </div>
                   <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>
-                    Archived engines do not count against the 10-engine limit. All historical telemetry, predictions, and work orders remain 100% preserved.
+                    Archived engines do not count against the 15-engine operational limit. All historical telemetry, predictions, and work orders remain 100% preserved.
                   </div>
                 </div>
 
@@ -898,13 +909,9 @@ export default function App() {
                                 <button
                                   type="button"
                                   className="btn btn-sm btn-primary"
-                                  disabled={manageLoading || isLimitReached}
+                                  disabled={manageLoading}
                                   onClick={() => handleReactivateEngine(e.engine_id)}
-                                  title={
-                                    isLimitReached
-                                      ? 'Cannot reactivate: Maximum 10 active engines already reached'
-                                      : 'Restore engine to Operational fleet'
-                                  }
+                                  title="Restore engine to active fleet (FIFO archival applies if operational capacity is reached)"
                                 >
                                   <CheckCircle2 size={12} /> Reactivate
                                 </button>
