@@ -1740,6 +1740,7 @@ class DatabaseManager:
     def clear_engine_history(self, engine_id: str) -> int:
         """Clear all stored telemetry readings for a specific engine."""
         with self.connection() as conn:
+            conn.execute("UPDATE predictions SET reading_id = NULL WHERE engine_id = ?", (engine_id,))
             cur = conn.execute("DELETE FROM sensor_readings WHERE engine_id = ?", (engine_id,))
             return cur.rowcount
 
