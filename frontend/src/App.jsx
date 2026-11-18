@@ -109,8 +109,9 @@ export default function App() {
       setPresets(pr.presets || {});
       setMetrics(met);
     } catch (e) {
+      const targetUrl = api.getBaseUrl ? api.getBaseUrl() : 'the configured API endpoint';
       setBackendError(
-        `Backend unreachable (${e.message}). Make sure FastAPI is running on http://127.0.0.1:8000.`
+        `Backend unreachable (${e.message}). Ensure the backend at ${targetUrl} is online and accessible.`
       );
     }
   }

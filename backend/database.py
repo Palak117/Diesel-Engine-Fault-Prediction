@@ -479,7 +479,7 @@ class DatabaseManager:
     def _get_pg_pool(self) -> Any:
         if self._pg_pool is None:
             from psycopg2.pool import ThreadedConnectionPool
-            self._pg_pool = ThreadedConnectionPool(minconn=1, maxconn=10, dsn=self.database_url)
+            self._pg_pool = ThreadedConnectionPool(minconn=1, maxconn=25, dsn=self.database_url)
         return self._pg_pool
 
     def close(self) -> None:
@@ -495,7 +495,16 @@ class DatabaseManager:
     def connection(self) -> Iterator[Any]:
         if self.is_postgres:
             pool = self._get_pg_pool()
-            conn = pool.getconn()
+            conn = None
+            for attempt in range(10):
+                try:
+                    conn = pool.getconn()
+                    break
+                except Exception as e:
+                    if "connection pool exhausted" in str(e).lower() and attempt < 9:
+                        time.sleep(0.05 * (1.5 ** attempt))
+                        continue
+                    raise
             wrapped = PostgresConnectionWrapper(conn)
             try:
                 yield wrapped
@@ -504,7 +513,11 @@ class DatabaseManager:
                 conn.rollback()
                 raise
             finally:
-                pool.putconn(conn)
+                if conn is not None:
+                    try:
+                        pool.putconn(conn)
+                    except Exception:
+                        pass
         else:
             conn = sqlite3.connect(str(self.db_path), timeout=15.0, check_same_thread=False)
             conn.row_factory = sqlite3.Row

@@ -1,8 +1,13 @@
-let rawBase = (import.meta.env?.VITE_API_BASE || '/api/v1').trim().replace(/\/$/, '');
+const DEFAULT_PROD_API = 'https://autoguard-ai-backend-h74t.onrender.com';
+let rawBase = (
+  import.meta.env?.VITE_API_BASE ||
+  (import.meta.env?.PROD ? DEFAULT_PROD_API : '') ||
+  '/api/v1'
+).trim().replace(/\/$/, '');
 if (rawBase && !rawBase.endsWith('/api/v1')) {
   rawBase = `${rawBase}/api/v1`;
 }
-const API_BASE = rawBase;
+export const API_BASE = rawBase;
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -149,4 +154,5 @@ export const api = {
   },
   getEngineReport: (engineId) =>
     request(`/analytics/report/${encodeURIComponent(engineId)}`),
+  getBaseUrl: () => API_BASE,
 };
