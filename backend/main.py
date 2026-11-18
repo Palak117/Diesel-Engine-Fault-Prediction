@@ -1,4 +1,4 @@
-"""FastAPI Application for AutoGuard AI V2 Predictive Maintenance Backend."""
+"""FastAPI Application for AutoGuard AI Predictive Maintenance Backend."""
 
 from __future__ import annotations
 
@@ -1264,7 +1264,7 @@ def create_app(
         twin["stream_audit"] = db.audit_sensor_stream(recent)
 
         return {
-            "report_title": f"AutoGuard AI V2 Diagnostic Report - {engine_id}",
+            "report_title": f"AutoGuard AI Diagnostic Report - {engine_id}",
             "generated_at": utc_now_iso(),
             "engine": engine,
             "digital_twin_snapshot": twin,

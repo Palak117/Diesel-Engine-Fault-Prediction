@@ -31,5 +31,5 @@ def get_db_path() -> Path:
 
 
 API_VERSION = "2.0.0"
-APP_TITLE = "AutoGuard AI — Predictive Maintenance Backend V2"
+APP_TITLE = "AutoGuard AI — Machine Learning-Based Diesel Engine Fault Prediction and Sensor Forecasting"
 

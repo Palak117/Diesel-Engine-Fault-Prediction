@@ -201,8 +201,10 @@ def test_physical_input_validation_and_safeguards():
 
 def test_work_order_integration_physical_mode():
     """Verify that a faulty physical diagnosis generates an actionable maintenance ticket with physical units."""
+    import uuid
+    test_eng_id = f"ENG-WO-{uuid.uuid4().hex[:6].upper()}"
     req = {
-        "engine_id": "ENG-WORK-ORDER-TEST",
+        "engine_id": test_eng_id,
         "input_mode": "physical_measurement",
         "reading": ROW_530100_PHYSICAL,
         "use_history_context": False,
@@ -210,10 +212,10 @@ def test_work_order_integration_physical_mode():
     }
     res = http.post(f"{BASE_URL}/api/v1/predict", json=req).json()
     ticket_id = res.get("maintenance_ticket_id")
-    assert ticket_id is not None, "Expected maintenance ticket to be generated for MAFLowDrift_70"
+    assert ticket_id is not None, f"Expected maintenance ticket to be generated for MAFLowDrift_70, got: {res}"
 
     # Verify ticket is accessible via maintenance API
-    maint_res = http.get(f"{BASE_URL}/api/v1/maintenance?engine_id=ENG-WORK-ORDER-TEST").json()
+    maint_res = http.get(f"{BASE_URL}/api/v1/maintenance?engine_id={test_eng_id}").json()
     assert maint_res["total"] >= 1
     ticket = next((t for t in maint_res["items"] if t["id"] == ticket_id), None)
     assert ticket is not None

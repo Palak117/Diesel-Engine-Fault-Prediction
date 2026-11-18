@@ -1,4 +1,4 @@
-# AutoGuard AI V2 — Intelligent Automotive Engine Condition Monitoring & Predictive Maintenance System
+# AutoGuard AI — Machine Learning-Based Diesel Engine Fault Prediction and Sensor Forecasting
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-2.0.0-009688.svg?style=flat&logo=fastapi)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-19.1.0-61DAFB.svg?style=flat&logo=react)](https://react.dev)
@@ -7,7 +7,7 @@
 [![SQLite](https://img.shields.io/badge/SQLite-WAL%20Mode-003B57.svg?style=flat&logo=sqlite)](https://sqlite.org)
 [![Tests](https://img.shields.io/badge/Tests-52%20Backend%20%7C%2013%20Frontend%20(100%25)-brightgreen.svg)]()
 
-AutoGuard AI V2 is an automotive-grade predictive maintenance and digital twin condition monitoring platform designed for turbocharged common-rail automotive diesel engines. The system integrates supervised condition screening, 10-class fault isolation, physics-informed residuals, multi-horizon autoregressive forecasting (+1, +3, +5, +10 steps), closed-loop maintenance work orders, fleet telemetry analytics, and an interactive **3D Diesel Engine Digital Twin** rendered directly in WebGL.
+AutoGuard AI is an automotive-grade predictive maintenance and digital twin condition monitoring platform designed for turbocharged common-rail automotive diesel engines. The system integrates supervised condition screening, 10-class fault isolation, physics-informed residuals, multi-horizon autoregressive forecasting (+1, +3, +5, +10 steps), closed-loop maintenance work orders, fleet telemetry analytics, and an interactive **3D Diesel Engine Digital Twin** rendered directly in WebGL.
 
 ---
 

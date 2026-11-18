@@ -477,14 +477,14 @@ class DatabaseManager:
             self.init_db()
 
     def _get_pg_pool(self) -> Any:
-        if self._pg_pool is None:
+        if getattr(self, "_pg_pool", None) is None:
             from psycopg2.pool import ThreadedConnectionPool
             self._pg_pool = ThreadedConnectionPool(minconn=1, maxconn=25, dsn=self.database_url)
         return self._pg_pool
 
     def close(self) -> None:
         """Close PostgreSQL connection pool gracefully on shutdown."""
-        if self.is_postgres and self._pg_pool is not None:
+        if self.is_postgres and getattr(self, "_pg_pool", None) is not None:
             try:
                 self._pg_pool.closeall()
             except Exception:

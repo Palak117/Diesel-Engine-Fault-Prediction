@@ -573,7 +573,7 @@ export function DigitalTwinView({ selectedEngineId, onDataMutated, isActive }) {
               7 Unavailable Telemetry Channels (Excluded from 17-Signal Diesel Twin Architecture)
             </div>
             <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 10px 0' }}>
-              AutoGuard AI V2 operates strictly on the 17 verified intake, boost, EGR, and exhaust sensors. The following physical engine channels are not instrumented on this test bench and are never fabricated:
+              AutoGuard AI operates strictly on the 17 verified intake, boost, EGR, and exhaust sensors. The following physical engine channels are not instrumented on this test bench and are never fabricated:
             </p>
             <div className="row-gap" style={{ flexWrap: 'wrap' }}>
               {(twin.unavailable_channels || [

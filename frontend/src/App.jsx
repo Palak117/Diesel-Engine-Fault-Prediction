@@ -308,7 +308,7 @@ export default function App() {
                 <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: '-0.01em' }}>
                   AutoGuard AI
                 </div>
-                <div style={{ fontSize: 11, color: '#64748b' }}>Predictive Maint V2</div>
+                <div style={{ fontSize: 11, color: '#64748b' }}>Predictive Maintenance</div>
               </div>
             )}
           </div>
@@ -381,10 +381,9 @@ export default function App() {
               <Menu size={16} />
             </button>
             <div>
-              <h1 className="header-title">AutoGuard AI — Predictive Maintenance V2</h1>
+              <h1 className="header-title">AutoGuard AI</h1>
               <div className="header-sub">
-                17-Signal Diesel Telemetry · Physics Residuals · Sensor-Level Maintenance ·
-                Multi-Horizon Forecasting
+                Machine Learning-Based Diesel Engine Fault Prediction and Sensor Forecasting
               </div>
             </div>
           </div>

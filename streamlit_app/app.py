@@ -26,7 +26,7 @@ from streamlit_app.components.analytics_audit_view import render_analytics_audit
 
 # Streamlit Page Configuration
 st.set_page_config(
-    page_title="AutoGuard AI V2 — Diesel Engine Condition Monitoring",
+    page_title="AutoGuard AI — Machine Learning-Based Diesel Engine Fault Prediction and Sensor Forecasting",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -57,7 +57,7 @@ st.markdown("""
 def main():
     # 1. Sidebar Navigation
     with st.sidebar:
-        st.markdown("## 🛡️ AutoGuard AI V2")
+        st.markdown("## 🛡️ AutoGuard AI")
         st.markdown("**Predictive Maintenance System**")
         st.caption("Euro-VI Automotive Diesel Engine Condition Monitoring & Fault Isolation")
         st.markdown("---")
@@ -100,9 +100,9 @@ def main():
         )
 
     # 2. Page Header
-    st.markdown('<div class="main-title">AutoGuard AI V2</div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-title">AutoGuard AI</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="sub-title">Machine Learning-Based Diesel Engine Fault Prediction and Predictive Maintenance</div>',
+        '<div class="sub-title">Machine Learning-Based Diesel Engine Fault Prediction and Sensor Forecasting</div>',
         unsafe_allow_html=True,
     )
 
