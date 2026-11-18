@@ -45,6 +45,7 @@ data/autoguard_v2_backup_*.db
 # 5. Local Cleanup Archives & Temporary Files
 artifacts/cleanup_backup_*.zip
 cleanup_backup/
+scratch/
 *.tmp
 *.log
 
