@@ -12,9 +12,11 @@ export const API_BASE = rawBase;
 async function request(path, options = {}, retries = 2) {
   const url = `${API_BASE}${path}`;
   try {
+    const isBodyMethod = options.method && options.method !== 'GET';
+    const defaultHeaders = isBodyMethod ? { 'Content-Type': 'application/json' } : {};
     const res = await fetch(url, {
       headers: {
-        'Content-Type': 'application/json',
+        ...defaultHeaders,
         ...(options.headers || {}),
       },
       ...options,
