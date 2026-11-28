@@ -111,17 +111,11 @@ export function DigitalTwinView({ selectedEngineId, onDataMutated, isActive }) {
   }
 
   useEffect(() => {
+    if (!isActive) return;
     setIngestMsg('');
     refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedEngineId]);
-
-  useEffect(() => {
-    if (isActive) {
-      refresh();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isActive]);
+  }, [selectedEngineId, isActive]);
 
   function parseAndValidateText(text) {
     const trimmed = text.trim();

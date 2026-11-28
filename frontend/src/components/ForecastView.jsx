@@ -89,22 +89,35 @@ export function ForecastView({ selectedEngineId, presets, onDataMutated, isActiv
     if (!engineToFetch) return;
     latestEngineRef.current = engineToFetch;
     setLoadingStream(true);
+
+    // 1. Fetch the essential engine telemetry stream readings
     try {
-      const [req, streamRes, fcHist, verifRes] = await Promise.all([
-        api.getForecastRequirements(),
-        api.getMonitoringStream(engineToFetch, 25, modeToFetch),
-        api.listForecastHistory({ engine_id: engineToFetch, limit: 15 }),
+      const streamRes = await api.getMonitoringStream(engineToFetch, 25, modeToFetch);
+      if (latestEngineRef.current === engineToFetch) {
+        setEngineStream(streamRes.readings || []);
+        setTotalStored(streamRes.total_stored ?? (streamRes.readings || []).length);
+        setError('');
+      }
+    } catch (streamErr) {
+      if (latestEngineRef.current === engineToFetch) {
+        setError(streamErr.message || 'Failed to load engine stream telemetry.');
+      }
+    }
+
+    // 2. Load requirements, forecast history, and verifications with graceful non-blocking fallbacks
+    try {
+      const [req, fcHist, verifRes] = await Promise.all([
+        requirements ? Promise.resolve(requirements) : api.getForecastRequirements().catch(() => null),
+        api.listForecastHistory({ engine_id: engineToFetch, limit: 15 }).catch(() => ({ items: [] })),
         api.getForecastVerifications(engineToFetch).catch(() => ({ verifications: [] })),
       ]);
-      if (latestEngineRef.current !== engineToFetch) return;
-      setRequirements(req);
-      setEngineStream(streamRes.readings || []);
-      setTotalStored(streamRes.total_stored ?? (streamRes.readings || []).length);
-      setForecastHistory(fcHist.items || []);
-      setVerifications(verifRes?.verifications || []);
-    } catch (e) {
-      if (latestEngineRef.current !== engineToFetch) return;
-      setError(e.message || 'Failed to load engine forecast context.');
+      if (latestEngineRef.current === engineToFetch) {
+        if (req) setRequirements(req);
+        if (fcHist?.items) setForecastHistory(fcHist.items);
+        if (verifRes?.verifications) setVerifications(verifRes.verifications);
+      }
+    } catch {
+      // Non-critical background metadata failure does not block reading history
     } finally {
       if (latestEngineRef.current === engineToFetch) {
         setLoadingStream(false);
@@ -113,20 +126,13 @@ export function ForecastView({ selectedEngineId, presets, onDataMutated, isActiv
   }
 
   useEffect(() => {
+    if (!isActive) return;
     latestEngineRef.current = selectedEngineId;
     setResult(null);
     setError('');
-    setEngineStream([]);
-    refreshEngineState(selectedEngineId);
+    refreshEngineState(selectedEngineId, forecastInputMode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedEngineId]);
-
-  useEffect(() => {
-    if (isActive) {
-      refreshEngineState(selectedEngineId, forecastInputMode);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isActive]);
+  }, [selectedEngineId, isActive]);
 
   useEffect(() => {
     function handleOutsideClick() {

@@ -111,6 +111,7 @@ export function HistoryMaintenanceView({ selectedEngineId, refreshTick, onDataMu
   }
 
   useEffect(() => {
+    if (!isActive) return;
     setDetailPred(null);
     loadEngineHistories();
     // eslint-disable-next-line react-hooks/exhaustive-deps

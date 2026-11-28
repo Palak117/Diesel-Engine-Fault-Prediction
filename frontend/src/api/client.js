@@ -32,7 +32,9 @@ async function request(path, options = {}, retries = 2) {
 
     if (!res.ok) {
       let msg = `HTTP ${res.status}`;
-      if (data?.detail) {
+      if (res.status === 429) {
+        msg = 'Cloudflare rate limit active on backend (HTTP 429). Please wait a moment.';
+      } else if (data?.detail) {
         if (Array.isArray(data.detail)) {
           msg = data.detail.map((d) => `${(d.loc || []).join('.')}: ${d.msg}`).join(' | ');
         } else {
@@ -46,8 +48,8 @@ async function request(path, options = {}, retries = 2) {
     }
     return data;
   } catch (err) {
-    // If it's a transient network/connection failure (e.g. Render waking up) and we have retries left
-    if (retries > 0 && (err.name === 'TypeError' || err.message === 'Failed to fetch' || err.message?.includes('NetworkError'))) {
+    // If it's a transient network/connection failure (e.g. Render waking up or rate limit) and we have retries left
+    if (retries > 0 && (err.name === 'TypeError' || err.message === 'Failed to fetch' || err.message?.includes('NetworkError') || err.status === 429)) {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       return request(path, options, retries - 1);
     }
