@@ -2,34 +2,1245 @@
   "engine_id": "DUAL-MODE-TEST-01",
   "engine_registration": "PASS",
   "zscore_reading_ids": [
-    594,
-    595,
-    596,
-    597,
-    598
+    605,
+    606,
+    607,
+    608,
+    609
   ],
-  "zscore_forecast_id": 38,
+  "zscore_forecast_id": 41,
   "zscore_forecast_data": {
     "engine_id": "DUAL-MODE-TEST-01",
-    "forecast_id": 38,
+    "forecast_id": 41,
     "input_mode": "standardized_zscore",
     "source": "stored_engine_history",
     "history_rows_used": 5,
     "reading_ids_used": [
-      594,
-      595,
-      596,
-      597,
-      598
+      605,
+      606,
+      607,
+      608,
+      609
     ],
     "input_timestamps": [
-      "2026-11-28T13:36:52.549709+00:00",
-      "2026-11-28T13:37:02.549709+00:00",
-      "2026-11-28T13:37:12.549709+00:00",
-      "2026-11-28T13:37:22.549709+00:00",
-      "2026-11-28T13:37:32.549709+00:00"
+      "2026-11-28T13:57:53.626317+00:00",
+      "2026-11-28T13:58:03.626317+00:00",
+      "2026-11-28T13:58:13.626317+00:00",
+      "2026-11-28T13:58:23.626317+00:00",
+      "2026-11-28T13:58:33.626317+00:00"
     ],
-    "verifications": [],
+    "verifications": [
+      {
+        "id": 34,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 40,
+        "created_at": "2026-11-28T13:49:38.489056+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.564177+00:00",
+        "mean_mae": null,
+        "mean_rmse": null,
+        "status": "Awaiting Future Readings (0 matching standardized_zscore subsequent reading(s) received)",
+        "verified_horizons": [],
+        "verification_details": {}
+      },
+      {
+        "id": 33,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 39,
+        "created_at": "2026-11-28T13:46:52.929418+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.564177+00:00",
+        "mean_mae": 219.1235,
+        "mean_rmse": 818.8685,
+        "status": "Verified",
+        "verified_horizons": [
+          1
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 604,
+            "actual_recorded_at": "2026-11-28T13:46:52.964046+00:00",
+            "mae": 219.1235,
+            "rmse": 818.8685,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2135.68,
+                "actual": 5500.0,
+                "error": 3364.32,
+                "abs_error": 3364.32
+              },
+              "EngTq": {
+                "predicted": 220.04,
+                "actual": 200.9,
+                "error": -19.14,
+                "abs_error": 19.14
+              },
+              "InThrPos": {
+                "predicted": 84.44,
+                "actual": 85.75,
+                "error": 1.31,
+                "abs_error": 1.31
+              },
+              "EGR_position_desired": {
+                "predicted": 20.73,
+                "actual": 23.0,
+                "error": 2.27,
+                "abs_error": 2.27
+              },
+              "MAF": {
+                "predicted": 49.51,
+                "actual": 51.64,
+                "error": 2.13,
+                "abs_error": 2.13
+              },
+              "MAP": {
+                "predicted": 169.4,
+                "actual": 450.0,
+                "error": 280.6,
+                "abs_error": 280.6
+              },
+              "PrsEGR": {
+                "predicted": 183.43,
+                "actual": 182.65,
+                "error": -0.78,
+                "abs_error": 0.78
+              },
+              "TempEGR": {
+                "predicted": 282.8,
+                "actual": 280.0,
+                "error": -2.8,
+                "abs_error": 2.8
+              },
+              "TempCoEGR": {
+                "predicted": 98.12,
+                "actual": 96.8,
+                "error": -1.32,
+                "abs_error": 1.32
+              },
+              "HPCInPrs": {
+                "predicted": 97.88,
+                "actual": 98.08,
+                "error": 0.2,
+                "abs_error": 0.2
+              },
+              "HPCOutTemp": {
+                "predicted": 114.9,
+                "actual": 113.5,
+                "error": -1.4,
+                "abs_error": 1.4
+              },
+              "CACOutTemp": {
+                "predicted": 42.56,
+                "actual": 42.24,
+                "error": -0.32,
+                "abs_error": 0.32
+              },
+              "InTemp": {
+                "predicted": 47.0,
+                "actual": 46.54,
+                "error": -0.46,
+                "abs_error": 0.46
+              },
+              "ExTemp": {
+                "predicted": 436.9,
+                "actual": 429.9,
+                "error": -7.0,
+                "abs_error": 7.0
+              },
+              "LPTOutTemp": {
+                "predicted": 310.68,
+                "actual": 308.0,
+                "error": -2.68,
+                "abs_error": 2.68
+              },
+              "O2concEx": {
+                "predicted": 7.8,
+                "actual": 8.18,
+                "error": 0.38,
+                "abs_error": 0.38
+              },
+              "NOxconcEx": {
+                "predicted": 377.59,
+                "actual": 339.6,
+                "error": -37.99,
+                "abs_error": 37.99
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": 32,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 38,
+        "created_at": "2026-11-28T13:46:52.716343+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.563438+00:00",
+        "mean_mae": null,
+        "mean_rmse": null,
+        "status": "Awaiting Future Readings (0 matching standardized_zscore subsequent reading(s) received)",
+        "verified_horizons": [],
+        "verification_details": {}
+      },
+      {
+        "id": 31,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 37,
+        "created_at": "2026-11-28T13:45:57.074257+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.562434+00:00",
+        "mean_mae": 23.2651,
+        "mean_rmse": 45.0124,
+        "status": "Verified",
+        "verified_horizons": [
+          1,
+          3,
+          5
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 599,
+            "actual_recorded_at": "2026-11-28T13:41:52.751543+00:00",
+            "mae": 30.4824,
+            "rmse": 68.8511,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2135.68,
+                "actual": 1870.0,
+                "error": -265.68,
+                "abs_error": 265.68
+              },
+              "EngTq": {
+                "predicted": 220.04,
+                "actual": 170.5,
+                "error": -49.54,
+                "abs_error": 49.54
+              },
+              "InThrPos": {
+                "predicted": 84.44,
+                "actual": 82.75,
+                "error": -1.69,
+                "abs_error": 1.69
+              },
+              "EGR_position_desired": {
+                "predicted": 20.73,
+                "actual": 15.0,
+                "error": -5.73,
+                "abs_error": 5.73
+              },
+              "MAF": {
+                "predicted": 49.51,
+                "actual": 45.4,
+                "error": -4.11,
+                "abs_error": 4.11
+              },
+              "MAP": {
+                "predicted": 169.4,
+                "actual": 156.6,
+                "error": -12.8,
+                "abs_error": 12.8
+              },
+              "PrsEGR": {
+                "predicted": 183.43,
+                "actual": 168.25,
+                "error": -15.18,
+                "abs_error": 15.18
+              },
+              "TempEGR": {
+                "predicted": 282.8,
+                "actual": 263.0,
+                "error": -19.8,
+                "abs_error": 19.8
+              },
+              "TempCoEGR": {
+                "predicted": 98.12,
+                "actual": 92.0,
+                "error": -6.12,
+                "abs_error": 6.12
+              },
+              "HPCInPrs": {
+                "predicted": 97.88,
+                "actual": 97.88,
+                "error": 0.0,
+                "abs_error": 0.0
+              },
+              "HPCOutTemp": {
+                "predicted": 114.9,
+                "actual": 106.5,
+                "error": -8.4,
+                "abs_error": 8.4
+              },
+              "CACOutTemp": {
+                "predicted": 42.56,
+                "actual": 40.8,
+                "error": -1.76,
+                "abs_error": 1.76
+              },
+              "InTemp": {
+                "predicted": 47.0,
+                "actual": 44.3,
+                "error": -2.7,
+                "abs_error": 2.7
+              },
+              "ExTemp": {
+                "predicted": 436.9,
+                "actual": 403.5,
+                "error": -33.4,
+                "abs_error": 33.4
+              },
+              "LPTOutTemp": {
+                "predicted": 310.68,
+                "actual": 292.0,
+                "error": -18.68,
+                "abs_error": 18.68
+              },
+              "O2concEx": {
+                "predicted": 7.8,
+                "actual": 8.82,
+                "error": 1.02,
+                "abs_error": 1.02
+              },
+              "NOxconcEx": {
+                "predicted": 377.59,
+                "actual": 306.0,
+                "error": -71.59,
+                "abs_error": 71.59
+              }
+            }
+          },
+          "3": {
+            "horizon_step": 3,
+            "actual_reading_id": 601,
+            "actual_recorded_at": "2026-11-28T13:42:12.751543+00:00",
+            "mae": 20.0435,
+            "rmse": 32.0239,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2084.3,
+                "actual": 2000.0,
+                "error": -84.3,
+                "abs_error": 84.3
+              },
+              "EngTq": {
+                "predicted": 240.2,
+                "actual": 185.7,
+                "error": -54.5,
+                "abs_error": 54.5
+              },
+              "InThrPos": {
+                "predicted": 77.31,
+                "actual": 84.25,
+                "error": 6.94,
+                "abs_error": 6.94
+              },
+              "EGR_position_desired": {
+                "predicted": 14.6,
+                "actual": 19.0,
+                "error": 4.4,
+                "abs_error": 4.4
+              },
+              "MAF": {
+                "predicted": 58.26,
+                "actual": 48.52,
+                "error": -9.74,
+                "abs_error": 9.74
+              },
+              "MAP": {
+                "predicted": 173.08,
+                "actual": 165.0,
+                "error": -8.08,
+                "abs_error": 8.08
+              },
+              "PrsEGR": {
+                "predicted": 190.21,
+                "actual": 175.45,
+                "error": -14.76,
+                "abs_error": 14.76
+              },
+              "TempEGR": {
+                "predicted": 289.59,
+                "actual": 271.5,
+                "error": -18.09,
+                "abs_error": 18.09
+              },
+              "TempCoEGR": {
+                "predicted": 99.93,
+                "actual": 94.4,
+                "error": -5.53,
+                "abs_error": 5.53
+              },
+              "HPCInPrs": {
+                "predicted": 98.04,
+                "actual": 97.97,
+                "error": -0.07,
+                "abs_error": 0.07
+              },
+              "HPCOutTemp": {
+                "predicted": 115.52,
+                "actual": 110.0,
+                "error": -5.52,
+                "abs_error": 5.52
+              },
+              "CACOutTemp": {
+                "predicted": 43.49,
+                "actual": 41.52,
+                "error": -1.97,
+                "abs_error": 1.97
+              },
+              "InTemp": {
+                "predicted": 47.58,
+                "actual": 45.42,
+                "error": -2.16,
+                "abs_error": 2.16
+              },
+              "ExTemp": {
+                "predicted": 450.95,
+                "actual": 416.7,
+                "error": -34.25,
+                "abs_error": 34.25
+              },
+              "LPTOutTemp": {
+                "predicted": 318.16,
+                "actual": 300.0,
+                "error": -18.16,
+                "abs_error": 18.16
+              },
+              "O2concEx": {
+                "predicted": 7.01,
+                "actual": 8.5,
+                "error": 1.49,
+                "abs_error": 1.49
+              },
+              "NOxconcEx": {
+                "predicted": 393.58,
+                "actual": 322.8,
+                "error": -70.78,
+                "abs_error": 70.78
+              }
+            }
+          },
+          "5": {
+            "horizon_step": 5,
+            "actual_reading_id": 603,
+            "actual_recorded_at": "2026-11-28T13:42:32.751543+00:00",
+            "mae": 19.2694,
+            "rmse": 34.1623,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2022.85,
+                "actual": 2130.0,
+                "error": 107.15,
+                "abs_error": 107.15
+              },
+              "EngTq": {
+                "predicted": 233.24,
+                "actual": 200.9,
+                "error": -32.34,
+                "abs_error": 32.34
+              },
+              "InThrPos": {
+                "predicted": 72.35,
+                "actual": 85.75,
+                "error": 13.4,
+                "abs_error": 13.4
+              },
+              "EGR_position_desired": {
+                "predicted": 4.29,
+                "actual": 23.0,
+                "error": 18.71,
+                "abs_error": 18.71
+              },
+              "MAF": {
+                "predicted": 69.0,
+                "actual": 51.64,
+                "error": -17.36,
+                "abs_error": 17.36
+              },
+              "MAP": {
+                "predicted": 176.15,
+                "actual": 173.4,
+                "error": -2.75,
+                "abs_error": 2.75
+              },
+              "PrsEGR": {
+                "predicted": 180.24,
+                "actual": 182.65,
+                "error": 2.41,
+                "abs_error": 2.41
+              },
+              "TempEGR": {
+                "predicted": 285.5,
+                "actual": 280.0,
+                "error": -5.5,
+                "abs_error": 5.5
+              },
+              "TempCoEGR": {
+                "predicted": 98.82,
+                "actual": 96.8,
+                "error": -2.02,
+                "abs_error": 2.02
+              },
+              "HPCInPrs": {
+                "predicted": 98.23,
+                "actual": 98.08,
+                "error": -0.15,
+                "abs_error": 0.15
+              },
+              "HPCOutTemp": {
+                "predicted": 116.06,
+                "actual": 113.5,
+                "error": -2.56,
+                "abs_error": 2.56
+              },
+              "CACOutTemp": {
+                "predicted": 44.05,
+                "actual": 42.24,
+                "error": -1.81,
+                "abs_error": 1.81
+              },
+              "InTemp": {
+                "predicted": 46.04,
+                "actual": 46.54,
+                "error": 0.5,
+                "abs_error": 0.5
+              },
+              "ExTemp": {
+                "predicted": 463.29,
+                "actual": 429.9,
+                "error": -33.39,
+                "abs_error": 33.39
+              },
+              "LPTOutTemp": {
+                "predicted": 323.27,
+                "actual": 308.0,
+                "error": -15.27,
+                "abs_error": 15.27
+              },
+              "O2concEx": {
+                "predicted": 7.16,
+                "actual": 8.18,
+                "error": 1.02,
+                "abs_error": 1.02
+              },
+              "NOxconcEx": {
+                "predicted": 410.84,
+                "actual": 339.6,
+                "error": -71.24,
+                "abs_error": 71.24
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": 30,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 36,
+        "created_at": "2026-11-28T13:45:56.860237+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.561247+00:00",
+        "mean_mae": 0.8135,
+        "mean_rmse": 2.3593,
+        "status": "Verified",
+        "verified_horizons": [
+          1,
+          3,
+          5
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 594,
+            "actual_recorded_at": "2026-11-28T13:36:52.549709+00:00",
+            "mae": 0.5849,
+            "rmse": 1.4157,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.033,
+                "actual": -0.2,
+                "error": -0.233,
+                "abs_error": 0.233
+              },
+              "HPCInPrs": {
+                "predicted": -0.0514,
+                "actual": -0.05,
+                "error": 0.0014,
+                "abs_error": 0.0014
+              },
+              "EngRPM": {
+                "predicted": 0.2088,
+                "actual": -0.2,
+                "error": -0.4088,
+                "abs_error": 0.4088
+              },
+              "CACOutTemp": {
+                "predicted": 0.0468,
+                "actual": -0.1,
+                "error": -0.1468,
+                "abs_error": 0.1468
+              },
+              "MAF": {
+                "predicted": 0.0584,
+                "actual": -0.1,
+                "error": -0.1584,
+                "abs_error": 0.1584
+              },
+              "EngTq": {
+                "predicted": 0.4214,
+                "actual": -0.1,
+                "error": -0.5214,
+                "abs_error": 0.5214
+              },
+              "O2concEx": {
+                "predicted": -0.2187,
+                "actual": 0.1,
+                "error": 0.3187,
+                "abs_error": 0.3187
+              },
+              "TempCoEGR": {
+                "predicted": 0.1041,
+                "actual": -0.1,
+                "error": -0.2041,
+                "abs_error": 0.2041
+              },
+              "ExTemp": {
+                "predicted": 0.1536,
+                "actual": -0.15,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.0376,
+                "actual": -0.15,
+                "error": -0.1124,
+                "abs_error": 0.1124
+              },
+              "NOxconcEx": {
+                "predicted": 0.4113,
+                "actual": -0.1,
+                "error": -0.5113,
+                "abs_error": 0.5113
+              },
+              "PrsEGR": {
+                "predicted": 0.1875,
+                "actual": -0.15,
+                "error": -0.3375,
+                "abs_error": 0.3375
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1401,
+                "actual": -0.1,
+                "error": -0.2401,
+                "abs_error": 0.2401
+              },
+              "InTemp": {
+                "predicted": 0.1428,
+                "actual": -0.05,
+                "error": -0.1928,
+                "abs_error": 0.1928
+              },
+              "LPTOutTemp": {
+                "predicted": 0.1335,
+                "actual": -0.1,
+                "error": -0.2335,
+                "abs_error": 0.2335
+              },
+              "MAP": {
+                "predicted": 0.1046,
+                "actual": -0.2,
+                "error": -0.3046,
+                "abs_error": 0.3046
+              },
+              "EGR_position_desired": {
+                "predicted": 20.7154,
+                "actual": 15.0,
+                "error": -5.7154,
+                "abs_error": 5.7154
+              }
+            }
+          },
+          "3": {
+            "horizon_step": 3,
+            "actual_reading_id": 596,
+            "actual_recorded_at": "2026-11-28T13:37:12.549709+00:00",
+            "mae": 0.522,
+            "rmse": 1.1118,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.1128,
+                "actual": -0.1,
+                "error": -0.2128,
+                "abs_error": 0.2128
+              },
+              "HPCInPrs": {
+                "predicted": 0.0134,
+                "actual": -0.01,
+                "error": -0.0234,
+                "abs_error": 0.0234
+              },
+              "EngRPM": {
+                "predicted": 0.1298,
+                "actual": 0.0,
+                "error": -0.1298,
+                "abs_error": 0.1298
+              },
+              "CACOutTemp": {
+                "predicted": 0.124,
+                "actual": -0.04,
+                "error": -0.164,
+                "abs_error": 0.164
+              },
+              "MAF": {
+                "predicted": 0.396,
+                "actual": 0.02,
+                "error": -0.376,
+                "abs_error": 0.376
+              },
+              "EngTq": {
+                "predicted": 0.6341,
+                "actual": 0.06,
+                "error": -0.5741,
+                "abs_error": 0.5741
+              },
+              "O2concEx": {
+                "predicted": -0.4653,
+                "actual": 0.0,
+                "error": 0.4653,
+                "abs_error": 0.4653
+              },
+              "TempCoEGR": {
+                "predicted": 0.1643,
+                "actual": -0.02,
+                "error": -0.1843,
+                "abs_error": 0.1843
+              },
+              "ExTemp": {
+                "predicted": 0.2814,
+                "actual": -0.03,
+                "error": -0.3114,
+                "abs_error": 0.3114
+              },
+              "InThrPos": {
+                "predicted": -0.5129,
+                "actual": -0.05,
+                "error": 0.4629,
+                "abs_error": 0.4629
+              },
+              "NOxconcEx": {
+                "predicted": 0.5266,
+                "actual": 0.02,
+                "error": -0.5066,
+                "abs_error": 0.5066
+              },
+              "PrsEGR": {
+                "predicted": 0.339,
+                "actual": 0.01,
+                "error": -0.329,
+                "abs_error": 0.329
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1576,
+                "actual": 0.0,
+                "error": -0.1576,
+                "abs_error": 0.1576
+              },
+              "InTemp": {
+                "predicted": 0.1843,
+                "actual": 0.03,
+                "error": -0.1543,
+                "abs_error": 0.1543
+              },
+              "LPTOutTemp": {
+                "predicted": 0.227,
+                "actual": 0.0,
+                "error": -0.227,
+                "abs_error": 0.227
+              },
+              "MAP": {
+                "predicted": 0.193,
+                "actual": 0.0,
+                "error": -0.193,
+                "abs_error": 0.193
+              },
+              "EGR_position_desired": {
+                "predicted": 14.5969,
+                "actual": 19.0,
+                "error": 4.4031,
+                "abs_error": 4.4031
+              }
+            }
+          },
+          "5": {
+            "horizon_step": 5,
+            "actual_reading_id": 598,
+            "actual_recorded_at": "2026-11-28T13:37:32.549709+00:00",
+            "mae": 1.3337,
+            "rmse": 4.5504,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.0646,
+                "actual": 0.0,
+                "error": -0.0646,
+                "abs_error": 0.0646
+              },
+              "HPCInPrs": {
+                "predicted": 0.09,
+                "actual": 0.03,
+                "error": -0.06,
+                "abs_error": 0.06
+              },
+              "EngRPM": {
+                "predicted": 0.0353,
+                "actual": 0.2,
+                "error": 0.1647,
+                "abs_error": 0.1647
+              },
+              "CACOutTemp": {
+                "predicted": 0.1711,
+                "actual": 0.02,
+                "error": -0.1511,
+                "abs_error": 0.1511
+              },
+              "MAF": {
+                "predicted": 0.8092,
+                "actual": 0.14,
+                "error": -0.6692,
+                "abs_error": 0.6692
+              },
+              "EngTq": {
+                "predicted": 0.561,
+                "actual": 0.22,
+                "error": -0.341,
+                "abs_error": 0.341
+              },
+              "O2concEx": {
+                "predicted": -0.4195,
+                "actual": -0.1,
+                "error": 0.3195,
+                "abs_error": 0.3195
+              },
+              "TempCoEGR": {
+                "predicted": 0.1273,
+                "actual": 0.06,
+                "error": -0.0673,
+                "abs_error": 0.0673
+              },
+              "ExTemp": {
+                "predicted": 0.3936,
+                "actual": 0.09,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.8428,
+                "actual": 0.05,
+                "error": 0.8928,
+                "abs_error": 0.8928
+              },
+              "NOxconcEx": {
+                "predicted": 0.6502,
+                "actual": 0.14,
+                "error": -0.5102,
+                "abs_error": 0.5102
+              },
+              "PrsEGR": {
+                "predicted": 0.1173,
+                "actual": 0.17,
+                "error": 0.0527,
+                "abs_error": 0.0527
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1731,
+                "actual": 0.1,
+                "error": -0.0731,
+                "abs_error": 0.0731
+              },
+              "InTemp": {
+                "predicted": 0.074,
+                "actual": 0.11,
+                "error": 0.036,
+                "abs_error": 0.036
+              },
+              "LPTOutTemp": {
+                "predicted": 0.2908,
+                "actual": 0.1,
+                "error": -0.1908,
+                "abs_error": 0.1908
+              },
+              "MAP": {
+                "predicted": 0.2663,
+                "actual": 0.2,
+                "error": -0.0663,
+                "abs_error": 0.0663
+              },
+              "EGR_position_desired": {
+                "predicted": 4.2895,
+                "actual": 23.0,
+                "error": 18.7105,
+                "abs_error": 18.7105
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": 29,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 35,
+        "created_at": "2026-11-28T13:44:11.036211+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.559247+00:00",
+        "mean_mae": 0.8135,
+        "mean_rmse": 2.3593,
+        "status": "Verified",
+        "verified_horizons": [
+          1,
+          3,
+          5
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 594,
+            "actual_recorded_at": "2026-11-28T13:36:52.549709+00:00",
+            "mae": 0.5849,
+            "rmse": 1.4157,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.033,
+                "actual": -0.2,
+                "error": -0.233,
+                "abs_error": 0.233
+              },
+              "HPCInPrs": {
+                "predicted": -0.0514,
+                "actual": -0.05,
+                "error": 0.0014,
+                "abs_error": 0.0014
+              },
+              "EngRPM": {
+                "predicted": 0.2088,
+                "actual": -0.2,
+                "error": -0.4088,
+                "abs_error": 0.4088
+              },
+              "CACOutTemp": {
+                "predicted": 0.0468,
+                "actual": -0.1,
+                "error": -0.1468,
+                "abs_error": 0.1468
+              },
+              "MAF": {
+                "predicted": 0.0584,
+                "actual": -0.1,
+                "error": -0.1584,
+                "abs_error": 0.1584
+              },
+              "EngTq": {
+                "predicted": 0.4214,
+                "actual": -0.1,
+                "error": -0.5214,
+                "abs_error": 0.5214
+              },
+              "O2concEx": {
+                "predicted": -0.2187,
+                "actual": 0.1,
+                "error": 0.3187,
+                "abs_error": 0.3187
+              },
+              "TempCoEGR": {
+                "predicted": 0.1041,
+                "actual": -0.1,
+                "error": -0.2041,
+                "abs_error": 0.2041
+              },
+              "ExTemp": {
+                "predicted": 0.1536,
+                "actual": -0.15,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.0376,
+                "actual": -0.15,
+                "error": -0.1124,
+                "abs_error": 0.1124
+              },
+              "NOxconcEx": {
+                "predicted": 0.4113,
+                "actual": -0.1,
+                "error": -0.5113,
+                "abs_error": 0.5113
+              },
+              "PrsEGR": {
+                "predicted": 0.1875,
+                "actual": -0.15,
+                "error": -0.3375,
+                "abs_error": 0.3375
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1401,
+                "actual": -0.1,
+                "error": -0.2401,
+                "abs_error": 0.2401
+              },
+              "InTemp": {
+                "predicted": 0.1428,
+                "actual": -0.05,
+                "error": -0.1928,
+                "abs_error": 0.1928
+              },
+              "LPTOutTemp": {
+                "predicted": 0.1335,
+                "actual": -0.1,
+                "error": -0.2335,
+                "abs_error": 0.2335
+              },
+              "MAP": {
+                "predicted": 0.1046,
+                "actual": -0.2,
+                "error": -0.3046,
+                "abs_error": 0.3046
+              },
+              "EGR_position_desired": {
+                "predicted": 20.7154,
+                "actual": 15.0,
+                "error": -5.7154,
+                "abs_error": 5.7154
+              }
+            }
+          },
+          "3": {
+            "horizon_step": 3,
+            "actual_reading_id": 596,
+            "actual_recorded_at": "2026-11-28T13:37:12.549709+00:00",
+            "mae": 0.522,
+            "rmse": 1.1118,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.1128,
+                "actual": -0.1,
+                "error": -0.2128,
+                "abs_error": 0.2128
+              },
+              "HPCInPrs": {
+                "predicted": 0.0134,
+                "actual": -0.01,
+                "error": -0.0234,
+                "abs_error": 0.0234
+              },
+              "EngRPM": {
+                "predicted": 0.1298,
+                "actual": 0.0,
+                "error": -0.1298,
+                "abs_error": 0.1298
+              },
+              "CACOutTemp": {
+                "predicted": 0.124,
+                "actual": -0.04,
+                "error": -0.164,
+                "abs_error": 0.164
+              },
+              "MAF": {
+                "predicted": 0.396,
+                "actual": 0.02,
+                "error": -0.376,
+                "abs_error": 0.376
+              },
+              "EngTq": {
+                "predicted": 0.6341,
+                "actual": 0.06,
+                "error": -0.5741,
+                "abs_error": 0.5741
+              },
+              "O2concEx": {
+                "predicted": -0.4653,
+                "actual": 0.0,
+                "error": 0.4653,
+                "abs_error": 0.4653
+              },
+              "TempCoEGR": {
+                "predicted": 0.1643,
+                "actual": -0.02,
+                "error": -0.1843,
+                "abs_error": 0.1843
+              },
+              "ExTemp": {
+                "predicted": 0.2814,
+                "actual": -0.03,
+                "error": -0.3114,
+                "abs_error": 0.3114
+              },
+              "InThrPos": {
+                "predicted": -0.5129,
+                "actual": -0.05,
+                "error": 0.4629,
+                "abs_error": 0.4629
+              },
+              "NOxconcEx": {
+                "predicted": 0.5266,
+                "actual": 0.02,
+                "error": -0.5066,
+                "abs_error": 0.5066
+              },
+              "PrsEGR": {
+                "predicted": 0.339,
+                "actual": 0.01,
+                "error": -0.329,
+                "abs_error": 0.329
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1576,
+                "actual": 0.0,
+                "error": -0.1576,
+                "abs_error": 0.1576
+              },
+              "InTemp": {
+                "predicted": 0.1843,
+                "actual": 0.03,
+                "error": -0.1543,
+                "abs_error": 0.1543
+              },
+              "LPTOutTemp": {
+                "predicted": 0.227,
+                "actual": 0.0,
+                "error": -0.227,
+                "abs_error": 0.227
+              },
+              "MAP": {
+                "predicted": 0.193,
+                "actual": 0.0,
+                "error": -0.193,
+                "abs_error": 0.193
+              },
+              "EGR_position_desired": {
+                "predicted": 14.5969,
+                "actual": 19.0,
+                "error": 4.4031,
+                "abs_error": 4.4031
+              }
+            }
+          },
+          "5": {
+            "horizon_step": 5,
+            "actual_reading_id": 598,
+            "actual_recorded_at": "2026-11-28T13:37:32.549709+00:00",
+            "mae": 1.3337,
+            "rmse": 4.5504,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.0646,
+                "actual": 0.0,
+                "error": -0.0646,
+                "abs_error": 0.0646
+              },
+              "HPCInPrs": {
+                "predicted": 0.09,
+                "actual": 0.03,
+                "error": -0.06,
+                "abs_error": 0.06
+              },
+              "EngRPM": {
+                "predicted": 0.0353,
+                "actual": 0.2,
+                "error": 0.1647,
+                "abs_error": 0.1647
+              },
+              "CACOutTemp": {
+                "predicted": 0.1711,
+                "actual": 0.02,
+                "error": -0.1511,
+                "abs_error": 0.1511
+              },
+              "MAF": {
+                "predicted": 0.8092,
+                "actual": 0.14,
+                "error": -0.6692,
+                "abs_error": 0.6692
+              },
+              "EngTq": {
+                "predicted": 0.561,
+                "actual": 0.22,
+                "error": -0.341,
+                "abs_error": 0.341
+              },
+              "O2concEx": {
+                "predicted": -0.4195,
+                "actual": -0.1,
+                "error": 0.3195,
+                "abs_error": 0.3195
+              },
+              "TempCoEGR": {
+                "predicted": 0.1273,
+                "actual": 0.06,
+                "error": -0.0673,
+                "abs_error": 0.0673
+              },
+              "ExTemp": {
+                "predicted": 0.3936,
+                "actual": 0.09,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.8428,
+                "actual": 0.05,
+                "error": 0.8928,
+                "abs_error": 0.8928
+              },
+              "NOxconcEx": {
+                "predicted": 0.6502,
+                "actual": 0.14,
+                "error": -0.5102,
+                "abs_error": 0.5102
+              },
+              "PrsEGR": {
+                "predicted": 0.1173,
+                "actual": 0.17,
+                "error": 0.0527,
+                "abs_error": 0.0527
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1731,
+                "actual": 0.1,
+                "error": -0.0731,
+                "abs_error": 0.0731
+              },
+              "InTemp": {
+                "predicted": 0.074,
+                "actual": 0.11,
+                "error": 0.036,
+                "abs_error": 0.036
+              },
+              "LPTOutTemp": {
+                "predicted": 0.2908,
+                "actual": 0.1,
+                "error": -0.1908,
+                "abs_error": 0.1908
+              },
+              "MAP": {
+                "predicted": 0.2663,
+                "actual": 0.2,
+                "error": -0.0663,
+                "abs_error": 0.0663
+              },
+              "EGR_position_desired": {
+                "predicted": 4.2895,
+                "actual": 23.0,
+                "error": 18.7105,
+                "abs_error": 18.7105
+              }
+            }
+          }
+        }
+      }
+    ],
     "current_values": {
       "TempEGR": 0.0,
       "HPCInPrs": 0.029999999329447746,
@@ -172,32 +1383,32 @@
     }
   },
   "physical_reading_ids": [
-    599,
-    600,
-    601,
-    602,
-    603
+    610,
+    611,
+    612,
+    613,
+    614
   ],
-  "physical_forecast_id": 39,
+  "physical_forecast_id": 42,
   "physical_forecast_data": {
     "engine_id": "DUAL-MODE-TEST-01",
-    "forecast_id": 39,
+    "forecast_id": 42,
     "input_mode": "physical_measurement",
     "source": "stored_engine_physical_history",
     "history_rows_used": 5,
     "reading_ids_used": [
-      599,
-      600,
-      601,
-      602,
-      603
+      610,
+      611,
+      612,
+      613,
+      614
     ],
     "input_timestamps": [
-      "2026-11-28T13:41:52.751543+00:00",
-      "2026-11-28T13:42:02.751543+00:00",
-      "2026-11-28T13:42:12.751543+00:00",
-      "2026-11-28T13:42:22.751543+00:00",
-      "2026-11-28T13:42:32.751543+00:00"
+      "2026-11-28T14:02:53.846417+00:00",
+      "2026-11-28T14:03:03.846417+00:00",
+      "2026-11-28T14:03:13.846417+00:00",
+      "2026-11-28T14:03:23.846417+00:00",
+      "2026-11-28T14:03:33.846417+00:00"
     ],
     "current_values": {
       "TempEGR": 280.0,
@@ -2382,7 +3593,1218 @@
       }
     },
     "warnings": [],
-    "verifications": []
+    "verifications": [
+      {
+        "id": 34,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 40,
+        "created_at": "2026-11-28T13:49:38.489056+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.564177+00:00",
+        "mean_mae": null,
+        "mean_rmse": null,
+        "status": "Awaiting Future Readings (0 matching standardized_zscore subsequent reading(s) received)",
+        "verified_horizons": [],
+        "verification_details": {}
+      },
+      {
+        "id": 33,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 39,
+        "created_at": "2026-11-28T13:46:52.929418+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.564177+00:00",
+        "mean_mae": 219.1235,
+        "mean_rmse": 818.8685,
+        "status": "Verified",
+        "verified_horizons": [
+          1
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 604,
+            "actual_recorded_at": "2026-11-28T13:46:52.964046+00:00",
+            "mae": 219.1235,
+            "rmse": 818.8685,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2135.68,
+                "actual": 5500.0,
+                "error": 3364.32,
+                "abs_error": 3364.32
+              },
+              "EngTq": {
+                "predicted": 220.04,
+                "actual": 200.9,
+                "error": -19.14,
+                "abs_error": 19.14
+              },
+              "InThrPos": {
+                "predicted": 84.44,
+                "actual": 85.75,
+                "error": 1.31,
+                "abs_error": 1.31
+              },
+              "EGR_position_desired": {
+                "predicted": 20.73,
+                "actual": 23.0,
+                "error": 2.27,
+                "abs_error": 2.27
+              },
+              "MAF": {
+                "predicted": 49.51,
+                "actual": 51.64,
+                "error": 2.13,
+                "abs_error": 2.13
+              },
+              "MAP": {
+                "predicted": 169.4,
+                "actual": 450.0,
+                "error": 280.6,
+                "abs_error": 280.6
+              },
+              "PrsEGR": {
+                "predicted": 183.43,
+                "actual": 182.65,
+                "error": -0.78,
+                "abs_error": 0.78
+              },
+              "TempEGR": {
+                "predicted": 282.8,
+                "actual": 280.0,
+                "error": -2.8,
+                "abs_error": 2.8
+              },
+              "TempCoEGR": {
+                "predicted": 98.12,
+                "actual": 96.8,
+                "error": -1.32,
+                "abs_error": 1.32
+              },
+              "HPCInPrs": {
+                "predicted": 97.88,
+                "actual": 98.08,
+                "error": 0.2,
+                "abs_error": 0.2
+              },
+              "HPCOutTemp": {
+                "predicted": 114.9,
+                "actual": 113.5,
+                "error": -1.4,
+                "abs_error": 1.4
+              },
+              "CACOutTemp": {
+                "predicted": 42.56,
+                "actual": 42.24,
+                "error": -0.32,
+                "abs_error": 0.32
+              },
+              "InTemp": {
+                "predicted": 47.0,
+                "actual": 46.54,
+                "error": -0.46,
+                "abs_error": 0.46
+              },
+              "ExTemp": {
+                "predicted": 436.9,
+                "actual": 429.9,
+                "error": -7.0,
+                "abs_error": 7.0
+              },
+              "LPTOutTemp": {
+                "predicted": 310.68,
+                "actual": 308.0,
+                "error": -2.68,
+                "abs_error": 2.68
+              },
+              "O2concEx": {
+                "predicted": 7.8,
+                "actual": 8.18,
+                "error": 0.38,
+                "abs_error": 0.38
+              },
+              "NOxconcEx": {
+                "predicted": 377.59,
+                "actual": 339.6,
+                "error": -37.99,
+                "abs_error": 37.99
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": 32,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 38,
+        "created_at": "2026-11-28T13:46:52.716343+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.563438+00:00",
+        "mean_mae": null,
+        "mean_rmse": null,
+        "status": "Awaiting Future Readings (0 matching standardized_zscore subsequent reading(s) received)",
+        "verified_horizons": [],
+        "verification_details": {}
+      },
+      {
+        "id": 31,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 37,
+        "created_at": "2026-11-28T13:45:57.074257+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.562434+00:00",
+        "mean_mae": 23.2651,
+        "mean_rmse": 45.0124,
+        "status": "Verified",
+        "verified_horizons": [
+          1,
+          3,
+          5
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 599,
+            "actual_recorded_at": "2026-11-28T13:41:52.751543+00:00",
+            "mae": 30.4824,
+            "rmse": 68.8511,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2135.68,
+                "actual": 1870.0,
+                "error": -265.68,
+                "abs_error": 265.68
+              },
+              "EngTq": {
+                "predicted": 220.04,
+                "actual": 170.5,
+                "error": -49.54,
+                "abs_error": 49.54
+              },
+              "InThrPos": {
+                "predicted": 84.44,
+                "actual": 82.75,
+                "error": -1.69,
+                "abs_error": 1.69
+              },
+              "EGR_position_desired": {
+                "predicted": 20.73,
+                "actual": 15.0,
+                "error": -5.73,
+                "abs_error": 5.73
+              },
+              "MAF": {
+                "predicted": 49.51,
+                "actual": 45.4,
+                "error": -4.11,
+                "abs_error": 4.11
+              },
+              "MAP": {
+                "predicted": 169.4,
+                "actual": 156.6,
+                "error": -12.8,
+                "abs_error": 12.8
+              },
+              "PrsEGR": {
+                "predicted": 183.43,
+                "actual": 168.25,
+                "error": -15.18,
+                "abs_error": 15.18
+              },
+              "TempEGR": {
+                "predicted": 282.8,
+                "actual": 263.0,
+                "error": -19.8,
+                "abs_error": 19.8
+              },
+              "TempCoEGR": {
+                "predicted": 98.12,
+                "actual": 92.0,
+                "error": -6.12,
+                "abs_error": 6.12
+              },
+              "HPCInPrs": {
+                "predicted": 97.88,
+                "actual": 97.88,
+                "error": 0.0,
+                "abs_error": 0.0
+              },
+              "HPCOutTemp": {
+                "predicted": 114.9,
+                "actual": 106.5,
+                "error": -8.4,
+                "abs_error": 8.4
+              },
+              "CACOutTemp": {
+                "predicted": 42.56,
+                "actual": 40.8,
+                "error": -1.76,
+                "abs_error": 1.76
+              },
+              "InTemp": {
+                "predicted": 47.0,
+                "actual": 44.3,
+                "error": -2.7,
+                "abs_error": 2.7
+              },
+              "ExTemp": {
+                "predicted": 436.9,
+                "actual": 403.5,
+                "error": -33.4,
+                "abs_error": 33.4
+              },
+              "LPTOutTemp": {
+                "predicted": 310.68,
+                "actual": 292.0,
+                "error": -18.68,
+                "abs_error": 18.68
+              },
+              "O2concEx": {
+                "predicted": 7.8,
+                "actual": 8.82,
+                "error": 1.02,
+                "abs_error": 1.02
+              },
+              "NOxconcEx": {
+                "predicted": 377.59,
+                "actual": 306.0,
+                "error": -71.59,
+                "abs_error": 71.59
+              }
+            }
+          },
+          "3": {
+            "horizon_step": 3,
+            "actual_reading_id": 601,
+            "actual_recorded_at": "2026-11-28T13:42:12.751543+00:00",
+            "mae": 20.0435,
+            "rmse": 32.0239,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2084.3,
+                "actual": 2000.0,
+                "error": -84.3,
+                "abs_error": 84.3
+              },
+              "EngTq": {
+                "predicted": 240.2,
+                "actual": 185.7,
+                "error": -54.5,
+                "abs_error": 54.5
+              },
+              "InThrPos": {
+                "predicted": 77.31,
+                "actual": 84.25,
+                "error": 6.94,
+                "abs_error": 6.94
+              },
+              "EGR_position_desired": {
+                "predicted": 14.6,
+                "actual": 19.0,
+                "error": 4.4,
+                "abs_error": 4.4
+              },
+              "MAF": {
+                "predicted": 58.26,
+                "actual": 48.52,
+                "error": -9.74,
+                "abs_error": 9.74
+              },
+              "MAP": {
+                "predicted": 173.08,
+                "actual": 165.0,
+                "error": -8.08,
+                "abs_error": 8.08
+              },
+              "PrsEGR": {
+                "predicted": 190.21,
+                "actual": 175.45,
+                "error": -14.76,
+                "abs_error": 14.76
+              },
+              "TempEGR": {
+                "predicted": 289.59,
+                "actual": 271.5,
+                "error": -18.09,
+                "abs_error": 18.09
+              },
+              "TempCoEGR": {
+                "predicted": 99.93,
+                "actual": 94.4,
+                "error": -5.53,
+                "abs_error": 5.53
+              },
+              "HPCInPrs": {
+                "predicted": 98.04,
+                "actual": 97.97,
+                "error": -0.07,
+                "abs_error": 0.07
+              },
+              "HPCOutTemp": {
+                "predicted": 115.52,
+                "actual": 110.0,
+                "error": -5.52,
+                "abs_error": 5.52
+              },
+              "CACOutTemp": {
+                "predicted": 43.49,
+                "actual": 41.52,
+                "error": -1.97,
+                "abs_error": 1.97
+              },
+              "InTemp": {
+                "predicted": 47.58,
+                "actual": 45.42,
+                "error": -2.16,
+                "abs_error": 2.16
+              },
+              "ExTemp": {
+                "predicted": 450.95,
+                "actual": 416.7,
+                "error": -34.25,
+                "abs_error": 34.25
+              },
+              "LPTOutTemp": {
+                "predicted": 318.16,
+                "actual": 300.0,
+                "error": -18.16,
+                "abs_error": 18.16
+              },
+              "O2concEx": {
+                "predicted": 7.01,
+                "actual": 8.5,
+                "error": 1.49,
+                "abs_error": 1.49
+              },
+              "NOxconcEx": {
+                "predicted": 393.58,
+                "actual": 322.8,
+                "error": -70.78,
+                "abs_error": 70.78
+              }
+            }
+          },
+          "5": {
+            "horizon_step": 5,
+            "actual_reading_id": 603,
+            "actual_recorded_at": "2026-11-28T13:42:32.751543+00:00",
+            "mae": 19.2694,
+            "rmse": 34.1623,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "EngRPM": {
+                "predicted": 2022.85,
+                "actual": 2130.0,
+                "error": 107.15,
+                "abs_error": 107.15
+              },
+              "EngTq": {
+                "predicted": 233.24,
+                "actual": 200.9,
+                "error": -32.34,
+                "abs_error": 32.34
+              },
+              "InThrPos": {
+                "predicted": 72.35,
+                "actual": 85.75,
+                "error": 13.4,
+                "abs_error": 13.4
+              },
+              "EGR_position_desired": {
+                "predicted": 4.29,
+                "actual": 23.0,
+                "error": 18.71,
+                "abs_error": 18.71
+              },
+              "MAF": {
+                "predicted": 69.0,
+                "actual": 51.64,
+                "error": -17.36,
+                "abs_error": 17.36
+              },
+              "MAP": {
+                "predicted": 176.15,
+                "actual": 173.4,
+                "error": -2.75,
+                "abs_error": 2.75
+              },
+              "PrsEGR": {
+                "predicted": 180.24,
+                "actual": 182.65,
+                "error": 2.41,
+                "abs_error": 2.41
+              },
+              "TempEGR": {
+                "predicted": 285.5,
+                "actual": 280.0,
+                "error": -5.5,
+                "abs_error": 5.5
+              },
+              "TempCoEGR": {
+                "predicted": 98.82,
+                "actual": 96.8,
+                "error": -2.02,
+                "abs_error": 2.02
+              },
+              "HPCInPrs": {
+                "predicted": 98.23,
+                "actual": 98.08,
+                "error": -0.15,
+                "abs_error": 0.15
+              },
+              "HPCOutTemp": {
+                "predicted": 116.06,
+                "actual": 113.5,
+                "error": -2.56,
+                "abs_error": 2.56
+              },
+              "CACOutTemp": {
+                "predicted": 44.05,
+                "actual": 42.24,
+                "error": -1.81,
+                "abs_error": 1.81
+              },
+              "InTemp": {
+                "predicted": 46.04,
+                "actual": 46.54,
+                "error": 0.5,
+                "abs_error": 0.5
+              },
+              "ExTemp": {
+                "predicted": 463.29,
+                "actual": 429.9,
+                "error": -33.39,
+                "abs_error": 33.39
+              },
+              "LPTOutTemp": {
+                "predicted": 323.27,
+                "actual": 308.0,
+                "error": -15.27,
+                "abs_error": 15.27
+              },
+              "O2concEx": {
+                "predicted": 7.16,
+                "actual": 8.18,
+                "error": 1.02,
+                "abs_error": 1.02
+              },
+              "NOxconcEx": {
+                "predicted": 410.84,
+                "actual": 339.6,
+                "error": -71.24,
+                "abs_error": 71.24
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": 30,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 36,
+        "created_at": "2026-11-28T13:45:56.860237+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.561247+00:00",
+        "mean_mae": 0.8135,
+        "mean_rmse": 2.3593,
+        "status": "Verified",
+        "verified_horizons": [
+          1,
+          3,
+          5
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 594,
+            "actual_recorded_at": "2026-11-28T13:36:52.549709+00:00",
+            "mae": 0.5849,
+            "rmse": 1.4157,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.033,
+                "actual": -0.2,
+                "error": -0.233,
+                "abs_error": 0.233
+              },
+              "HPCInPrs": {
+                "predicted": -0.0514,
+                "actual": -0.05,
+                "error": 0.0014,
+                "abs_error": 0.0014
+              },
+              "EngRPM": {
+                "predicted": 0.2088,
+                "actual": -0.2,
+                "error": -0.4088,
+                "abs_error": 0.4088
+              },
+              "CACOutTemp": {
+                "predicted": 0.0468,
+                "actual": -0.1,
+                "error": -0.1468,
+                "abs_error": 0.1468
+              },
+              "MAF": {
+                "predicted": 0.0584,
+                "actual": -0.1,
+                "error": -0.1584,
+                "abs_error": 0.1584
+              },
+              "EngTq": {
+                "predicted": 0.4214,
+                "actual": -0.1,
+                "error": -0.5214,
+                "abs_error": 0.5214
+              },
+              "O2concEx": {
+                "predicted": -0.2187,
+                "actual": 0.1,
+                "error": 0.3187,
+                "abs_error": 0.3187
+              },
+              "TempCoEGR": {
+                "predicted": 0.1041,
+                "actual": -0.1,
+                "error": -0.2041,
+                "abs_error": 0.2041
+              },
+              "ExTemp": {
+                "predicted": 0.1536,
+                "actual": -0.15,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.0376,
+                "actual": -0.15,
+                "error": -0.1124,
+                "abs_error": 0.1124
+              },
+              "NOxconcEx": {
+                "predicted": 0.4113,
+                "actual": -0.1,
+                "error": -0.5113,
+                "abs_error": 0.5113
+              },
+              "PrsEGR": {
+                "predicted": 0.1875,
+                "actual": -0.15,
+                "error": -0.3375,
+                "abs_error": 0.3375
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1401,
+                "actual": -0.1,
+                "error": -0.2401,
+                "abs_error": 0.2401
+              },
+              "InTemp": {
+                "predicted": 0.1428,
+                "actual": -0.05,
+                "error": -0.1928,
+                "abs_error": 0.1928
+              },
+              "LPTOutTemp": {
+                "predicted": 0.1335,
+                "actual": -0.1,
+                "error": -0.2335,
+                "abs_error": 0.2335
+              },
+              "MAP": {
+                "predicted": 0.1046,
+                "actual": -0.2,
+                "error": -0.3046,
+                "abs_error": 0.3046
+              },
+              "EGR_position_desired": {
+                "predicted": 20.7154,
+                "actual": 15.0,
+                "error": -5.7154,
+                "abs_error": 5.7154
+              }
+            }
+          },
+          "3": {
+            "horizon_step": 3,
+            "actual_reading_id": 596,
+            "actual_recorded_at": "2026-11-28T13:37:12.549709+00:00",
+            "mae": 0.522,
+            "rmse": 1.1118,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.1128,
+                "actual": -0.1,
+                "error": -0.2128,
+                "abs_error": 0.2128
+              },
+              "HPCInPrs": {
+                "predicted": 0.0134,
+                "actual": -0.01,
+                "error": -0.0234,
+                "abs_error": 0.0234
+              },
+              "EngRPM": {
+                "predicted": 0.1298,
+                "actual": 0.0,
+                "error": -0.1298,
+                "abs_error": 0.1298
+              },
+              "CACOutTemp": {
+                "predicted": 0.124,
+                "actual": -0.04,
+                "error": -0.164,
+                "abs_error": 0.164
+              },
+              "MAF": {
+                "predicted": 0.396,
+                "actual": 0.02,
+                "error": -0.376,
+                "abs_error": 0.376
+              },
+              "EngTq": {
+                "predicted": 0.6341,
+                "actual": 0.06,
+                "error": -0.5741,
+                "abs_error": 0.5741
+              },
+              "O2concEx": {
+                "predicted": -0.4653,
+                "actual": 0.0,
+                "error": 0.4653,
+                "abs_error": 0.4653
+              },
+              "TempCoEGR": {
+                "predicted": 0.1643,
+                "actual": -0.02,
+                "error": -0.1843,
+                "abs_error": 0.1843
+              },
+              "ExTemp": {
+                "predicted": 0.2814,
+                "actual": -0.03,
+                "error": -0.3114,
+                "abs_error": 0.3114
+              },
+              "InThrPos": {
+                "predicted": -0.5129,
+                "actual": -0.05,
+                "error": 0.4629,
+                "abs_error": 0.4629
+              },
+              "NOxconcEx": {
+                "predicted": 0.5266,
+                "actual": 0.02,
+                "error": -0.5066,
+                "abs_error": 0.5066
+              },
+              "PrsEGR": {
+                "predicted": 0.339,
+                "actual": 0.01,
+                "error": -0.329,
+                "abs_error": 0.329
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1576,
+                "actual": 0.0,
+                "error": -0.1576,
+                "abs_error": 0.1576
+              },
+              "InTemp": {
+                "predicted": 0.1843,
+                "actual": 0.03,
+                "error": -0.1543,
+                "abs_error": 0.1543
+              },
+              "LPTOutTemp": {
+                "predicted": 0.227,
+                "actual": 0.0,
+                "error": -0.227,
+                "abs_error": 0.227
+              },
+              "MAP": {
+                "predicted": 0.193,
+                "actual": 0.0,
+                "error": -0.193,
+                "abs_error": 0.193
+              },
+              "EGR_position_desired": {
+                "predicted": 14.5969,
+                "actual": 19.0,
+                "error": 4.4031,
+                "abs_error": 4.4031
+              }
+            }
+          },
+          "5": {
+            "horizon_step": 5,
+            "actual_reading_id": 598,
+            "actual_recorded_at": "2026-11-28T13:37:32.549709+00:00",
+            "mae": 1.3337,
+            "rmse": 4.5504,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.0646,
+                "actual": 0.0,
+                "error": -0.0646,
+                "abs_error": 0.0646
+              },
+              "HPCInPrs": {
+                "predicted": 0.09,
+                "actual": 0.03,
+                "error": -0.06,
+                "abs_error": 0.06
+              },
+              "EngRPM": {
+                "predicted": 0.0353,
+                "actual": 0.2,
+                "error": 0.1647,
+                "abs_error": 0.1647
+              },
+              "CACOutTemp": {
+                "predicted": 0.1711,
+                "actual": 0.02,
+                "error": -0.1511,
+                "abs_error": 0.1511
+              },
+              "MAF": {
+                "predicted": 0.8092,
+                "actual": 0.14,
+                "error": -0.6692,
+                "abs_error": 0.6692
+              },
+              "EngTq": {
+                "predicted": 0.561,
+                "actual": 0.22,
+                "error": -0.341,
+                "abs_error": 0.341
+              },
+              "O2concEx": {
+                "predicted": -0.4195,
+                "actual": -0.1,
+                "error": 0.3195,
+                "abs_error": 0.3195
+              },
+              "TempCoEGR": {
+                "predicted": 0.1273,
+                "actual": 0.06,
+                "error": -0.0673,
+                "abs_error": 0.0673
+              },
+              "ExTemp": {
+                "predicted": 0.3936,
+                "actual": 0.09,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.8428,
+                "actual": 0.05,
+                "error": 0.8928,
+                "abs_error": 0.8928
+              },
+              "NOxconcEx": {
+                "predicted": 0.6502,
+                "actual": 0.14,
+                "error": -0.5102,
+                "abs_error": 0.5102
+              },
+              "PrsEGR": {
+                "predicted": 0.1173,
+                "actual": 0.17,
+                "error": 0.0527,
+                "abs_error": 0.0527
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1731,
+                "actual": 0.1,
+                "error": -0.0731,
+                "abs_error": 0.0731
+              },
+              "InTemp": {
+                "predicted": 0.074,
+                "actual": 0.11,
+                "error": 0.036,
+                "abs_error": 0.036
+              },
+              "LPTOutTemp": {
+                "predicted": 0.2908,
+                "actual": 0.1,
+                "error": -0.1908,
+                "abs_error": 0.1908
+              },
+              "MAP": {
+                "predicted": 0.2663,
+                "actual": 0.2,
+                "error": -0.0663,
+                "abs_error": 0.0663
+              },
+              "EGR_position_desired": {
+                "predicted": 4.2895,
+                "actual": 23.0,
+                "error": 18.7105,
+                "abs_error": 18.7105
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": 29,
+        "engine_id": "DUAL-MODE-TEST-01",
+        "forecast_id": 35,
+        "created_at": "2026-11-28T13:44:11.036211+00:00",
+        "evaluated_at": "2026-11-28T13:49:38.559247+00:00",
+        "mean_mae": 0.8135,
+        "mean_rmse": 2.3593,
+        "status": "Verified",
+        "verified_horizons": [
+          1,
+          3,
+          5
+        ],
+        "verification_details": {
+          "1": {
+            "horizon_step": 1,
+            "actual_reading_id": 594,
+            "actual_recorded_at": "2026-11-28T13:36:52.549709+00:00",
+            "mae": 0.5849,
+            "rmse": 1.4157,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.033,
+                "actual": -0.2,
+                "error": -0.233,
+                "abs_error": 0.233
+              },
+              "HPCInPrs": {
+                "predicted": -0.0514,
+                "actual": -0.05,
+                "error": 0.0014,
+                "abs_error": 0.0014
+              },
+              "EngRPM": {
+                "predicted": 0.2088,
+                "actual": -0.2,
+                "error": -0.4088,
+                "abs_error": 0.4088
+              },
+              "CACOutTemp": {
+                "predicted": 0.0468,
+                "actual": -0.1,
+                "error": -0.1468,
+                "abs_error": 0.1468
+              },
+              "MAF": {
+                "predicted": 0.0584,
+                "actual": -0.1,
+                "error": -0.1584,
+                "abs_error": 0.1584
+              },
+              "EngTq": {
+                "predicted": 0.4214,
+                "actual": -0.1,
+                "error": -0.5214,
+                "abs_error": 0.5214
+              },
+              "O2concEx": {
+                "predicted": -0.2187,
+                "actual": 0.1,
+                "error": 0.3187,
+                "abs_error": 0.3187
+              },
+              "TempCoEGR": {
+                "predicted": 0.1041,
+                "actual": -0.1,
+                "error": -0.2041,
+                "abs_error": 0.2041
+              },
+              "ExTemp": {
+                "predicted": 0.1536,
+                "actual": -0.15,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.0376,
+                "actual": -0.15,
+                "error": -0.1124,
+                "abs_error": 0.1124
+              },
+              "NOxconcEx": {
+                "predicted": 0.4113,
+                "actual": -0.1,
+                "error": -0.5113,
+                "abs_error": 0.5113
+              },
+              "PrsEGR": {
+                "predicted": 0.1875,
+                "actual": -0.15,
+                "error": -0.3375,
+                "abs_error": 0.3375
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1401,
+                "actual": -0.1,
+                "error": -0.2401,
+                "abs_error": 0.2401
+              },
+              "InTemp": {
+                "predicted": 0.1428,
+                "actual": -0.05,
+                "error": -0.1928,
+                "abs_error": 0.1928
+              },
+              "LPTOutTemp": {
+                "predicted": 0.1335,
+                "actual": -0.1,
+                "error": -0.2335,
+                "abs_error": 0.2335
+              },
+              "MAP": {
+                "predicted": 0.1046,
+                "actual": -0.2,
+                "error": -0.3046,
+                "abs_error": 0.3046
+              },
+              "EGR_position_desired": {
+                "predicted": 20.7154,
+                "actual": 15.0,
+                "error": -5.7154,
+                "abs_error": 5.7154
+              }
+            }
+          },
+          "3": {
+            "horizon_step": 3,
+            "actual_reading_id": 596,
+            "actual_recorded_at": "2026-11-28T13:37:12.549709+00:00",
+            "mae": 0.522,
+            "rmse": 1.1118,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.1128,
+                "actual": -0.1,
+                "error": -0.2128,
+                "abs_error": 0.2128
+              },
+              "HPCInPrs": {
+                "predicted": 0.0134,
+                "actual": -0.01,
+                "error": -0.0234,
+                "abs_error": 0.0234
+              },
+              "EngRPM": {
+                "predicted": 0.1298,
+                "actual": 0.0,
+                "error": -0.1298,
+                "abs_error": 0.1298
+              },
+              "CACOutTemp": {
+                "predicted": 0.124,
+                "actual": -0.04,
+                "error": -0.164,
+                "abs_error": 0.164
+              },
+              "MAF": {
+                "predicted": 0.396,
+                "actual": 0.02,
+                "error": -0.376,
+                "abs_error": 0.376
+              },
+              "EngTq": {
+                "predicted": 0.6341,
+                "actual": 0.06,
+                "error": -0.5741,
+                "abs_error": 0.5741
+              },
+              "O2concEx": {
+                "predicted": -0.4653,
+                "actual": 0.0,
+                "error": 0.4653,
+                "abs_error": 0.4653
+              },
+              "TempCoEGR": {
+                "predicted": 0.1643,
+                "actual": -0.02,
+                "error": -0.1843,
+                "abs_error": 0.1843
+              },
+              "ExTemp": {
+                "predicted": 0.2814,
+                "actual": -0.03,
+                "error": -0.3114,
+                "abs_error": 0.3114
+              },
+              "InThrPos": {
+                "predicted": -0.5129,
+                "actual": -0.05,
+                "error": 0.4629,
+                "abs_error": 0.4629
+              },
+              "NOxconcEx": {
+                "predicted": 0.5266,
+                "actual": 0.02,
+                "error": -0.5066,
+                "abs_error": 0.5066
+              },
+              "PrsEGR": {
+                "predicted": 0.339,
+                "actual": 0.01,
+                "error": -0.329,
+                "abs_error": 0.329
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1576,
+                "actual": 0.0,
+                "error": -0.1576,
+                "abs_error": 0.1576
+              },
+              "InTemp": {
+                "predicted": 0.1843,
+                "actual": 0.03,
+                "error": -0.1543,
+                "abs_error": 0.1543
+              },
+              "LPTOutTemp": {
+                "predicted": 0.227,
+                "actual": 0.0,
+                "error": -0.227,
+                "abs_error": 0.227
+              },
+              "MAP": {
+                "predicted": 0.193,
+                "actual": 0.0,
+                "error": -0.193,
+                "abs_error": 0.193
+              },
+              "EGR_position_desired": {
+                "predicted": 14.5969,
+                "actual": 19.0,
+                "error": 4.4031,
+                "abs_error": 4.4031
+              }
+            }
+          },
+          "5": {
+            "horizon_step": 5,
+            "actual_reading_id": 598,
+            "actual_recorded_at": "2026-11-28T13:37:32.549709+00:00",
+            "mae": 1.3337,
+            "rmse": 4.5504,
+            "sensor_count_evaluated": 17,
+            "sensor_errors": {
+              "TempEGR": {
+                "predicted": 0.0646,
+                "actual": 0.0,
+                "error": -0.0646,
+                "abs_error": 0.0646
+              },
+              "HPCInPrs": {
+                "predicted": 0.09,
+                "actual": 0.03,
+                "error": -0.06,
+                "abs_error": 0.06
+              },
+              "EngRPM": {
+                "predicted": 0.0353,
+                "actual": 0.2,
+                "error": 0.1647,
+                "abs_error": 0.1647
+              },
+              "CACOutTemp": {
+                "predicted": 0.1711,
+                "actual": 0.02,
+                "error": -0.1511,
+                "abs_error": 0.1511
+              },
+              "MAF": {
+                "predicted": 0.8092,
+                "actual": 0.14,
+                "error": -0.6692,
+                "abs_error": 0.6692
+              },
+              "EngTq": {
+                "predicted": 0.561,
+                "actual": 0.22,
+                "error": -0.341,
+                "abs_error": 0.341
+              },
+              "O2concEx": {
+                "predicted": -0.4195,
+                "actual": -0.1,
+                "error": 0.3195,
+                "abs_error": 0.3195
+              },
+              "TempCoEGR": {
+                "predicted": 0.1273,
+                "actual": 0.06,
+                "error": -0.0673,
+                "abs_error": 0.0673
+              },
+              "ExTemp": {
+                "predicted": 0.3936,
+                "actual": 0.09,
+                "error": -0.3036,
+                "abs_error": 0.3036
+              },
+              "InThrPos": {
+                "predicted": -0.8428,
+                "actual": 0.05,
+                "error": 0.8928,
+                "abs_error": 0.8928
+              },
+              "NOxconcEx": {
+                "predicted": 0.6502,
+                "actual": 0.14,
+                "error": -0.5102,
+                "abs_error": 0.5102
+              },
+              "PrsEGR": {
+                "predicted": 0.1173,
+                "actual": 0.17,
+                "error": 0.0527,
+                "abs_error": 0.0527
+              },
+              "HPCOutTemp": {
+                "predicted": 0.1731,
+                "actual": 0.1,
+                "error": -0.0731,
+                "abs_error": 0.0731
+              },
+              "InTemp": {
+                "predicted": 0.074,
+                "actual": 0.11,
+                "error": 0.036,
+                "abs_error": 0.036
+              },
+              "LPTOutTemp": {
+                "predicted": 0.2908,
+                "actual": 0.1,
+                "error": -0.1908,
+                "abs_error": 0.1908
+              },
+              "MAP": {
+                "predicted": 0.2663,
+                "actual": 0.2,
+                "error": -0.0663,
+                "abs_error": 0.0663
+              },
+              "EGR_position_desired": {
+                "predicted": 4.2895,
+                "actual": 23.0,
+                "error": 18.7105,
+                "abs_error": 18.7105
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   "genuine_out_of_range_detected": true,
   "max_discrepancy": 0.19174805641176818,

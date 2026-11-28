@@ -9,38 +9,48 @@ if (rawBase && !rawBase.endsWith('/api/v1')) {
 }
 export const API_BASE = rawBase;
 
-async function request(path, options = {}) {
-  const res = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-    ...options,
-  });
-
-  const text = await res.text();
-  let data = null;
+async function request(path, options = {}, retries = 2) {
+  const url = `${API_BASE}${path}`;
   try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = { detail: text };
-  }
+    const res = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {}),
+      },
+      ...options,
+    });
 
-  if (!res.ok) {
-    let msg = `HTTP ${res.status}`;
-    if (data?.detail) {
-      if (Array.isArray(data.detail)) {
-        msg = data.detail.map((d) => `${(d.loc || []).join('.')}: ${d.msg}`).join(' | ');
-      } else {
-        msg = String(data.detail);
-      }
+    const text = await res.text();
+    let data = null;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      data = { detail: text };
     }
-    const err = new Error(msg);
-    err.status = res.status;
-    err.payload = data;
+
+    if (!res.ok) {
+      let msg = `HTTP ${res.status}`;
+      if (data?.detail) {
+        if (Array.isArray(data.detail)) {
+          msg = data.detail.map((d) => `${(d.loc || []).join('.')}: ${d.msg}`).join(' | ');
+        } else {
+          msg = String(data.detail);
+        }
+      }
+      const err = new Error(msg);
+      err.status = res.status;
+      err.payload = data;
+      throw err;
+    }
+    return data;
+  } catch (err) {
+    // If it's a transient network/connection failure (e.g. Render waking up) and we have retries left
+    if (retries > 0 && (err.name === 'TypeError' || err.message === 'Failed to fetch' || err.message?.includes('NetworkError'))) {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      return request(path, options, retries - 1);
+    }
     throw err;
   }
-  return data;
 }
 
 export const api = {

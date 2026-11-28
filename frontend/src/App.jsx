@@ -87,27 +87,39 @@ export default function App() {
   async function loadBootstrap() {
     setBackendError('');
     try {
-      const [h, eng, sc, cap, pr, met] = await Promise.all([
-        api.getHealth(),
-        api.listEngines(),
-        api.getSensorSchema(),
-        api.getSensorCapabilities(),
-        api.getPresets(),
-        api.getMetrics(),
-      ]);
+      // 1. Fetch core system health & engine registry
+      const [h, eng] = await Promise.all([api.getHealth(), api.listEngines()]);
       setHealth(h);
       const list = eng.engines || [];
       setEngines(list);
+
       const activeList = list.filter((e) => e.classification !== 'Archived');
-      if (activeList.length > 0 && !activeList.some((e) => e.engine_id === selectedEngineId)) {
-        setSelectedEngineId(activeList[0].engine_id);
+      const savedEngine = localStorage.getItem('autoguard_selected_engine_id');
+      if (savedEngine && list.some((e) => e.engine_id === savedEngine)) {
+        setSelectedEngineId(savedEngine);
+      } else if (activeList.length > 0 && !activeList.some((e) => e.engine_id === selectedEngineId)) {
+        if (!list.some((e) => e.engine_id === selectedEngineId)) {
+          setSelectedEngineId(activeList[0].engine_id);
+        }
       } else if (list.length > 0 && !list.some((e) => e.engine_id === selectedEngineId)) {
         setSelectedEngineId(list[0].engine_id);
       }
-      setSchema(sc);
-      setCapabilities(cap);
-      setPresets(pr.presets || {});
-      setMetrics(met);
+
+      // 2. Load auxiliary schemas, capabilities, presets, and metrics
+      try {
+        const [sc, cap, pr, met] = await Promise.all([
+          api.getSensorSchema(),
+          api.getSensorCapabilities(),
+          api.getPresets(),
+          api.getMetrics(),
+        ]);
+        setSchema(sc);
+        setCapabilities(cap);
+        setPresets(pr.presets || {});
+        setMetrics(met);
+      } catch (auxErr) {
+        console.warn('Auxiliary schema/metrics loading warning:', auxErr);
+      }
     } catch (e) {
       const targetUrl = api.getBaseUrl ? api.getBaseUrl() : 'the configured API endpoint';
       setBackendError(
@@ -454,7 +466,11 @@ export default function App() {
                     </option>
                   </optgroup>
                 )}
-                {activeEngines.length === 0 && <option value="ENG-001">ENG-001</option>}
+                {!engines.some((e) => e.engine_id === selectedEngineId) && (
+                  <option value={selectedEngineId}>
+                    {selectedEngineId}
+                  </option>
+                )}
               </select>
               {(() => {
                 const cur = engines.find((e) => e.engine_id === selectedEngineId);
@@ -525,12 +541,17 @@ export default function App() {
           })()}
 
           {backendError && (
-            <div className="alert alert-danger" style={{ marginBottom: 16 }}>
+            <div className="alert alert-danger" style={{ marginBottom: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ flex: 1 }}>
                 <strong>Connection Error:</strong> {backendError}
               </div>
-              <button type="button" className="btn btn-sm" onClick={loadBootstrap}>
-                Retry
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                onClick={loadBootstrap}
+                style={{ marginLeft: 12, whiteSpace: 'nowrap' }}
+              >
+                <RefreshCw size={13} style={{ marginRight: 4, verticalAlign: 'middle' }} /> Retry Connection
               </button>
             </div>
           )}
