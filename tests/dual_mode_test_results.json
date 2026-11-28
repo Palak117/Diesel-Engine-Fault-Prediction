@@ -1,0 +1,2392 @@
+{
+  "engine_id": "DUAL-MODE-TEST-01",
+  "engine_registration": "PASS",
+  "zscore_reading_ids": [
+    594,
+    595,
+    596,
+    597,
+    598
+  ],
+  "zscore_forecast_id": 38,
+  "zscore_forecast_data": {
+    "engine_id": "DUAL-MODE-TEST-01",
+    "forecast_id": 38,
+    "input_mode": "standardized_zscore",
+    "source": "stored_engine_history",
+    "history_rows_used": 5,
+    "reading_ids_used": [
+      594,
+      595,
+      596,
+      597,
+      598
+    ],
+    "input_timestamps": [
+      "2026-11-28T13:36:52.549709+00:00",
+      "2026-11-28T13:37:02.549709+00:00",
+      "2026-11-28T13:37:12.549709+00:00",
+      "2026-11-28T13:37:22.549709+00:00",
+      "2026-11-28T13:37:32.549709+00:00"
+    ],
+    "verifications": [],
+    "current_values": {
+      "TempEGR": 0.0,
+      "HPCInPrs": 0.029999999329447746,
+      "EngRPM": 0.20000000298023224,
+      "CACOutTemp": 0.019999999552965164,
+      "MAF": 0.14000000059604645,
+      "EngTq": 0.2199999988079071,
+      "O2concEx": -0.10000000149011612,
+      "TempCoEGR": 0.05999999865889549,
+      "ExTemp": 0.09000000357627869,
+      "InThrPos": 0.05000000074505806,
+      "NOxconcEx": 0.14000000059604645,
+      "PrsEGR": 0.17000000178813934,
+      "HPCOutTemp": 0.10000000149011612,
+      "InTemp": 0.10999999940395355,
+      "LPTOutTemp": 0.10000000149011612,
+      "MAP": 0.20000000298023224,
+      "EGR_position_desired": 23.0
+    },
+    "horizons": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "forecasts": [
+      {
+        "horizon_step": 1,
+        "TempEGR": 0.03295639157295227,
+        "HPCInPrs": -0.05138781666755676,
+        "EngRPM": 0.20883893966674805,
+        "CACOutTemp": 0.04684998095035553,
+        "MAF": 0.058449119329452515,
+        "EngTq": 0.4213758111000061,
+        "O2concEx": -0.21869125962257385,
+        "TempCoEGR": 0.1040559709072113,
+        "ExTemp": 0.15361829102039337,
+        "InThrPos": -0.037629008293151855,
+        "NOxconcEx": 0.4113013446331024,
+        "PrsEGR": 0.1874779760837555,
+        "HPCOutTemp": 0.1400829404592514,
+        "InTemp": 0.14283576607704163,
+        "LPTOutTemp": 0.13350695371627808,
+        "MAP": 0.10463210940361023,
+        "EGR_position_desired": 20.715417861938477
+      },
+      {
+        "horizon_step": 3,
+        "TempEGR": 0.11277207732200623,
+        "HPCInPrs": 0.013356417417526245,
+        "EngRPM": 0.12981252372264862,
+        "CACOutTemp": 0.12396030873060226,
+        "MAF": 0.3959944248199463,
+        "EngTq": 0.6340846419334412,
+        "O2concEx": -0.4653046727180481,
+        "TempCoEGR": 0.16426923871040344,
+        "ExTemp": 0.281362920999527,
+        "InThrPos": -0.5129286050796509,
+        "NOxconcEx": 0.5265594720840454,
+        "PrsEGR": 0.3389708995819092,
+        "HPCOutTemp": 0.15758340060710907,
+        "InTemp": 0.1843441128730774,
+        "LPTOutTemp": 0.22701647877693176,
+        "MAP": 0.19298842549324036,
+        "EGR_position_desired": 14.596891403198242
+      },
+      {
+        "horizon_step": 5,
+        "TempEGR": 0.06457793712615967,
+        "HPCInPrs": 0.08999751508235931,
+        "EngRPM": 0.03533148765563965,
+        "CACOutTemp": 0.17107224464416504,
+        "MAF": 0.8091500997543335,
+        "EngTq": 0.5609613656997681,
+        "O2concEx": -0.41950514912605286,
+        "TempCoEGR": 0.12725472450256348,
+        "ExTemp": 0.3936291038990021,
+        "InThrPos": -0.8428491950035095,
+        "NOxconcEx": 0.6502267718315125,
+        "PrsEGR": 0.11734757572412491,
+        "HPCOutTemp": 0.1731029599905014,
+        "InTemp": 0.07400566339492798,
+        "LPTOutTemp": 0.29081156849861145,
+        "MAP": 0.2662733793258667,
+        "EGR_position_desired": 4.289539337158203
+      },
+      {
+        "horizon_step": 10,
+        "TempEGR": 0.2933499217033386,
+        "HPCInPrs": 0.34743398427963257,
+        "EngRPM": -0.021029457449913025,
+        "CACOutTemp": 0.29775771498680115,
+        "MAF": 0.8318053483963013,
+        "EngTq": 0.2879899740219116,
+        "O2concEx": 0.00628720223903656,
+        "TempCoEGR": 0.24630719423294067,
+        "ExTemp": 0.5425073504447937,
+        "InThrPos": -0.8776228427886963,
+        "NOxconcEx": 0.43321388959884644,
+        "PrsEGR": 0.6770787239074707,
+        "HPCOutTemp": 0.3295288383960724,
+        "InTemp": 0.04300963878631592,
+        "LPTOutTemp": 0.529424250125885,
+        "MAP": 0.4677745997905731,
+        "EGR_position_desired": 17.564477920532227
+      }
+    ],
+    "warnings": [],
+    "projected_fault_risk": {
+      "horizon_5": {
+        "projected_condition": "Healthy",
+        "projected_fault_probability": 0.0,
+        "projected_fault_category": "Healthy",
+        "projected_confidence": 1.0
+      },
+      "horizon_10": {
+        "projected_condition": "Healthy",
+        "projected_fault_probability": 0.0,
+        "projected_fault_category": "Healthy",
+        "projected_confidence": 1.0
+      }
+    },
+    "horizon_reliability": {
+      "1": {
+        "test_mean_r2": 0.9808,
+        "test_mean_mae": 0.1812
+      },
+      "3": {
+        "test_mean_r2": 0.9486,
+        "test_mean_mae": 0.4438
+      },
+      "5": {
+        "test_mean_r2": 0.9042,
+        "test_mean_mae": 0.6938
+      },
+      "10": {
+        "test_mean_r2": 0.7935,
+        "test_mean_mae": 1.0927
+      }
+    }
+  },
+  "physical_reading_ids": [
+    599,
+    600,
+    601,
+    602,
+    603
+  ],
+  "physical_forecast_id": 39,
+  "physical_forecast_data": {
+    "engine_id": "DUAL-MODE-TEST-01",
+    "forecast_id": 39,
+    "input_mode": "physical_measurement",
+    "source": "stored_engine_physical_history",
+    "history_rows_used": 5,
+    "reading_ids_used": [
+      599,
+      600,
+      601,
+      602,
+      603
+    ],
+    "input_timestamps": [
+      "2026-11-28T13:41:52.751543+00:00",
+      "2026-11-28T13:42:02.751543+00:00",
+      "2026-11-28T13:42:12.751543+00:00",
+      "2026-11-28T13:42:22.751543+00:00",
+      "2026-11-28T13:42:32.751543+00:00"
+    ],
+    "current_values": {
+      "TempEGR": 280.0,
+      "HPCInPrs": 98.08,
+      "EngRPM": 2130.0,
+      "CACOutTemp": 42.24,
+      "MAF": 51.64,
+      "EngTq": 200.9,
+      "O2concEx": 8.18,
+      "TempCoEGR": 96.8,
+      "ExTemp": 429.9,
+      "InThrPos": 85.75,
+      "NOxconcEx": 339.6,
+      "PrsEGR": 182.65,
+      "HPCOutTemp": 113.5,
+      "InTemp": 46.54,
+      "LPTOutTemp": 308.0,
+      "MAP": 173.4,
+      "EGR_position_desired": 23.0
+    },
+    "current_physical_values": {
+      "TempEGR": 280.0,
+      "HPCInPrs": 98.08,
+      "EngRPM": 2130.0,
+      "CACOutTemp": 42.24,
+      "MAF": 51.64,
+      "EngTq": 200.9,
+      "O2concEx": 8.18,
+      "TempCoEGR": 96.8,
+      "ExTemp": 429.9,
+      "InThrPos": 85.75,
+      "NOxconcEx": 339.6,
+      "PrsEGR": 182.65,
+      "HPCOutTemp": 113.5,
+      "InTemp": 46.54,
+      "LPTOutTemp": 308.0,
+      "MAP": 173.4,
+      "EGR_position_desired": 23.0
+    },
+    "horizons": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "forecasts": [
+      {
+        "horizon_step": 1,
+        "EngRPM": 2135.68,
+        "EngTq": 220.04,
+        "InThrPos": 84.44,
+        "EGR_position_desired": 20.73,
+        "MAF": 49.51,
+        "MAP": 169.4,
+        "PrsEGR": 183.43,
+        "TempEGR": 282.8,
+        "TempCoEGR": 98.12,
+        "HPCInPrs": 97.88,
+        "HPCOutTemp": 114.9,
+        "CACOutTemp": 42.56,
+        "InTemp": 47.0,
+        "ExTemp": 436.9,
+        "LPTOutTemp": 310.68,
+        "O2concEx": 7.8,
+        "NOxconcEx": 377.59,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": 0.2087,
+            "converted_physical": 2135.68,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.4215,
+            "converted_physical": 220.04,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.0376,
+            "converted_physical": 84.44,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 20.7271,
+            "converted_physical": 20.73,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.0582,
+            "converted_physical": 49.51,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.1047,
+            "converted_physical": 169.4,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.1873,
+            "converted_physical": 183.43,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.033,
+            "converted_physical": 282.8,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.1041,
+            "converted_physical": 98.12,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": -0.0499,
+            "converted_physical": 97.88,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.1401,
+            "converted_physical": 114.9,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.0469,
+            "converted_physical": 42.56,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.1428,
+            "converted_physical": 47.0,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.1536,
+            "converted_physical": 436.9,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.1335,
+            "converted_physical": 310.68,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": -0.2185,
+            "converted_physical": 7.8,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.4114,
+            "converted_physical": 377.59,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      },
+      {
+        "horizon_step": 3,
+        "EngRPM": 2084.3,
+        "EngTq": 240.2,
+        "InThrPos": 77.31,
+        "EGR_position_desired": 14.6,
+        "MAF": 58.26,
+        "MAP": 173.08,
+        "PrsEGR": 190.21,
+        "TempEGR": 289.59,
+        "TempCoEGR": 99.93,
+        "HPCInPrs": 98.04,
+        "HPCOutTemp": 115.52,
+        "CACOutTemp": 43.49,
+        "InTemp": 47.58,
+        "ExTemp": 450.95,
+        "LPTOutTemp": 318.16,
+        "O2concEx": 7.01,
+        "NOxconcEx": 393.58,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": 0.1297,
+            "converted_physical": 2084.3,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.6337,
+            "converted_physical": 240.2,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.5129,
+            "converted_physical": 77.31,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 14.5972,
+            "converted_physical": 14.6,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.3946,
+            "converted_physical": 58.26,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.1924,
+            "converted_physical": 173.08,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.338,
+            "converted_physical": 190.21,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.1128,
+            "converted_physical": 289.59,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.1643,
+            "converted_physical": 99.93,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": 0.014,
+            "converted_physical": 98.04,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.1576,
+            "converted_physical": 115.52,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.1239,
+            "converted_physical": 43.49,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.1844,
+            "converted_physical": 47.58,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.2813,
+            "converted_physical": 450.95,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.227,
+            "converted_physical": 318.16,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": -0.4653,
+            "converted_physical": 7.01,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.5256,
+            "converted_physical": 393.58,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      },
+      {
+        "horizon_step": 5,
+        "EngRPM": 2022.85,
+        "EngTq": 233.24,
+        "InThrPos": 72.35,
+        "EGR_position_desired": 4.29,
+        "MAF": 69.0,
+        "MAP": 176.15,
+        "PrsEGR": 180.24,
+        "TempEGR": 285.5,
+        "TempCoEGR": 98.82,
+        "HPCInPrs": 98.23,
+        "HPCOutTemp": 116.06,
+        "CACOutTemp": 44.05,
+        "InTemp": 46.04,
+        "ExTemp": 463.29,
+        "LPTOutTemp": 323.27,
+        "O2concEx": 7.16,
+        "NOxconcEx": 410.84,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": 0.0352,
+            "converted_physical": 2022.85,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.5604,
+            "converted_physical": 233.24,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.8431,
+            "converted_physical": 72.35,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 4.2907,
+            "converted_physical": 4.29,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.8076,
+            "converted_physical": 69.0,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.2655,
+            "converted_physical": 176.15,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.1165,
+            "converted_physical": 180.24,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.0647,
+            "converted_physical": 285.5,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.1274,
+            "converted_physical": 98.82,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": 0.0901,
+            "converted_physical": 98.23,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.1731,
+            "converted_physical": 116.06,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.1711,
+            "converted_physical": 44.05,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.0741,
+            "converted_physical": 46.04,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.3936,
+            "converted_physical": 463.29,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.2908,
+            "converted_physical": 323.27,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": -0.4194,
+            "converted_physical": 7.16,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.6489,
+            "converted_physical": 410.84,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      },
+      {
+        "horizon_step": 10,
+        "EngRPM": 1986.17,
+        "EngTq": 207.3,
+        "InThrPos": 71.83,
+        "EGR_position_desired": 17.56,
+        "MAF": 69.59,
+        "MAP": 184.61,
+        "PrsEGR": 205.42,
+        "TempEGR": 304.93,
+        "TempCoEGR": 102.39,
+        "HPCInPrs": 98.87,
+        "HPCOutTemp": 121.53,
+        "CACOutTemp": 45.57,
+        "InTemp": 45.6,
+        "ExTemp": 479.66,
+        "LPTOutTemp": 342.35,
+        "O2concEx": 8.52,
+        "NOxconcEx": 380.54,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": -0.0213,
+            "converted_physical": 1986.17,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.2874,
+            "converted_physical": 207.3,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.8781,
+            "converted_physical": 71.83,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 17.5631,
+            "converted_physical": 17.56,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.8304,
+            "converted_physical": 69.59,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.4668,
+            "converted_physical": 184.61,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.6761,
+            "converted_physical": 205.42,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.2933,
+            "converted_physical": 304.93,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.2464,
+            "converted_physical": 102.39,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": 0.3471,
+            "converted_physical": 98.87,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.3293,
+            "converted_physical": 121.53,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.2977,
+            "converted_physical": 45.57,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.043,
+            "converted_physical": 45.6,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.5424,
+            "converted_physical": 479.66,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.5294,
+            "converted_physical": 342.35,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": 0.0066,
+            "converted_physical": 8.52,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.4324,
+            "converted_physical": 380.54,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      }
+    ],
+    "physical_forecasts": [
+      {
+        "horizon_step": 1,
+        "EngRPM": 2135.68,
+        "EngTq": 220.04,
+        "InThrPos": 84.44,
+        "EGR_position_desired": 20.73,
+        "MAF": 49.51,
+        "MAP": 169.4,
+        "PrsEGR": 183.43,
+        "TempEGR": 282.8,
+        "TempCoEGR": 98.12,
+        "HPCInPrs": 97.88,
+        "HPCOutTemp": 114.9,
+        "CACOutTemp": 42.56,
+        "InTemp": 47.0,
+        "ExTemp": 436.9,
+        "LPTOutTemp": 310.68,
+        "O2concEx": 7.8,
+        "NOxconcEx": 377.59,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": 0.2087,
+            "converted_physical": 2135.68,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.4215,
+            "converted_physical": 220.04,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.0376,
+            "converted_physical": 84.44,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 20.7271,
+            "converted_physical": 20.73,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.0582,
+            "converted_physical": 49.51,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.1047,
+            "converted_physical": 169.4,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.1873,
+            "converted_physical": 183.43,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.033,
+            "converted_physical": 282.8,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.1041,
+            "converted_physical": 98.12,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": -0.0499,
+            "converted_physical": 97.88,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.1401,
+            "converted_physical": 114.9,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.0469,
+            "converted_physical": 42.56,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.1428,
+            "converted_physical": 47.0,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.1536,
+            "converted_physical": 436.9,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.1335,
+            "converted_physical": 310.68,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": -0.2185,
+            "converted_physical": 7.8,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.4114,
+            "converted_physical": 377.59,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      },
+      {
+        "horizon_step": 3,
+        "EngRPM": 2084.3,
+        "EngTq": 240.2,
+        "InThrPos": 77.31,
+        "EGR_position_desired": 14.6,
+        "MAF": 58.26,
+        "MAP": 173.08,
+        "PrsEGR": 190.21,
+        "TempEGR": 289.59,
+        "TempCoEGR": 99.93,
+        "HPCInPrs": 98.04,
+        "HPCOutTemp": 115.52,
+        "CACOutTemp": 43.49,
+        "InTemp": 47.58,
+        "ExTemp": 450.95,
+        "LPTOutTemp": 318.16,
+        "O2concEx": 7.01,
+        "NOxconcEx": 393.58,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": 0.1297,
+            "converted_physical": 2084.3,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.6337,
+            "converted_physical": 240.2,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.5129,
+            "converted_physical": 77.31,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 14.5972,
+            "converted_physical": 14.6,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.3946,
+            "converted_physical": 58.26,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.1924,
+            "converted_physical": 173.08,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.338,
+            "converted_physical": 190.21,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.1128,
+            "converted_physical": 289.59,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.1643,
+            "converted_physical": 99.93,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": 0.014,
+            "converted_physical": 98.04,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.1576,
+            "converted_physical": 115.52,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.1239,
+            "converted_physical": 43.49,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.1844,
+            "converted_physical": 47.58,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.2813,
+            "converted_physical": 450.95,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.227,
+            "converted_physical": 318.16,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": -0.4653,
+            "converted_physical": 7.01,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.5256,
+            "converted_physical": 393.58,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      },
+      {
+        "horizon_step": 5,
+        "EngRPM": 2022.85,
+        "EngTq": 233.24,
+        "InThrPos": 72.35,
+        "EGR_position_desired": 4.29,
+        "MAF": 69.0,
+        "MAP": 176.15,
+        "PrsEGR": 180.24,
+        "TempEGR": 285.5,
+        "TempCoEGR": 98.82,
+        "HPCInPrs": 98.23,
+        "HPCOutTemp": 116.06,
+        "CACOutTemp": 44.05,
+        "InTemp": 46.04,
+        "ExTemp": 463.29,
+        "LPTOutTemp": 323.27,
+        "O2concEx": 7.16,
+        "NOxconcEx": 410.84,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": 0.0352,
+            "converted_physical": 2022.85,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.5604,
+            "converted_physical": 233.24,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.8431,
+            "converted_physical": 72.35,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 4.2907,
+            "converted_physical": 4.29,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.8076,
+            "converted_physical": 69.0,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.2655,
+            "converted_physical": 176.15,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.1165,
+            "converted_physical": 180.24,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.0647,
+            "converted_physical": 285.5,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.1274,
+            "converted_physical": 98.82,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": 0.0901,
+            "converted_physical": 98.23,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.1731,
+            "converted_physical": 116.06,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.1711,
+            "converted_physical": 44.05,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.0741,
+            "converted_physical": 46.04,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.3936,
+            "converted_physical": 463.29,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.2908,
+            "converted_physical": 323.27,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": -0.4194,
+            "converted_physical": 7.16,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.6489,
+            "converted_physical": 410.84,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      },
+      {
+        "horizon_step": 10,
+        "EngRPM": 1986.17,
+        "EngTq": 207.3,
+        "InThrPos": 71.83,
+        "EGR_position_desired": 17.56,
+        "MAF": 69.59,
+        "MAP": 184.61,
+        "PrsEGR": 205.42,
+        "TempEGR": 304.93,
+        "TempCoEGR": 102.39,
+        "HPCInPrs": 98.87,
+        "HPCOutTemp": 121.53,
+        "CACOutTemp": 45.57,
+        "InTemp": 45.6,
+        "ExTemp": 479.66,
+        "LPTOutTemp": 342.35,
+        "O2concEx": 8.52,
+        "NOxconcEx": 380.54,
+        "has_out_of_range": false,
+        "out_of_range_signals": [],
+        "signal_diagnostics": {
+          "EngRPM": {
+            "raw_model_z": -0.0213,
+            "converted_physical": 1986.17,
+            "engineering_unit": "RPM",
+            "typical_range": [
+              600.0,
+              4800.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EngTq": {
+            "raw_model_z": 0.2874,
+            "converted_physical": 207.3,
+            "engineering_unit": "Nm",
+            "typical_range": [
+              0.0,
+              650.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InThrPos": {
+            "raw_model_z": -0.8781,
+            "converted_physical": 71.83,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              100.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "EGR_position_desired": {
+            "raw_model_z": 17.5631,
+            "converted_physical": 17.56,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.0,
+              75.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAF": {
+            "raw_model_z": 0.8304,
+            "converted_physical": 69.59,
+            "engineering_unit": "g/s",
+            "typical_range": [
+              2.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "MAP": {
+            "raw_model_z": 0.4668,
+            "converted_physical": 184.61,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              85.0,
+              350.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "PrsEGR": {
+            "raw_model_z": 0.6761,
+            "converted_physical": 205.42,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              90.0,
+              380.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempEGR": {
+            "raw_model_z": 0.2933,
+            "converted_physical": 304.93,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              40.0,
+              550.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "TempCoEGR": {
+            "raw_model_z": 0.2464,
+            "converted_physical": 102.39,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              20.0,
+              220.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCInPrs": {
+            "raw_model_z": 0.3471,
+            "converted_physical": 98.87,
+            "engineering_unit": "kPa",
+            "typical_range": [
+              80.0,
+              105.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "HPCOutTemp": {
+            "raw_model_z": 0.3293,
+            "converted_physical": 121.53,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              25.0,
+              240.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "CACOutTemp": {
+            "raw_model_z": 0.2977,
+            "converted_physical": 45.57,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              90.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "InTemp": {
+            "raw_model_z": 0.043,
+            "converted_physical": 45.6,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              15.0,
+              85.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "ExTemp": {
+            "raw_model_z": 0.5424,
+            "converted_physical": 479.66,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              120.0,
+              880.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "LPTOutTemp": {
+            "raw_model_z": 0.5294,
+            "converted_physical": 342.35,
+            "engineering_unit": "\u00b0C",
+            "typical_range": [
+              100.0,
+              680.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "O2concEx": {
+            "raw_model_z": 0.0066,
+            "converted_physical": 8.52,
+            "engineering_unit": "%",
+            "typical_range": [
+              0.5,
+              20.9
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          },
+          "NOxconcEx": {
+            "raw_model_z": 0.4324,
+            "converted_physical": 380.54,
+            "engineering_unit": "ppm",
+            "typical_range": [
+              5.0,
+              1600.0
+            ],
+            "is_out_of_range": false,
+            "plausibility": "Valid Physical Operating Range",
+            "note": null
+          }
+        }
+      }
+    ],
+    "standardized_forecasts": [
+      {
+        "horizon_step": 1,
+        "TempEGR": 0.03295201063156128,
+        "HPCInPrs": -0.04990515112876892,
+        "EngRPM": 0.20874306559562683,
+        "CACOutTemp": 0.04685378074645996,
+        "MAF": 0.05823776125907898,
+        "EngTq": 0.42147332429885864,
+        "O2concEx": -0.21850809454917908,
+        "TempCoEGR": 0.10406187176704407,
+        "ExTemp": 0.15359605848789215,
+        "InThrPos": -0.037551864981651306,
+        "NOxconcEx": 0.4113568663597107,
+        "PrsEGR": 0.18730616569519043,
+        "HPCOutTemp": 0.14010633528232574,
+        "InTemp": 0.1427849531173706,
+        "LPTOutTemp": 0.1335139274597168,
+        "MAP": 0.10472258925437927,
+        "EGR_position_desired": 20.72709846496582
+      },
+      {
+        "horizon_step": 3,
+        "TempEGR": 0.11282283067703247,
+        "HPCInPrs": 0.014035016298294067,
+        "EngRPM": 0.1296962946653366,
+        "CACOutTemp": 0.12393172085285187,
+        "MAF": 0.3946404457092285,
+        "EngTq": 0.6337277293205261,
+        "O2concEx": -0.4652853012084961,
+        "TempCoEGR": 0.16430148482322693,
+        "ExTemp": 0.2813218832015991,
+        "InThrPos": -0.5128622651100159,
+        "NOxconcEx": 0.5255979299545288,
+        "PrsEGR": 0.3380143940448761,
+        "HPCOutTemp": 0.1576101928949356,
+        "InTemp": 0.18436458706855774,
+        "LPTOutTemp": 0.22700992226600647,
+        "MAP": 0.19236037135124207,
+        "EGR_position_desired": 14.597179412841797
+      },
+      {
+        "horizon_step": 5,
+        "TempEGR": 0.0646839439868927,
+        "HPCInPrs": 0.09013156592845917,
+        "EngRPM": 0.035161375999450684,
+        "CACOutTemp": 0.17106075584888458,
+        "MAF": 0.8075894713401794,
+        "EngTq": 0.5604299306869507,
+        "O2concEx": -0.41937848925590515,
+        "TempCoEGR": 0.12735360860824585,
+        "ExTemp": 0.3935770094394684,
+        "InThrPos": -0.8430941104888916,
+        "NOxconcEx": 0.6488655209541321,
+        "PrsEGR": 0.11646590381860733,
+        "HPCOutTemp": 0.17311149835586548,
+        "InTemp": 0.07408607006072998,
+        "LPTOutTemp": 0.2908315062522888,
+        "MAP": 0.2654917240142822,
+        "EGR_position_desired": 4.290679931640625
+      },
+      {
+        "horizon_step": 10,
+        "TempEGR": 0.29334890842437744,
+        "HPCInPrs": 0.3471400737762451,
+        "EngRPM": -0.02127230167388916,
+        "CACOutTemp": 0.29769253730773926,
+        "MAF": 0.8303841352462769,
+        "EngTq": 0.2873566746711731,
+        "O2concEx": 0.006588533520698547,
+        "TempCoEGR": 0.24635198712348938,
+        "ExTemp": 0.5424031019210815,
+        "InThrPos": -0.8780906796455383,
+        "NOxconcEx": 0.43240341544151306,
+        "PrsEGR": 0.6760512590408325,
+        "HPCOutTemp": 0.32931894063949585,
+        "InTemp": 0.04302793741226196,
+        "LPTOutTemp": 0.5294100642204285,
+        "MAP": 0.46682170033454895,
+        "EGR_position_desired": 17.56313705444336
+      }
+    ],
+    "calibration_audit": {
+      "calibration_profile": "automotive_diesel_calibrated_v1",
+      "channels_converted": 17,
+      "direct_verified_channels": [
+        "EGR_position_desired"
+      ],
+      "channel_specs": {
+        "EngRPM": {
+          "unit": "RPM",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 650.0 + 2000.0",
+          "mean": 2000.0,
+          "std": 650.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            600.0,
+            4800.0
+          ]
+        },
+        "EngTq": {
+          "unit": "Nm",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 95.0 + 180.0",
+          "mean": 180.0,
+          "std": 95.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            0.0,
+            650.0
+          ]
+        },
+        "InThrPos": {
+          "unit": "%",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 15.0 + 85.0",
+          "mean": 85.0,
+          "std": 15.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            0.0,
+            100.0
+          ]
+        },
+        "EGR_position_desired": {
+          "unit": "%",
+          "calibration_type": "verified_direct",
+          "formula": "x = z (1:1 identity in [0.0, 75.0%])",
+          "is_convertible": true,
+          "typical_physical_range": [
+            0.0,
+            75.0
+          ]
+        },
+        "MAF": {
+          "unit": "g/s",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 26.0 + 48.0",
+          "mean": 48.0,
+          "std": 26.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            2.0,
+            220.0
+          ]
+        },
+        "MAP": {
+          "unit": "kPa",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 42.0 + 165.0",
+          "mean": 165.0,
+          "std": 42.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            85.0,
+            350.0
+          ]
+        },
+        "PrsEGR": {
+          "unit": "kPa",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 45.0 + 175.0",
+          "mean": 175.0,
+          "std": 45.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            90.0,
+            380.0
+          ]
+        },
+        "TempEGR": {
+          "unit": "\u00b0C",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 85.0 + 280.0",
+          "mean": 280.0,
+          "std": 85.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            40.0,
+            550.0
+          ]
+        },
+        "TempCoEGR": {
+          "unit": "\u00b0C",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 30.0 + 95.0",
+          "mean": 95.0,
+          "std": 30.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            20.0,
+            220.0
+          ]
+        },
+        "HPCInPrs": {
+          "unit": "kPa",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 2.5 + 98.0",
+          "mean": 98.0,
+          "std": 2.5,
+          "is_convertible": true,
+          "typical_physical_range": [
+            80.0,
+            105.0
+          ]
+        },
+        "HPCOutTemp": {
+          "unit": "\u00b0C",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 35.0 + 110.0",
+          "mean": 110.0,
+          "std": 35.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            25.0,
+            240.0
+          ]
+        },
+        "CACOutTemp": {
+          "unit": "\u00b0C",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 12.0 + 42.0",
+          "mean": 42.0,
+          "std": 12.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            15.0,
+            90.0
+          ]
+        },
+        "InTemp": {
+          "unit": "\u00b0C",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 14.0 + 45.0",
+          "mean": 45.0,
+          "std": 14.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            15.0,
+            85.0
+          ]
+        },
+        "ExTemp": {
+          "unit": "\u00b0C",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 110.0 + 420.0",
+          "mean": 420.0,
+          "std": 110.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            120.0,
+            880.0
+          ]
+        },
+        "LPTOutTemp": {
+          "unit": "\u00b0C",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 80.0 + 300.0",
+          "mean": 300.0,
+          "std": 80.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            100.0,
+            680.0
+          ]
+        },
+        "O2concEx": {
+          "unit": "%",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 3.2 + 8.5",
+          "mean": 8.5,
+          "std": 3.2,
+          "is_convertible": true,
+          "typical_physical_range": [
+            0.5,
+            20.9
+          ]
+        },
+        "NOxconcEx": {
+          "unit": "ppm",
+          "calibration_type": "calibrated_baseline",
+          "formula": "x = z * 140.0 + 320.0",
+          "mean": 320.0,
+          "std": 140.0,
+          "is_convertible": true,
+          "typical_physical_range": [
+            5.0,
+            1600.0
+          ]
+        }
+      },
+      "out_of_range_channels": [],
+      "warnings": [],
+      "unclipped_guarantee": true
+    },
+    "projected_fault_risk": {
+      "horizon_5": {
+        "projected_condition": "Healthy",
+        "projected_fault_probability": 0.0,
+        "projected_fault_category": "Healthy",
+        "projected_confidence": 1.0
+      },
+      "horizon_10": {
+        "projected_condition": "Healthy",
+        "projected_fault_probability": 0.0,
+        "projected_fault_category": "Healthy",
+        "projected_confidence": 1.0
+      }
+    },
+    "warnings": [],
+    "verifications": []
+  },
+  "genuine_out_of_range_detected": true,
+  "max_discrepancy": 0.19174805641176818,
+  "consistency_verified": true,
+  "history_verified": true,
+  "isolation_verified": true
+}

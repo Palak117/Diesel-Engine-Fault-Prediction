@@ -233,6 +233,7 @@ export function ForecastView({ selectedEngineId, presets, onDataMutated, isActiv
         engine_id: selectedEngineId,
         readings: arr,
         source: 'batch_import',
+        input_mode: forecastInputMode,
         run_prediction_on_latest: false,
       });
       setImportJson('');
@@ -487,9 +488,12 @@ export function ForecastView({ selectedEngineId, presets, onDataMutated, isActiv
             <div className="alert alert-warn">
               <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                {result.warnings.map((w, i) => (
-                  <div key={i}>{w}</div>
-                ))}
+                <strong>Operating Envelope Notice ({result.warnings.length}):</strong>
+                <div style={{ marginTop: 4, maxHeight: 140, overflowY: 'auto' }}>
+                  {result.warnings.map((w, i) => (
+                    <div key={i} style={{ fontSize: 12 }}>• {w}</div>
+                  ))}
+                </div>
               </div>
             </div>
           )}

@@ -1077,14 +1077,15 @@ def create_app(
                         f"At least 5 consecutive readings are required for forecasting (received {len(recent)})."
                     ),
                 )
-            seq_dicts = [r["signals"] for r in recent]
-            input_timestamps = [r["recorded_at"] for r in recent]
-            reading_ids_used = [r["id"] for r in recent]
             if is_physical:
+                seq_dicts = [r.get("converted_signals") or r["signals"] for r in recent]
                 latest_physical_reading = recent[-1].get("raw_inputs") or recent[-1].get("signals")
                 source = "stored_engine_physical_history"
             else:
+                seq_dicts = [r["signals"] for r in recent]
                 source = "stored_engine_history"
+            input_timestamps = [r["recorded_at"] for r in recent]
+            reading_ids_used = [r["id"] for r in recent]
 
         out = ml.forecast_with_projected_risk(seq_dicts)
         forecast_id: int | None = None

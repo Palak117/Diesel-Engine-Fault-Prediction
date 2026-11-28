@@ -441,19 +441,49 @@ class ModelService:
         df_seq = pd.DataFrame(seq_dicts, columns=SIGNALS)
         if len(df_seq) > 5:
             df_seq = df_seq.iloc[-5:].reset_index(drop=True)
-        fc = self.forecaster.forecast_from_sequence(df_seq)
+
+        # Detect if incoming sequence is in physical engineering units rather than standardized z-scores
+        is_physical_input = False
+        if "EngRPM" in df_seq.columns and float(df_seq["EngRPM"].abs().max()) > 100:
+            is_physical_input = True
+        elif "ExTemp" in df_seq.columns and float(df_seq["ExTemp"].abs().max()) > 50:
+            is_physical_input = True
+        elif "MAP" in df_seq.columns and float(df_seq["MAP"].abs().max()) > 20:
+            is_physical_input = True
+
+        from backend.services.physical_units import DIESEL_PHYSICAL_CALIBRATION
+
+        if is_physical_input:
+            df_model_input = df_seq.copy()
+            for col in SIGNALS:
+                if col in df_model_input.columns and col in DIESEL_PHYSICAL_CALIBRATION:
+                    calib = DIESEL_PHYSICAL_CALIBRATION[col]
+                    if col == "EGR_position_desired":
+                        df_model_input[col] = np.clip(df_model_input[col], 0.0, 75.0)
+                    else:
+                        df_model_input[col] = (df_model_input[col] - calib["mean"]) / calib["std"]
+        else:
+            df_model_input = df_seq
+
+        fc = self.forecaster.forecast_from_sequence(df_model_input)
 
         for col, (lo, hi) in self.binary_pipeline.train_bounds.items():
-            if col in df_seq.columns:
-                cmin, cmax = float(df_seq[col].min()), float(df_seq[col].max())
+            if col in df_model_input.columns:
+                cmin, cmax = float(df_model_input[col].min()), float(df_model_input[col].max())
                 if cmin < lo or cmax > hi:
-                    fc["warnings"].append(
-                        f"{col} outside training range [{lo:.3f}, {hi:.3f}] (observed [{cmin:.3f}, {cmax:.3f}])"
-                    )
+                    if is_physical_input:
+                        fc["warnings"].append(
+                            f"{col} physical telemetry [{float(df_seq[col].min()):.1f}, {float(df_seq[col].max()):.1f}] "
+                            f"(z=[{cmin:.2f}, {cmax:.2f}]) outside training bounds [{lo:.2f}, {hi:.2f}]"
+                        )
+                    else:
+                        fc["warnings"].append(
+                            f"{col} outside training range [{lo:.3f}, {hi:.3f}] (observed [{cmin:.3f}, {cmax:.3f}])"
+                        )
 
         # Evaluate fault classifier on +5 and +10 projected future operating points
         projected_risk: dict[str, Any] = {}
-        tail_ctx = df_seq.iloc[-5:].copy()
+        tail_ctx = df_model_input.iloc[-5:].copy()
         for frame in fc["forecasts"]:
             h = frame["horizon_step"]
             if h not in (5, 10):
