@@ -1,0 +1,2024 @@
+{
+  "engine_id": "DUAL-MODE-FINAL-TEST-01",
+  "execution_timestamp": "2026-11-28T17:14:39.807025+00:00",
+  "total_test_readings": 10,
+  "physical_reading_ids": [
+    725,
+    726,
+    727,
+    728,
+    729
+  ],
+  "zscore_reading_ids": [
+    730,
+    731,
+    732,
+    733,
+    734
+  ],
+  "diagnostics": [
+    {
+      "reading_index": 1,
+      "reading_id": 725,
+      "prediction_id": 274,
+      "input_mode": "physical_measurement",
+      "pair_index": 1,
+      "condition_type": "Healthy",
+      "actual_label": "Healthy",
+      "family": "Healthy",
+      "description": "Nominal Cruising Baseline 1",
+      "recorded_at": "2026-11-28T17:05:25.143165+00:00",
+      "binary_prediction": "Healthy",
+      "fault_probability": 0.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "Healthy",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Low",
+      "health_residual_norm": 1.9098,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 2,
+      "reading_id": 726,
+      "prediction_id": 275,
+      "input_mode": "physical_measurement",
+      "pair_index": 2,
+      "condition_type": "Healthy",
+      "actual_label": "Healthy",
+      "family": "Healthy",
+      "description": "Nominal Cruising Baseline 2",
+      "recorded_at": "2026-11-28T17:05:40.143165+00:00",
+      "binary_prediction": "Healthy",
+      "fault_probability": 0.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "Healthy",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Low",
+      "health_residual_norm": 2.0143,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 3,
+      "reading_id": 727,
+      "prediction_id": 276,
+      "input_mode": "physical_measurement",
+      "pair_index": 3,
+      "condition_type": "Faulty",
+      "actual_label": "EGVClog_30",
+      "family": "EGVClog",
+      "description": "EGR Valve Flow Restriction (30% Clog)",
+      "recorded_at": "2026-11-28T17:05:55.143165+00:00",
+      "binary_prediction": "Faulty",
+      "fault_probability": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "EGVClog_10",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": false,
+      "is_family_match": true,
+      "priority": "Critical",
+      "health_residual_norm": 0.7911,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 4,
+      "reading_id": 728,
+      "prediction_id": 277,
+      "input_mode": "physical_measurement",
+      "pair_index": 4,
+      "condition_type": "Faulty",
+      "actual_label": "MAFLowDrift_90",
+      "family": "MAFLowDrift",
+      "description": "Mass Air Flow Sensor Low Drift (90% Nominal Airflow)",
+      "recorded_at": "2026-11-28T17:06:10.143165+00:00",
+      "binary_prediction": "Faulty",
+      "fault_probability": 0.999963,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "MAFLowDrift_90",
+      "confidence": 0.999997,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Medium",
+      "health_residual_norm": 0.8499,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 5,
+      "reading_id": 729,
+      "prediction_id": 278,
+      "input_mode": "physical_measurement",
+      "pair_index": 5,
+      "condition_type": "Faulty",
+      "actual_label": "MAPLowDrift_90",
+      "family": "MAPLowDrift",
+      "description": "Manifold Absolute Pressure Sensor Low Drift (90% Nominal Boost)",
+      "recorded_at": "2026-11-28T17:06:25.143165+00:00",
+      "binary_prediction": "Faulty",
+      "fault_probability": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "MAPLowDrift_90",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Medium",
+      "health_residual_norm": 0.8874,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 6,
+      "reading_id": 730,
+      "prediction_id": 279,
+      "input_mode": "standardized_zscore",
+      "pair_index": 1,
+      "condition_type": "Healthy",
+      "actual_label": "Healthy",
+      "family": "Healthy",
+      "description": "Nominal Cruising Baseline 1",
+      "recorded_at": "2026-11-28T17:06:40.143165+00:00",
+      "binary_prediction": "Healthy",
+      "fault_probability": 0.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "Healthy",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Low",
+      "health_residual_norm": 1.9103,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 7,
+      "reading_id": 731,
+      "prediction_id": 280,
+      "input_mode": "standardized_zscore",
+      "pair_index": 2,
+      "condition_type": "Healthy",
+      "actual_label": "Healthy",
+      "family": "Healthy",
+      "description": "Nominal Cruising Baseline 2",
+      "recorded_at": "2026-11-28T17:06:55.143165+00:00",
+      "binary_prediction": "Healthy",
+      "fault_probability": 0.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "Healthy",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Low",
+      "health_residual_norm": 2.0152,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 8,
+      "reading_id": 732,
+      "prediction_id": 281,
+      "input_mode": "standardized_zscore",
+      "pair_index": 3,
+      "condition_type": "Faulty",
+      "actual_label": "EGVClog_30",
+      "family": "EGVClog",
+      "description": "EGR Valve Flow Restriction (30% Clog)",
+      "recorded_at": "2026-11-28T17:07:10.143165+00:00",
+      "binary_prediction": "Faulty",
+      "fault_probability": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "EGVClog_10",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": false,
+      "is_family_match": true,
+      "priority": "Critical",
+      "health_residual_norm": 0.7918,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 9,
+      "reading_id": 733,
+      "prediction_id": 282,
+      "input_mode": "standardized_zscore",
+      "pair_index": 4,
+      "condition_type": "Faulty",
+      "actual_label": "MAFLowDrift_90",
+      "family": "MAFLowDrift",
+      "description": "Mass Air Flow Sensor Low Drift (90% Nominal Airflow)",
+      "recorded_at": "2026-11-28T17:07:25.143165+00:00",
+      "binary_prediction": "Faulty",
+      "fault_probability": 0.999969,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "MAFLowDrift_90",
+      "confidence": 0.999997,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Medium",
+      "health_residual_norm": 0.8528,
+      "maintenance": {}
+    },
+    {
+      "reading_index": 10,
+      "reading_id": 734,
+      "prediction_id": 283,
+      "input_mode": "standardized_zscore",
+      "pair_index": 5,
+      "condition_type": "Faulty",
+      "actual_label": "MAPLowDrift_90",
+      "family": "MAPLowDrift",
+      "description": "Manifold Absolute Pressure Sensor Low Drift (90% Nominal Boost)",
+      "recorded_at": "2026-11-28T17:07:40.143165+00:00",
+      "binary_prediction": "Faulty",
+      "fault_probability": 1.0,
+      "binary_threshold": 0.45,
+      "predicted_fault_class": "MAPLowDrift_90",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "priority": "Medium",
+      "health_residual_norm": 0.8856,
+      "maintenance": {}
+    }
+  ],
+  "forecasting": {
+    "physical_mode": {
+      "forecast_id": 54,
+      "reading_ids_used": [
+        725,
+        726,
+        727,
+        728,
+        729
+      ],
+      "horizons": [
+        "+1 step",
+        "+3 steps",
+        "+5 steps",
+        "+10 steps"
+      ],
+      "physical_forecasts": {
+        "1": {
+          "horizon_step": 1,
+          "EngRPM": 2519.06,
+          "EngTq": 39.97,
+          "InThrPos": 107.21,
+          "EGR_position_desired": 0.0,
+          "MAF": -112.03,
+          "MAP": -164.29,
+          "PrsEGR": 63.91,
+          "TempEGR": 199.73,
+          "TempCoEGR": 60.09,
+          "HPCInPrs": 85.97,
+          "HPCOutTemp": 86.53,
+          "CACOutTemp": 47.82,
+          "InTemp": 44.68,
+          "ExTemp": 286.08,
+          "LPTOutTemp": 329.39,
+          "O2concEx": 5.35,
+          "NOxconcEx": 1138.99,
+          "has_out_of_range": true,
+          "out_of_range_signals": [
+            "InThrPos",
+            "MAF",
+            "MAP",
+            "PrsEGR"
+          ],
+          "signal_diagnostics": {
+            "EngRPM": {
+              "raw_model_z": 0.7986,
+              "converted_physical": 2519.06,
+              "engineering_unit": "RPM",
+              "typical_range": [
+                600.0,
+                4800.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "EngTq": {
+              "raw_model_z": -1.474,
+              "converted_physical": 39.97,
+              "engineering_unit": "Nm",
+              "typical_range": [
+                0.0,
+                650.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InThrPos": {
+              "raw_model_z": 1.481,
+              "converted_physical": 107.21,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                100.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "InThrPos forecast (107.2 %) exceeds typical envelope [0.0 - 100.0 %]."
+            },
+            "EGR_position_desired": {
+              "raw_model_z": 0.0,
+              "converted_physical": 0.0,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                75.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "MAF": {
+              "raw_model_z": -6.1549,
+              "converted_physical": -112.03,
+              "engineering_unit": "g/s",
+              "typical_range": [
+                2.0,
+                220.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAF forecast (-112.0 g/s) exceeds typical envelope [2.0 - 220.0 g/s]."
+            },
+            "MAP": {
+              "raw_model_z": -7.8401,
+              "converted_physical": -164.29,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                85.0,
+                350.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAP forecast (-164.3 kPa) exceeds typical envelope [85.0 - 350.0 kPa]."
+            },
+            "PrsEGR": {
+              "raw_model_z": -2.4686,
+              "converted_physical": 63.91,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                90.0,
+                380.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "PrsEGR forecast (63.9 kPa) exceeds typical envelope [90.0 - 380.0 kPa]."
+            },
+            "TempEGR": {
+              "raw_model_z": -0.9444,
+              "converted_physical": 199.73,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                40.0,
+                550.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "TempCoEGR": {
+              "raw_model_z": -1.1635,
+              "converted_physical": 60.09,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                20.0,
+                220.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "HPCInPrs": {
+              "raw_model_z": -4.8119,
+              "converted_physical": 85.97,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                80.0,
+                105.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "HPCOutTemp": {
+              "raw_model_z": -0.6704,
+              "converted_physical": 86.53,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                25.0,
+                240.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "CACOutTemp": {
+              "raw_model_z": 0.4853,
+              "converted_physical": 47.82,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                90.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InTemp": {
+              "raw_model_z": -0.0226,
+              "converted_physical": 44.68,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                85.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "ExTemp": {
+              "raw_model_z": -1.2175,
+              "converted_physical": 286.08,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                120.0,
+                880.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "LPTOutTemp": {
+              "raw_model_z": 0.3674,
+              "converted_physical": 329.39,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                100.0,
+                680.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "O2concEx": {
+              "raw_model_z": -0.9854,
+              "converted_physical": 5.35,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.5,
+                20.9
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "NOxconcEx": {
+              "raw_model_z": 5.8499,
+              "converted_physical": 1138.99,
+              "engineering_unit": "ppm",
+              "typical_range": [
+                5.0,
+                1600.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            }
+          }
+        },
+        "3": {
+          "horizon_step": 3,
+          "EngRPM": 2417.96,
+          "EngTq": 432.45,
+          "InThrPos": 41.26,
+          "EGR_position_desired": 0.0,
+          "MAF": -76.49,
+          "MAP": -167.95,
+          "PrsEGR": 90.59,
+          "TempEGR": 55.04,
+          "TempCoEGR": 47.16,
+          "HPCInPrs": 83.43,
+          "HPCOutTemp": 78.41,
+          "CACOutTemp": 46.66,
+          "InTemp": 38.72,
+          "ExTemp": 258.71,
+          "LPTOutTemp": 302.19,
+          "O2concEx": -0.35,
+          "NOxconcEx": 1986.36,
+          "has_out_of_range": true,
+          "out_of_range_signals": [
+            "MAF",
+            "MAP",
+            "O2concEx",
+            "NOxconcEx"
+          ],
+          "signal_diagnostics": {
+            "EngRPM": {
+              "raw_model_z": 0.643,
+              "converted_physical": 2417.96,
+              "engineering_unit": "RPM",
+              "typical_range": [
+                600.0,
+                4800.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "EngTq": {
+              "raw_model_z": 2.6574,
+              "converted_physical": 432.45,
+              "engineering_unit": "Nm",
+              "typical_range": [
+                0.0,
+                650.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InThrPos": {
+              "raw_model_z": -2.9162,
+              "converted_physical": 41.26,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                100.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "EGR_position_desired": {
+              "raw_model_z": 0.0,
+              "converted_physical": 0.0,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                75.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "MAF": {
+              "raw_model_z": -4.7879,
+              "converted_physical": -76.49,
+              "engineering_unit": "g/s",
+              "typical_range": [
+                2.0,
+                220.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAF forecast (-76.5 g/s) exceeds typical envelope [2.0 - 220.0 g/s]."
+            },
+            "MAP": {
+              "raw_model_z": -7.9273,
+              "converted_physical": -167.95,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                85.0,
+                350.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAP forecast (-167.9 kPa) exceeds typical envelope [85.0 - 350.0 kPa]."
+            },
+            "PrsEGR": {
+              "raw_model_z": -1.8758,
+              "converted_physical": 90.59,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                90.0,
+                380.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "TempEGR": {
+              "raw_model_z": -2.6466,
+              "converted_physical": 55.04,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                40.0,
+                550.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "TempCoEGR": {
+              "raw_model_z": -1.5946,
+              "converted_physical": 47.16,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                20.0,
+                220.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "HPCInPrs": {
+              "raw_model_z": -5.8261,
+              "converted_physical": 83.43,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                80.0,
+                105.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "HPCOutTemp": {
+              "raw_model_z": -0.9025,
+              "converted_physical": 78.41,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                25.0,
+                240.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "CACOutTemp": {
+              "raw_model_z": 0.3887,
+              "converted_physical": 46.66,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                90.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InTemp": {
+              "raw_model_z": -0.4488,
+              "converted_physical": 38.72,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                85.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "ExTemp": {
+              "raw_model_z": -1.4663,
+              "converted_physical": 258.71,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                120.0,
+                880.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "LPTOutTemp": {
+              "raw_model_z": 0.0274,
+              "converted_physical": 302.19,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                100.0,
+                680.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "O2concEx": {
+              "raw_model_z": -2.7659,
+              "converted_physical": -0.35,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.5,
+                20.9
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "O2concEx forecast (-0.4 %) exceeds typical envelope [0.5 - 20.9 %]."
+            },
+            "NOxconcEx": {
+              "raw_model_z": 11.9025,
+              "converted_physical": 1986.36,
+              "engineering_unit": "ppm",
+              "typical_range": [
+                5.0,
+                1600.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "NOxconcEx forecast (1986.4 ppm) exceeds typical envelope [5.0 - 1600.0 ppm]."
+            }
+          }
+        },
+        "5": {
+          "horizon_step": 5,
+          "EngRPM": 4171.16,
+          "EngTq": 407.34,
+          "InThrPos": -42.5,
+          "EGR_position_desired": 52.62,
+          "MAF": -198.26,
+          "MAP": -190.87,
+          "PrsEGR": 568.63,
+          "TempEGR": 230.77,
+          "TempCoEGR": 94.39,
+          "HPCInPrs": 81.71,
+          "HPCOutTemp": 70.95,
+          "CACOutTemp": 61.1,
+          "InTemp": 68.58,
+          "ExTemp": 297.04,
+          "LPTOutTemp": 345.04,
+          "O2concEx": -7.82,
+          "NOxconcEx": 998.98,
+          "has_out_of_range": true,
+          "out_of_range_signals": [
+            "InThrPos",
+            "MAF",
+            "MAP",
+            "PrsEGR",
+            "O2concEx"
+          ],
+          "signal_diagnostics": {
+            "EngRPM": {
+              "raw_model_z": 3.3402,
+              "converted_physical": 4171.16,
+              "engineering_unit": "RPM",
+              "typical_range": [
+                600.0,
+                4800.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "EngTq": {
+              "raw_model_z": 2.3931,
+              "converted_physical": 407.34,
+              "engineering_unit": "Nm",
+              "typical_range": [
+                0.0,
+                650.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InThrPos": {
+              "raw_model_z": -8.5001,
+              "converted_physical": -42.5,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                100.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "InThrPos forecast (-42.5 %) exceeds typical envelope [0.0 - 100.0 %]."
+            },
+            "EGR_position_desired": {
+              "raw_model_z": 52.6227,
+              "converted_physical": 52.62,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                75.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "MAF": {
+              "raw_model_z": -9.4717,
+              "converted_physical": -198.26,
+              "engineering_unit": "g/s",
+              "typical_range": [
+                2.0,
+                220.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAF forecast (-198.3 g/s) exceeds typical envelope [2.0 - 220.0 g/s]."
+            },
+            "MAP": {
+              "raw_model_z": -8.4732,
+              "converted_physical": -190.87,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                85.0,
+                350.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAP forecast (-190.9 kPa) exceeds typical envelope [85.0 - 350.0 kPa]."
+            },
+            "PrsEGR": {
+              "raw_model_z": 8.7474,
+              "converted_physical": 568.63,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                90.0,
+                380.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "PrsEGR forecast (568.6 kPa) exceeds typical envelope [90.0 - 380.0 kPa]."
+            },
+            "TempEGR": {
+              "raw_model_z": -0.5792,
+              "converted_physical": 230.77,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                40.0,
+                550.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "TempCoEGR": {
+              "raw_model_z": -0.0204,
+              "converted_physical": 94.39,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                20.0,
+                220.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "HPCInPrs": {
+              "raw_model_z": -6.5162,
+              "converted_physical": 81.71,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                80.0,
+                105.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "HPCOutTemp": {
+              "raw_model_z": -1.1156,
+              "converted_physical": 70.95,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                25.0,
+                240.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "CACOutTemp": {
+              "raw_model_z": 1.5916,
+              "converted_physical": 61.1,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                90.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InTemp": {
+              "raw_model_z": 1.6844,
+              "converted_physical": 68.58,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                85.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "ExTemp": {
+              "raw_model_z": -1.1178,
+              "converted_physical": 297.04,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                120.0,
+                880.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "LPTOutTemp": {
+              "raw_model_z": 0.563,
+              "converted_physical": 345.04,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                100.0,
+                680.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "O2concEx": {
+              "raw_model_z": -5.1006,
+              "converted_physical": -7.82,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.5,
+                20.9
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "O2concEx forecast (-7.8 %) exceeds typical envelope [0.5 - 20.9 %]."
+            },
+            "NOxconcEx": {
+              "raw_model_z": 4.8498,
+              "converted_physical": 998.98,
+              "engineering_unit": "ppm",
+              "typical_range": [
+                5.0,
+                1600.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            }
+          }
+        },
+        "10": {
+          "horizon_step": 10,
+          "EngRPM": 1338.87,
+          "EngTq": 208.46,
+          "InThrPos": -42.25,
+          "EGR_position_desired": 0.0,
+          "MAF": -63.03,
+          "MAP": -106.39,
+          "PrsEGR": 107.74,
+          "TempEGR": -34.99,
+          "TempCoEGR": 3.59,
+          "HPCInPrs": 81.64,
+          "HPCOutTemp": -52.94,
+          "CACOutTemp": 57.39,
+          "InTemp": 34.03,
+          "ExTemp": 192.69,
+          "LPTOutTemp": 253.25,
+          "O2concEx": -0.68,
+          "NOxconcEx": 1193.02,
+          "has_out_of_range": true,
+          "out_of_range_signals": [
+            "InThrPos",
+            "MAF",
+            "MAP",
+            "TempEGR",
+            "TempCoEGR",
+            "HPCOutTemp",
+            "O2concEx"
+          ],
+          "signal_diagnostics": {
+            "EngRPM": {
+              "raw_model_z": -1.0171,
+              "converted_physical": 1338.87,
+              "engineering_unit": "RPM",
+              "typical_range": [
+                600.0,
+                4800.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "EngTq": {
+              "raw_model_z": 0.2996,
+              "converted_physical": 208.46,
+              "engineering_unit": "Nm",
+              "typical_range": [
+                0.0,
+                650.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InThrPos": {
+              "raw_model_z": -8.4831,
+              "converted_physical": -42.25,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                100.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "InThrPos forecast (-42.2 %) exceeds typical envelope [0.0 - 100.0 %]."
+            },
+            "EGR_position_desired": {
+              "raw_model_z": 0.0,
+              "converted_physical": 0.0,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.0,
+                75.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "MAF": {
+              "raw_model_z": -4.2704,
+              "converted_physical": -63.03,
+              "engineering_unit": "g/s",
+              "typical_range": [
+                2.0,
+                220.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAF forecast (-63.0 g/s) exceeds typical envelope [2.0 - 220.0 g/s]."
+            },
+            "MAP": {
+              "raw_model_z": -6.4616,
+              "converted_physical": -106.39,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                85.0,
+                350.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "MAP forecast (-106.4 kPa) exceeds typical envelope [85.0 - 350.0 kPa]."
+            },
+            "PrsEGR": {
+              "raw_model_z": -1.4947,
+              "converted_physical": 107.74,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                90.0,
+                380.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "TempEGR": {
+              "raw_model_z": -3.7058,
+              "converted_physical": -34.99,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                40.0,
+                550.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "TempEGR forecast (-35.0 \u00b0C) exceeds typical envelope [40.0 - 550.0 \u00b0C]."
+            },
+            "TempCoEGR": {
+              "raw_model_z": -3.0471,
+              "converted_physical": 3.59,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                20.0,
+                220.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "TempCoEGR forecast (3.6 \u00b0C) exceeds typical envelope [20.0 - 220.0 \u00b0C]."
+            },
+            "HPCInPrs": {
+              "raw_model_z": -6.5444,
+              "converted_physical": 81.64,
+              "engineering_unit": "kPa",
+              "typical_range": [
+                80.0,
+                105.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "HPCOutTemp": {
+              "raw_model_z": -4.6555,
+              "converted_physical": -52.94,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                25.0,
+                240.0
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "HPCOutTemp forecast (-52.9 \u00b0C) exceeds typical envelope [25.0 - 240.0 \u00b0C]."
+            },
+            "CACOutTemp": {
+              "raw_model_z": 1.2823,
+              "converted_physical": 57.39,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                90.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "InTemp": {
+              "raw_model_z": -0.7838,
+              "converted_physical": 34.03,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                15.0,
+                85.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "ExTemp": {
+              "raw_model_z": -2.0665,
+              "converted_physical": 192.69,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                120.0,
+                880.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "LPTOutTemp": {
+              "raw_model_z": -0.5844,
+              "converted_physical": 253.25,
+              "engineering_unit": "\u00b0C",
+              "typical_range": [
+                100.0,
+                680.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            },
+            "O2concEx": {
+              "raw_model_z": -2.8693,
+              "converted_physical": -0.68,
+              "engineering_unit": "%",
+              "typical_range": [
+                0.5,
+                20.9
+              ],
+              "is_out_of_range": true,
+              "plausibility": "Physical Out of Range (Extrapolation)",
+              "note": "O2concEx forecast (-0.7 %) exceeds typical envelope [0.5 - 20.9 %]."
+            },
+            "NOxconcEx": {
+              "raw_model_z": 6.2358,
+              "converted_physical": 1193.02,
+              "engineering_unit": "ppm",
+              "typical_range": [
+                5.0,
+                1600.0
+              ],
+              "is_out_of_range": false,
+              "plausibility": "Valid Physical Operating Range",
+              "note": null
+            }
+          }
+        }
+      },
+      "projected_fault_risk": {
+        "horizon_5": {
+          "projected_condition": "Faulty",
+          "projected_fault_probability": 1.0,
+          "projected_fault_category": "MAPLowDrift_90",
+          "projected_confidence": 1.0
+        },
+        "horizon_10": {
+          "projected_condition": "Faulty",
+          "projected_fault_probability": 1.0,
+          "projected_fault_category": "EGVClog_10",
+          "projected_confidence": 1.0
+        }
+      },
+      "warnings": [
+        "Horizon +1: 4 signal(s) (InThrPos, MAF, MAP, PrsEGR) fall outside verified physical operating ranges due to long-horizon autoregressive error accumulation. Raw model outputs are preserved unclipped for technical auditing.",
+        "Horizon +3: 4 signal(s) (MAF, MAP, O2concEx, NOxconcEx) fall outside verified physical operating ranges due to long-horizon autoregressive error accumulation. Raw model outputs are preserved unclipped for technical auditing.",
+        "Horizon +5: 5 signal(s) (InThrPos, MAF, MAP, PrsEGR) fall outside verified physical operating ranges due to long-horizon autoregressive error accumulation. Raw model outputs are preserved unclipped for technical auditing.",
+        "Horizon +10: 7 signal(s) (InThrPos, MAF, MAP, TempEGR) fall outside verified physical operating ranges due to long-horizon autoregressive error accumulation. Raw model outputs are preserved unclipped for technical auditing.",
+        "Physical Forecast Safeguard: Predictions outside verified operating envelopes are marked as model extrapolations and must not be presented as confirmed future telemetry without subsequent ground-truth verification."
+      ]
+    },
+    "zscore_mode": {
+      "forecast_id": 55,
+      "reading_ids_used": [
+        730,
+        731,
+        732,
+        733,
+        734
+      ],
+      "horizons": [
+        "+1 step",
+        "+3 steps",
+        "+5 steps",
+        "+10 steps"
+      ],
+      "forecasts": {
+        "1": {
+          "horizon_step": 1,
+          "TempEGR": -0.9444878101348877,
+          "HPCInPrs": -4.812071323394775,
+          "EngRPM": 0.7984565496444702,
+          "CACOutTemp": 0.4847338795661926,
+          "MAF": -6.15628719329834,
+          "EngTq": -1.4751659631729126,
+          "O2concEx": -0.9865015745162964,
+          "TempCoEGR": -1.1633284091949463,
+          "ExTemp": -1.2174533605575562,
+          "InThrPos": 1.480831503868103,
+          "NOxconcEx": 5.846868991851807,
+          "PrsEGR": -2.469654083251953,
+          "HPCOutTemp": -0.670464277267456,
+          "InTemp": -0.022609442472457886,
+          "LPTOutTemp": 0.3672112822532654,
+          "MAP": -7.8407816886901855,
+          "EGR_position_desired": 0.0
+        },
+        "3": {
+          "horizon_step": 3,
+          "TempEGR": -2.6468961238861084,
+          "HPCInPrs": -5.826259136199951,
+          "EngRPM": 0.6429128050804138,
+          "CACOutTemp": 0.38788771629333496,
+          "MAF": -4.788511276245117,
+          "EngTq": 2.655090093612671,
+          "O2concEx": -2.765510320663452,
+          "TempCoEGR": -1.5945281982421875,
+          "ExTemp": -1.4664435386657715,
+          "InThrPos": -2.915945529937744,
+          "NOxconcEx": 11.898244857788086,
+          "PrsEGR": -1.8768399953842163,
+          "HPCOutTemp": -0.9022727012634277,
+          "InTemp": -0.4492163062095642,
+          "LPTOutTemp": 0.027045495808124542,
+          "MAP": -7.9275054931640625,
+          "EGR_position_desired": 0.0
+        },
+        "5": {
+          "horizon_step": 5,
+          "TempEGR": -0.5798308253288269,
+          "HPCInPrs": -6.516350746154785,
+          "EngRPM": 3.3398683071136475,
+          "CACOutTemp": 1.5905530452728271,
+          "MAF": -9.471942901611328,
+          "EngTq": 2.3908839225769043,
+          "O2concEx": -5.099708557128906,
+          "TempCoEGR": -0.020463213324546814,
+          "ExTemp": -1.118106484413147,
+          "InThrPos": -8.499157905578613,
+          "NOxconcEx": 4.846909999847412,
+          "PrsEGR": 8.745331764221191,
+          "HPCOutTemp": -1.1152957677841187,
+          "InTemp": 1.6834120750427246,
+          "LPTOutTemp": 0.5623886585235596,
+          "MAP": -8.473258972167969,
+          "EGR_position_desired": 52.63330078125
+        },
+        "10": {
+          "horizon_step": 10,
+          "TempEGR": -3.706315517425537,
+          "HPCInPrs": -6.544063091278076,
+          "EngRPM": -1.0168694257736206,
+          "CACOutTemp": 1.2805582284927368,
+          "MAF": -4.270283222198486,
+          "EngTq": 0.2989848852157593,
+          "O2concEx": -2.868837594985962,
+          "TempCoEGR": -3.04717755317688,
+          "ExTemp": -2.066506862640381,
+          "InThrPos": -8.482017517089844,
+          "NOxconcEx": 6.23441743850708,
+          "PrsEGR": -1.49517822265625,
+          "HPCOutTemp": -4.654891014099121,
+          "InTemp": -0.784724235534668,
+          "LPTOutTemp": -0.5852245092391968,
+          "MAP": -6.461549758911133,
+          "EGR_position_desired": 0.0
+        }
+      },
+      "projected_fault_risk": {
+        "horizon_5": {
+          "projected_condition": "Faulty",
+          "projected_fault_probability": 1.0,
+          "projected_fault_category": "MAPLowDrift_90",
+          "projected_confidence": 1.0
+        },
+        "horizon_10": {
+          "projected_condition": "Faulty",
+          "projected_fault_probability": 1.0,
+          "projected_fault_category": "EGVClog_10",
+          "projected_confidence": 1.0
+        }
+      },
+      "warnings": []
+    },
+    "comparison": {
+      "+1 step": {
+        "EngRPM": {
+          "physical_forecast": 2519.06,
+          "zscore_converted_forecast": 2519.0,
+          "absolute_difference": 0.0632,
+          "relative_difference_pct": 0.0025
+        },
+        "EngTq": {
+          "physical_forecast": 39.97,
+          "zscore_converted_forecast": 39.86,
+          "absolute_difference": 0.1108,
+          "relative_difference_pct": 0.2771
+        },
+        "InThrPos": {
+          "physical_forecast": 107.21,
+          "zscore_converted_forecast": 107.21,
+          "absolute_difference": 0.0025,
+          "relative_difference_pct": 0.0023
+        },
+        "EGR_position_desired": {
+          "physical_forecast": 0.0,
+          "zscore_converted_forecast": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference_pct": 0.0
+        },
+        "MAF": {
+          "physical_forecast": -112.03,
+          "zscore_converted_forecast": -112.06,
+          "absolute_difference": 0.0335,
+          "relative_difference_pct": 0.0299
+        },
+        "MAP": {
+          "physical_forecast": -164.29,
+          "zscore_converted_forecast": -164.31,
+          "absolute_difference": 0.0228,
+          "relative_difference_pct": 0.0139
+        },
+        "PrsEGR": {
+          "physical_forecast": 63.91,
+          "zscore_converted_forecast": 63.87,
+          "absolute_difference": 0.0444,
+          "relative_difference_pct": 0.0695
+        },
+        "TempEGR": {
+          "physical_forecast": 199.73,
+          "zscore_converted_forecast": 199.72,
+          "absolute_difference": 0.0115,
+          "relative_difference_pct": 0.0057
+        },
+        "TempCoEGR": {
+          "physical_forecast": 60.09,
+          "zscore_converted_forecast": 60.1,
+          "absolute_difference": 0.0101,
+          "relative_difference_pct": 0.0169
+        },
+        "HPCInPrs": {
+          "physical_forecast": 85.97,
+          "zscore_converted_forecast": 85.97,
+          "absolute_difference": 0.0002,
+          "relative_difference_pct": 0.0002
+        },
+        "HPCOutTemp": {
+          "physical_forecast": 86.53,
+          "zscore_converted_forecast": 86.53,
+          "absolute_difference": 0.0038,
+          "relative_difference_pct": 0.0043
+        },
+        "CACOutTemp": {
+          "physical_forecast": 47.82,
+          "zscore_converted_forecast": 47.82,
+          "absolute_difference": 0.0032,
+          "relative_difference_pct": 0.0067
+        },
+        "InTemp": {
+          "physical_forecast": 44.68,
+          "zscore_converted_forecast": 44.68,
+          "absolute_difference": 0.0035,
+          "relative_difference_pct": 0.0078
+        },
+        "ExTemp": {
+          "physical_forecast": 286.08,
+          "zscore_converted_forecast": 286.08,
+          "absolute_difference": 0.0001,
+          "relative_difference_pct": 0.0
+        },
+        "LPTOutTemp": {
+          "physical_forecast": 329.39,
+          "zscore_converted_forecast": 329.38,
+          "absolute_difference": 0.0131,
+          "relative_difference_pct": 0.004
+        },
+        "O2concEx": {
+          "physical_forecast": 5.35,
+          "zscore_converted_forecast": 5.34,
+          "absolute_difference": 0.0068,
+          "relative_difference_pct": 0.1272
+        },
+        "NOxconcEx": {
+          "physical_forecast": 1138.99,
+          "zscore_converted_forecast": 1138.56,
+          "absolute_difference": 0.4283,
+          "relative_difference_pct": 0.0376
+        }
+      },
+      "+3 steps": {
+        "EngRPM": {
+          "physical_forecast": 2417.96,
+          "zscore_converted_forecast": 2417.89,
+          "absolute_difference": 0.0667,
+          "relative_difference_pct": 0.0028
+        },
+        "EngTq": {
+          "physical_forecast": 432.45,
+          "zscore_converted_forecast": 432.23,
+          "absolute_difference": 0.2164,
+          "relative_difference_pct": 0.05
+        },
+        "InThrPos": {
+          "physical_forecast": 41.26,
+          "zscore_converted_forecast": 41.26,
+          "absolute_difference": 0.0008,
+          "relative_difference_pct": 0.002
+        },
+        "EGR_position_desired": {
+          "physical_forecast": 0.0,
+          "zscore_converted_forecast": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference_pct": 0.0
+        },
+        "MAF": {
+          "physical_forecast": -76.49,
+          "zscore_converted_forecast": -76.5,
+          "absolute_difference": 0.0113,
+          "relative_difference_pct": 0.0148
+        },
+        "MAP": {
+          "physical_forecast": -167.95,
+          "zscore_converted_forecast": -167.96,
+          "absolute_difference": 0.0052,
+          "relative_difference_pct": 0.0031
+        },
+        "PrsEGR": {
+          "physical_forecast": 90.59,
+          "zscore_converted_forecast": 90.54,
+          "absolute_difference": 0.0478,
+          "relative_difference_pct": 0.0528
+        },
+        "TempEGR": {
+          "physical_forecast": 55.04,
+          "zscore_converted_forecast": 55.01,
+          "absolute_difference": 0.0262,
+          "relative_difference_pct": 0.0475
+        },
+        "TempCoEGR": {
+          "physical_forecast": 47.16,
+          "zscore_converted_forecast": 47.16,
+          "absolute_difference": 0.0042,
+          "relative_difference_pct": 0.0088
+        },
+        "HPCInPrs": {
+          "physical_forecast": 83.43,
+          "zscore_converted_forecast": 83.43,
+          "absolute_difference": 0.0044,
+          "relative_difference_pct": 0.0052
+        },
+        "HPCOutTemp": {
+          "physical_forecast": 78.41,
+          "zscore_converted_forecast": 78.42,
+          "absolute_difference": 0.0105,
+          "relative_difference_pct": 0.0133
+        },
+        "CACOutTemp": {
+          "physical_forecast": 46.66,
+          "zscore_converted_forecast": 46.65,
+          "absolute_difference": 0.0053,
+          "relative_difference_pct": 0.0115
+        },
+        "InTemp": {
+          "physical_forecast": 38.72,
+          "zscore_converted_forecast": 38.71,
+          "absolute_difference": 0.009,
+          "relative_difference_pct": 0.0233
+        },
+        "ExTemp": {
+          "physical_forecast": 258.71,
+          "zscore_converted_forecast": 258.69,
+          "absolute_difference": 0.0188,
+          "relative_difference_pct": 0.0073
+        },
+        "LPTOutTemp": {
+          "physical_forecast": 302.19,
+          "zscore_converted_forecast": 302.16,
+          "absolute_difference": 0.0264,
+          "relative_difference_pct": 0.0087
+        },
+        "O2concEx": {
+          "physical_forecast": -0.35,
+          "zscore_converted_forecast": -0.35,
+          "absolute_difference": 0.0004,
+          "relative_difference_pct": 0.1048
+        },
+        "NOxconcEx": {
+          "physical_forecast": 1986.36,
+          "zscore_converted_forecast": 1985.75,
+          "absolute_difference": 0.6057,
+          "relative_difference_pct": 0.0305
+        }
+      },
+      "+5 steps": {
+        "EngRPM": {
+          "physical_forecast": 4171.16,
+          "zscore_converted_forecast": 4170.91,
+          "absolute_difference": 0.2456,
+          "relative_difference_pct": 0.0059
+        },
+        "EngTq": {
+          "physical_forecast": 407.34,
+          "zscore_converted_forecast": 407.13,
+          "absolute_difference": 0.206,
+          "relative_difference_pct": 0.0506
+        },
+        "InThrPos": {
+          "physical_forecast": -42.5,
+          "zscore_converted_forecast": -42.49,
+          "absolute_difference": 0.0126,
+          "relative_difference_pct": 0.0297
+        },
+        "EGR_position_desired": {
+          "physical_forecast": 52.62,
+          "zscore_converted_forecast": 52.63,
+          "absolute_difference": 0.0133,
+          "relative_difference_pct": 0.0253
+        },
+        "MAF": {
+          "physical_forecast": -198.26,
+          "zscore_converted_forecast": -198.27,
+          "absolute_difference": 0.0105,
+          "relative_difference_pct": 0.0053
+        },
+        "MAP": {
+          "physical_forecast": -190.87,
+          "zscore_converted_forecast": -190.88,
+          "absolute_difference": 0.0069,
+          "relative_difference_pct": 0.0036
+        },
+        "PrsEGR": {
+          "physical_forecast": 568.63,
+          "zscore_converted_forecast": 568.54,
+          "absolute_difference": 0.0901,
+          "relative_difference_pct": 0.0158
+        },
+        "TempEGR": {
+          "physical_forecast": 230.77,
+          "zscore_converted_forecast": 230.71,
+          "absolute_difference": 0.0556,
+          "relative_difference_pct": 0.0241
+        },
+        "TempCoEGR": {
+          "physical_forecast": 94.39,
+          "zscore_converted_forecast": 94.39,
+          "absolute_difference": 0.0039,
+          "relative_difference_pct": 0.0041
+        },
+        "HPCInPrs": {
+          "physical_forecast": 81.71,
+          "zscore_converted_forecast": 81.71,
+          "absolute_difference": 0.0009,
+          "relative_difference_pct": 0.0011
+        },
+        "HPCOutTemp": {
+          "physical_forecast": 70.95,
+          "zscore_converted_forecast": 70.96,
+          "absolute_difference": 0.0146,
+          "relative_difference_pct": 0.0206
+        },
+        "CACOutTemp": {
+          "physical_forecast": 61.1,
+          "zscore_converted_forecast": 61.09,
+          "absolute_difference": 0.0134,
+          "relative_difference_pct": 0.0219
+        },
+        "InTemp": {
+          "physical_forecast": 68.58,
+          "zscore_converted_forecast": 68.57,
+          "absolute_difference": 0.0122,
+          "relative_difference_pct": 0.0178
+        },
+        "ExTemp": {
+          "physical_forecast": 297.04,
+          "zscore_converted_forecast": 297.01,
+          "absolute_difference": 0.0317,
+          "relative_difference_pct": 0.0107
+        },
+        "LPTOutTemp": {
+          "physical_forecast": 345.04,
+          "zscore_converted_forecast": 344.99,
+          "absolute_difference": 0.0489,
+          "relative_difference_pct": 0.0142
+        },
+        "O2concEx": {
+          "physical_forecast": -7.82,
+          "zscore_converted_forecast": -7.82,
+          "absolute_difference": 0.0009,
+          "relative_difference_pct": 0.0119
+        },
+        "NOxconcEx": {
+          "physical_forecast": 998.98,
+          "zscore_converted_forecast": 998.57,
+          "absolute_difference": 0.4126,
+          "relative_difference_pct": 0.0413
+        }
+      },
+      "+10 steps": {
+        "EngRPM": {
+          "physical_forecast": 1338.87,
+          "zscore_converted_forecast": 1339.03,
+          "absolute_difference": 0.1649,
+          "relative_difference_pct": 0.0123
+        },
+        "EngTq": {
+          "physical_forecast": 208.46,
+          "zscore_converted_forecast": 208.4,
+          "absolute_difference": 0.0564,
+          "relative_difference_pct": 0.0271
+        },
+        "InThrPos": {
+          "physical_forecast": -42.25,
+          "zscore_converted_forecast": -42.23,
+          "absolute_difference": 0.0197,
+          "relative_difference_pct": 0.0467
+        },
+        "EGR_position_desired": {
+          "physical_forecast": 0.0,
+          "zscore_converted_forecast": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference_pct": 0.0
+        },
+        "MAF": {
+          "physical_forecast": -63.03,
+          "zscore_converted_forecast": -63.03,
+          "absolute_difference": 0.0026,
+          "relative_difference_pct": 0.0042
+        },
+        "MAP": {
+          "physical_forecast": -106.39,
+          "zscore_converted_forecast": -106.39,
+          "absolute_difference": 0.0049,
+          "relative_difference_pct": 0.0046
+        },
+        "PrsEGR": {
+          "physical_forecast": 107.74,
+          "zscore_converted_forecast": 107.72,
+          "absolute_difference": 0.023,
+          "relative_difference_pct": 0.0214
+        },
+        "TempEGR": {
+          "physical_forecast": -34.99,
+          "zscore_converted_forecast": -35.04,
+          "absolute_difference": 0.0468,
+          "relative_difference_pct": 0.1338
+        },
+        "TempCoEGR": {
+          "physical_forecast": 3.59,
+          "zscore_converted_forecast": 3.58,
+          "absolute_difference": 0.0053,
+          "relative_difference_pct": 0.1484
+        },
+        "HPCInPrs": {
+          "physical_forecast": 81.64,
+          "zscore_converted_forecast": 81.64,
+          "absolute_difference": 0.0002,
+          "relative_difference_pct": 0.0002
+        },
+        "HPCOutTemp": {
+          "physical_forecast": -52.94,
+          "zscore_converted_forecast": -52.92,
+          "absolute_difference": 0.0188,
+          "relative_difference_pct": 0.0355
+        },
+        "CACOutTemp": {
+          "physical_forecast": 57.39,
+          "zscore_converted_forecast": 57.37,
+          "absolute_difference": 0.0233,
+          "relative_difference_pct": 0.0406
+        },
+        "InTemp": {
+          "physical_forecast": 34.03,
+          "zscore_converted_forecast": 34.01,
+          "absolute_difference": 0.0161,
+          "relative_difference_pct": 0.0474
+        },
+        "ExTemp": {
+          "physical_forecast": 192.69,
+          "zscore_converted_forecast": 192.68,
+          "absolute_difference": 0.0058,
+          "relative_difference_pct": 0.003
+        },
+        "LPTOutTemp": {
+          "physical_forecast": 253.25,
+          "zscore_converted_forecast": 253.18,
+          "absolute_difference": 0.068,
+          "relative_difference_pct": 0.0268
+        },
+        "O2concEx": {
+          "physical_forecast": -0.68,
+          "zscore_converted_forecast": -0.68,
+          "absolute_difference": 0.0003,
+          "relative_difference_pct": 0.0412
+        },
+        "NOxconcEx": {
+          "physical_forecast": 1193.02,
+          "zscore_converted_forecast": 1192.82,
+          "absolute_difference": 0.2016,
+          "relative_difference_pct": 0.0169
+        }
+      }
+    },
+    "window_characteristic": "Mixed 5-reading sequence: 2 Healthy (nominal baseline) followed by 3 Faulty (cascading subsystem anomalies). Forecast models system inertia across transition."
+  },
+  "database_audit": {
+    "reading_count": 10,
+    "test_count": 10,
+    "tests_remaining": 10,
+    "max_tests_limit": 20
+  },
+  "maintenance_records": [
+    {
+      "id": 78,
+      "engine_id": "DUAL-MODE-FINAL-TEST-01",
+      "prediction_id": 283,
+      "created_at": "2026-11-28T17:10:47.911564+00:00",
+      "updated_at": "2026-11-28T17:11:12.509757+00:00",
+      "fault_category": "MAPLowDrift_90",
+      "priority": "Medium",
+      "status": "Open",
+      "recommended_inspection": "Monitor MAP vs compressor/EGR pressure balance under mid-to-high load.",
+      "explanation": "Engine flagged Faulty (binary fault probability 100.0%). Indicated pattern: MAPLowDrift_90 (multiclass confidence 100.0%, residual norm 0.89). Key sensor evidence relative to Healthy baselines: MAP (-1.85z), PrsEGR (+1.43z), InThrPos (-1.34z). Verify physically before part replacement. Evidence notes: Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification.",
+      "technician_notes": "",
+      "resolved_at": null,
+      "verification_reading_id": null,
+      "verification_prediction_id": null,
+      "verification_status": "Unverified",
+      "verification_timestamp": null,
+      "suggested_actions": [
+        "Verify MAP sensor accuracy at next service interval before replacing components.",
+        "Track boost residuals (MAP, PrsEGR, HPCInPrs) for escalating divergence."
+      ],
+      "relevant_sensors": [
+        {
+          "sensor": "MAP",
+          "value": -0.6513,
+          "cross_sensor_residual_z": -1.855,
+          "operating_residual_z": 0.029,
+          "status_note": "Moderate deviation (-1.85 sigma vs healthy peer sensors)"
+        },
+        {
+          "sensor": "PrsEGR",
+          "value": -0.258,
+          "cross_sensor_residual_z": 1.433,
+          "operating_residual_z": 1.012,
+          "status_note": "Within nominal band (+1.43 sigma)"
+        },
+        {
+          "sensor": "InThrPos",
+          "value": 0.3326,
+          "cross_sensor_residual_z": -1.338,
+          "operating_residual_z": -0.73,
+          "status_note": "Within nominal band (-1.34 sigma)"
+        },
+        {
+          "sensor": "HPCInPrs",
+          "value": -0.4926,
+          "cross_sensor_residual_z": 1.261,
+          "operating_residual_z": 0.296,
+          "status_note": "Within nominal band (+1.26 sigma)"
+        }
+      ],
+      "verification_comparison": {}
+    },
+    {
+      "id": 77,
+      "engine_id": "DUAL-MODE-FINAL-TEST-01",
+      "prediction_id": 282,
+      "created_at": "2026-11-28T16:55:19.116015+00:00",
+      "updated_at": "2026-11-28T17:11:08.107264+00:00",
+      "fault_category": "MAFLowDrift_90",
+      "priority": "Medium",
+      "status": "Open",
+      "recommended_inspection": "Verify MAF signal consistency against boost pressure and throttle position.",
+      "explanation": "Engine flagged Faulty (binary fault probability 100.0%). Indicated pattern: MAFLowDrift_90 (multiclass confidence 100.0%, residual norm 0.85). Key sensor evidence relative to Healthy baselines: InThrPos (-1.44z), O2concEx (-1.43z), PrsEGR (-1.25z). Verify physically before part replacement. Evidence notes: Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification.",
+      "technician_notes": "",
+      "resolved_at": null,
+      "verification_reading_id": null,
+      "verification_prediction_id": null,
+      "verification_status": "Unverified",
+      "verification_timestamp": null,
+      "suggested_actions": [
+        "Inspect air filter element and MAF connector cleanliness at next scheduled maintenance.",
+        "Continue monitoring MAF cross-sensor residual trend over sequential recordings."
+      ],
+      "relevant_sensors": [
+        {
+          "sensor": "InThrPos",
+          "value": -0.9063,
+          "cross_sensor_residual_z": -1.439,
+          "operating_residual_z": -1.588,
+          "status_note": "Within nominal band (-1.44 sigma)"
+        },
+        {
+          "sensor": "O2concEx",
+          "value": -0.5521,
+          "cross_sensor_residual_z": -1.429,
+          "operating_residual_z": -1.338,
+          "status_note": "Within nominal band (-1.43 sigma)"
+        },
+        {
+          "sensor": "PrsEGR",
+          "value": -0.6222,
+          "cross_sensor_residual_z": -1.246,
+          "operating_residual_z": -0.678,
+          "status_note": "Within nominal band (-1.25 sigma)"
+        },
+        {
+          "sensor": "NOxconcEx",
+          "value": 0.0089,
+          "cross_sensor_residual_z": 1.187,
+          "operating_residual_z": 0.31,
+          "status_note": "Within nominal band (+1.19 sigma)"
+        },
+        {
+          "sensor": "MAF",
+          "value": -0.7664,
+          "cross_sensor_residual_z": -1.058,
+          "operating_residual_z": -0.541,
+          "status_note": "Within nominal band (-1.06 sigma)"
+        },
+        {
+          "sensor": "MAP",
+          "value": -0.5314,
+          "cross_sensor_residual_z": 0.515,
+          "operating_residual_z": -0.185,
+          "status_note": "Within nominal band (+0.52 sigma)"
+        }
+      ],
+      "verification_comparison": {}
+    },
+    {
+      "id": 76,
+      "engine_id": "DUAL-MODE-FINAL-TEST-01",
+      "prediction_id": 268,
+      "created_at": "2026-11-28T16:52:15.114565+00:00",
+      "updated_at": "2026-11-28T16:52:15.114565+00:00",
+      "fault_category": "MAFLowDrift_80",
+      "priority": "High",
+      "status": "Open",
+      "recommended_inspection": "Inspect MAF sensor calibration, connector integrity, and intake air filtration path.",
+      "explanation": "Engine flagged Faulty (binary fault probability 100.0%). Indicated pattern: MAFLowDrift_80 (multiclass confidence 100.0%, residual norm 0.79). Key sensor evidence relative to Healthy baselines: InTemp (-1.46z), MAF (-1.21z), TempCoEGR (+1.07z). Verify physically before part replacement. Evidence notes: Out-of-training-range inputs detected. Verify standardized z-score scaling/units before taking mechanical action on classifier outputs.",
+      "technician_notes": "",
+      "resolved_at": null,
+      "verification_reading_id": null,
+      "verification_prediction_id": null,
+      "verification_status": "Unverified",
+      "verification_timestamp": null,
+      "suggested_actions": [
+        "Cross-check measured MAF against speed-density airflow implied by MAP and EngRPM.",
+        "Inspect air filter restriction and clean MAF element if contaminated."
+      ],
+      "relevant_sensors": [
+        {
+          "sensor": "InTemp",
+          "value": -0.4036,
+          "cross_sensor_residual_z": -1.464,
+          "operating_residual_z": -8.861,
+          "status_note": "Within nominal band (-1.46 sigma)"
+        },
+        {
+          "sensor": "MAF",
+          "value": -1.08,
+          "cross_sensor_residual_z": -1.209,
+          "operating_residual_z": -9.489,
+          "status_note": "Within nominal band (-1.21 sigma)"
+        },
+        {
+          "sensor": "TempCoEGR",
+          "value": -0.57,
+          "cross_sensor_residual_z": 1.069,
+          "operating_residual_z": -8.251,
+          "status_note": "Within nominal band (+1.07 sigma)"
+        },
+        {
+          "sensor": "LPTOutTemp",
+          "value": -0.0182,
+          "cross_sensor_residual_z": 1.054,
+          "operating_residual_z": -6.048,
+          "status_note": "Within nominal band (+1.05 sigma)"
+        },
+        {
+          "sensor": "MAP",
+          "value": -0.6,
+          "cross_sensor_residual_z": 0.183,
+          "operating_residual_z": -17.116,
+          "status_note": "Within nominal band (+0.18 sigma)"
+        },
+        {
+          "sensor": "InThrPos",
+          "value": -0.5133,
+          "cross_sensor_residual_z": -0.419,
+          "operating_residual_z": -8.684,
+          "status_note": "Within nominal band (-0.42 sigma)"
+        }
+      ],
+      "verification_comparison": {}
+    },
+    {
+      "id": 75,
+      "engine_id": "DUAL-MODE-FINAL-TEST-01",
+      "prediction_id": 281,
+      "created_at": "2026-11-28T16:49:05.416735+00:00",
+      "updated_at": "2026-11-28T17:11:03.509216+00:00",
+      "fault_category": "EGVClog_10",
+      "priority": "Critical",
+      "status": "Open",
+      "recommended_inspection": "Promptly inspect EGR valve, EGR cooler passages, and differential EGR pressure before parts replacement.",
+      "explanation": "Engine flagged Faulty (binary fault probability 100.0%). Indicated pattern: EGVClog_10 (multiclass confidence 100.0%, residual norm 0.79). Key sensor evidence relative to Healthy baselines: InTemp (-1.46z), MAF (-1.21z), TempCoEGR (+1.07z). Verify physically before part replacement. Evidence notes: Only 1 sequential reading(s) used (roll_std=0, diff=0). Severity isolation accuracy drops on isolated snapshots; submit 10+ consecutive steps for verification.",
+      "technician_notes": "",
+      "resolved_at": null,
+      "verification_reading_id": null,
+      "verification_prediction_id": null,
+      "verification_status": "Unverified",
+      "verification_timestamp": null,
+      "suggested_actions": [
+        "Physically inspect EGR valve pintle/flap for heavy soot or carbon sticking.",
+        "Inspect EGR cooler core and EGR piping for flow blockage; clean or service if restricted.",
+        "Verify EGR actuator tracking against EGR_position_desired using diagnostic scan tool.",
+        "Confirm EGR thermal/NOx balance returns to baseline after maintenance."
+      ],
+      "relevant_sensors": [
+        {
+          "sensor": "InTemp",
+          "value": -0.4033,
+          "cross_sensor_residual_z": -1.461,
+          "operating_residual_z": -1.339,
+          "status_note": "Within nominal band (-1.46 sigma)"
+        },
+        {
+          "sensor": "MAF",
+          "value": -1.08,
+          "cross_sensor_residual_z": -1.214,
+          "operating_residual_z": -1.566,
+          "status_note": "Within nominal band (-1.21 sigma)"
+        },
+        {
+          "sensor": "TempCoEGR",
+          "value": -0.5699,
+          "cross_sensor_residual_z": 1.067,
+          "operating_residual_z": -1.23,
+          "status_note": "Within nominal band (+1.07 sigma)"
+        },
+        {
+          "sensor": "LPTOutTemp",
+          "value": -0.0182,
+          "cross_sensor_residual_z": 1.053,
+          "operating_residual_z": -0.349,
+          "status_note": "Within nominal band (+1.05 sigma)"
+        },
+        {
+          "sensor": "TempEGR",
+          "value": -0.6562,
+          "cross_sensor_residual_z": -0.803,
+          "operating_residual_z": -1.908,
+          "status_note": "Within nominal band (-0.80 sigma)"
+        },
+        {
+          "sensor": "PrsEGR",
+          "value": -0.5876,
+          "cross_sensor_residual_z": -0.834,
+          "operating_residual_z": -1.591,
+          "status_note": "Within nominal band (-0.83 sigma)"
+        }
+      ],
+      "verification_comparison": {}
+    }
+  ]
+}

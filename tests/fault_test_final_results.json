@@ -1,0 +1,268 @@
+[
+  {
+    "actual_fault": "EGVClog_30",
+    "fault_family": "EGVClog",
+    "description": "EGR Valve Restriction (30% Clog / Passage Restriction)",
+    "recording_origin": "Cycle_RDE_Eifel2 (Recording #12, Test Split)",
+    "step_index": 9,
+    "zscore_telemetry": {
+      "TempEGR": -0.656201,
+      "HPCInPrs": -0.663059,
+      "EngRPM": 0.153145,
+      "CACOutTemp": 0.003798,
+      "MAF": -1.079958,
+      "EngTq": 0.149636,
+      "O2concEx": -0.499491,
+      "TempCoEGR": -0.569881,
+      "ExTemp": -0.625684,
+      "InThrPos": -0.513135,
+      "NOxconcEx": -0.603234,
+      "PrsEGR": -0.58755,
+      "HPCOutTemp": -0.697631,
+      "InTemp": -0.403339,
+      "LPTOutTemp": -0.018194,
+      "MAP": -0.600093,
+      "EGR_position_desired": 31.4713
+    },
+    "physical_telemetry": {
+      "EngRPM": 2099.54,
+      "EngTq": 194.22,
+      "InThrPos": 77.3,
+      "EGR_position_desired": 31.47,
+      "MAF": 19.92,
+      "MAP": 139.8,
+      "PrsEGR": 148.56,
+      "TempEGR": 224.22,
+      "TempCoEGR": 77.9,
+      "HPCInPrs": 96.34,
+      "HPCOutTemp": 85.58,
+      "CACOutTemp": 42.05,
+      "InTemp": 39.35,
+      "ExTemp": 351.17,
+      "LPTOutTemp": 298.54,
+      "O2concEx": 6.9,
+      "NOxconcEx": 235.55
+    },
+    "standardized_zscore_result": {
+      "reading_id": 721,
+      "prediction_id": 270,
+      "condition": "Faulty",
+      "fault_probability": 1.0,
+      "threshold": 0.45,
+      "predicted_fault_class": "EGVClog_10",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": false,
+      "is_family_match": true,
+      "health_residual_norm": 0.7918,
+      "top_residuals": {
+        "InTemp": -1.4608,
+        "MAF": -1.2143,
+        "TempCoEGR": 1.0668,
+        "LPTOutTemp": 1.0532,
+        "NOxconcEx": -1.0299
+      },
+      "maintenance_priority": "Critical",
+      "maintenance_action": "Top deviating channels (InTemp (-1.46z), MAF (-1.21z), TempCoEGR (+1.07z)) and sensor/wiring calibration for EGVClog_10.",
+      "suggested_actions": [
+        "Physically inspect EGR valve pintle/flap for heavy soot or carbon sticking.",
+        "Inspect EGR cooler core and EGR piping for flow blockage; clean or service if restricted.",
+        "Verify EGR actuator tracking against EGR_position_desired using diagnostic scan tool.",
+        "Confirm EGR thermal/NOx balance returns to baseline after maintenance."
+      ],
+      "top_alternatives": [
+        {
+          "label": "EGVClog_10",
+          "probability": 1.0
+        },
+        {
+          "label": "EGVClog_20",
+          "probability": 0.0
+        },
+        {
+          "label": "EGVClog_30",
+          "probability": 0.0
+        }
+      ]
+    },
+    "physical_measurement_result": {
+      "reading_id": 722,
+      "prediction_id": 271,
+      "condition": "Faulty",
+      "fault_probability": 1.0,
+      "threshold": 0.45,
+      "predicted_fault_class": "EGVClog_10",
+      "confidence": 1.0,
+      "is_binary_correct": true,
+      "is_exact_match": false,
+      "is_family_match": true,
+      "health_residual_norm": 0.7911,
+      "top_residuals": {
+        "InTemp": -1.4643,
+        "MAF": -1.2093,
+        "TempCoEGR": 1.0692,
+        "LPTOutTemp": 1.0536,
+        "NOxconcEx": -1.0306
+      },
+      "maintenance_priority": "Critical",
+      "maintenance_action": "Top deviating channels (InTemp (-1.46z), MAF (-1.21z), TempCoEGR (+1.07z)) and sensor/wiring calibration for EGVClog_10.",
+      "suggested_actions": [
+        "Physically inspect EGR valve pintle/flap for heavy soot or carbon sticking.",
+        "Inspect EGR cooler core and EGR piping for flow blockage; clean or service if restricted.",
+        "Verify EGR actuator tracking against EGR_position_desired using diagnostic scan tool.",
+        "Confirm EGR thermal/NOx balance returns to baseline after maintenance."
+      ],
+      "top_alternatives": [
+        {
+          "label": "EGVClog_10",
+          "probability": 1.0
+        },
+        {
+          "label": "EGVClog_20",
+          "probability": 0.0
+        },
+        {
+          "label": "EGVClog_30",
+          "probability": 0.0
+        }
+      ]
+    },
+    "mode_agreement": {
+      "binary_matches": true,
+      "class_matches": true,
+      "fault_probability_difference": 0.0,
+      "confidence_difference": 0.0
+    }
+  },
+  {
+    "actual_fault": "MAFLowDrift_90",
+    "fault_family": "MAFLowDrift",
+    "description": "Mass Air Flow Sensor Low Drift (90% of Nominal Airflow)",
+    "recording_origin": "Cycle_RDE_Eifel2 (Recording #4, Test Split)",
+    "step_index": 19,
+    "zscore_telemetry": {
+      "TempEGR": -0.325355,
+      "HPCInPrs": -0.602123,
+      "EngRPM": -0.233697,
+      "CACOutTemp": -0.018321,
+      "MAF": -0.766368,
+      "EngTq": -0.272699,
+      "O2concEx": -0.552098,
+      "TempCoEGR": -0.467849,
+      "ExTemp": -0.258779,
+      "InThrPos": -0.906316,
+      "NOxconcEx": 0.008923,
+      "PrsEGR": -0.622192,
+      "HPCOutTemp": -0.658925,
+      "InTemp": -0.147583,
+      "LPTOutTemp": -0.107607,
+      "MAP": -0.531372,
+      "EGR_position_desired": 19.04673
+    },
+    "physical_telemetry": {
+      "EngRPM": 1848.1,
+      "EngTq": 154.09,
+      "InThrPos": 71.41,
+      "EGR_position_desired": 19.05,
+      "MAF": 28.07,
+      "MAP": 142.68,
+      "PrsEGR": 147.0,
+      "TempEGR": 252.34,
+      "TempCoEGR": 80.96,
+      "HPCInPrs": 96.49,
+      "HPCOutTemp": 86.94,
+      "CACOutTemp": 41.78,
+      "InTemp": 42.93,
+      "ExTemp": 391.53,
+      "LPTOutTemp": 291.39,
+      "O2concEx": 6.73,
+      "NOxconcEx": 321.25
+    },
+    "standardized_zscore_result": {
+      "reading_id": 723,
+      "prediction_id": 272,
+      "condition": "Faulty",
+      "fault_probability": 0.999969,
+      "threshold": 0.45,
+      "predicted_fault_class": "MAFLowDrift_90",
+      "confidence": 0.999997,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "health_residual_norm": 0.8528,
+      "top_residuals": {
+        "InThrPos": -1.4388,
+        "O2concEx": -1.4285,
+        "PrsEGR": -1.2457,
+        "NOxconcEx": 1.1869,
+        "MAF": -1.058
+      },
+      "maintenance_priority": "Medium",
+      "maintenance_action": "Top deviating channels (InThrPos (-1.44z), O2concEx (-1.43z), PrsEGR (-1.25z)) and sensor/wiring calibration for MAFLowDrift_90.",
+      "suggested_actions": [
+        "Inspect air filter element and MAF connector cleanliness at next scheduled maintenance.",
+        "Continue monitoring MAF cross-sensor residual trend over sequential recordings."
+      ],
+      "top_alternatives": [
+        {
+          "label": "MAFLowDrift_90",
+          "probability": 0.999997
+        },
+        {
+          "label": "Healthy",
+          "probability": 2e-06
+        },
+        {
+          "label": "EGVClog_10",
+          "probability": 0.0
+        }
+      ]
+    },
+    "physical_measurement_result": {
+      "reading_id": 724,
+      "prediction_id": 273,
+      "condition": "Faulty",
+      "fault_probability": 0.999963,
+      "threshold": 0.45,
+      "predicted_fault_class": "MAFLowDrift_90",
+      "confidence": 0.999997,
+      "is_binary_correct": true,
+      "is_exact_match": true,
+      "is_family_match": true,
+      "health_residual_norm": 0.8499,
+      "top_residuals": {
+        "O2concEx": -1.4351,
+        "InThrPos": -1.4243,
+        "PrsEGR": -1.2416,
+        "NOxconcEx": 1.1846,
+        "MAF": -1.0478
+      },
+      "maintenance_priority": "Medium",
+      "maintenance_action": "Top deviating channels (O2concEx (-1.44z), InThrPos (-1.42z), PrsEGR (-1.24z)) and sensor/wiring calibration for MAFLowDrift_90.",
+      "suggested_actions": [
+        "Inspect air filter element and MAF connector cleanliness at next scheduled maintenance.",
+        "Continue monitoring MAF cross-sensor residual trend over sequential recordings."
+      ],
+      "top_alternatives": [
+        {
+          "label": "MAFLowDrift_90",
+          "probability": 0.999997
+        },
+        {
+          "label": "Healthy",
+          "probability": 3e-06
+        },
+        {
+          "label": "EGVClog_10",
+          "probability": 0.0
+        }
+      ]
+    },
+    "mode_agreement": {
+      "binary_matches": true,
+      "class_matches": true,
+      "fault_probability_difference": 6e-06,
+      "confidence_difference": 0.0
+    }
+  }
+]

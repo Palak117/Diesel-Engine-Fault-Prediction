@@ -19,6 +19,14 @@ const LIVE_URL = 'https://autoguard-ai-frontend-h74t.onrender.com/';
   await page.goto(LIVE_URL, { waitUntil: 'networkidle', timeout: 45000 });
   console.log('Page loaded successfully. Title:', await page.title());
 
+  // If retry button is visible, click it to wake up connection
+  const retryBtn = page.locator('button:has-text("Retry Connection")');
+  if (await retryBtn.isVisible()) {
+    console.log('Retry Connection button found, clicking to retry bootstrap...');
+    await retryBtn.click();
+    await page.waitForTimeout(4000);
+  }
+
   // 1. Navigate to Future Forecasting
   console.log('Navigating to Future Forecasting tab...');
   const forecastTab = page.locator('button, a').filter({ hasText: 'Future Forecasting' }).first();

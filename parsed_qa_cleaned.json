@@ -1,0 +1,619 @@
+{
+  "sections": [
+    {
+      "id": 1,
+      "title": "Project Overview and Motivation",
+      "q_start": 1,
+      "q_end": 9,
+      "questions": [
+        {
+          "num": 1,
+          "q": "In one minute, what is your project?",
+          "a": "SAT-SA is a Supervisory Analytics Tool for SOC Assessment. A Security Operations Center receives\nhundreds of thousands of alerts, and analysts normally read them in arrival order (FIFO) or by\nseverity label. I use an unsupervised Isolation Forest to score every alert by how unusual it is,\nrank the alerts, and split them into four priority queues (P1 to P4). On top of the ranking I built a\nStreamlit dashboard with eight modules for investigation, incident discovery, and a 'Negative\nSpace' view that shows missing telemetry evidence. On 402,335 held-out alerts, the 54-feature\nmodel found all 44 incidents within the top 5,000 alerts (1.24% of the queue), while FIFO found\nnone in the same budget."
+        },
+        {
+          "num": 2,
+          "q": "What problem are you solving?",
+          "a": "Alert fatigue. SOC analysts cannot review every alert, so important incidents can stay hidden in a\nlong chronological queue. Static severity labels and rules can mislabel context: a high-severity\nalert may be harmless, while many low-severity alerts together can indicate an attack. SAT-SA\nreorders the queue by relative anomaly so that analysts review the most unusual alerts first."
+        },
+        {
+          "num": 3,
+          "q": "What is a SOC and what is alert fatigue?",
+          "a": "A SOC is the team and tooling that continuously monitors, investigates and responds to security\nevents. Alert fatigue is the loss of attention and efficiency caused by a constant flood of\nnotifications, many of them low-value or false positives, which leads to slow or missed responses\n(Tariq et al., ACM CSUR 2025)."
+        },
+        {
+          "num": 4,
+          "q": "What are your objectives?",
+          "a": "(1) Rank alerts using anomaly detection; (2) discover incidents within a small review budget; (3)\ngive investigation context and show evidence gaps; (4) support, not replace, human analysts; (5)\nevaluate on real chronological telemetry with incident-oriented metrics."
+        },
+        {
+          "num": 5,
+          "q": "Why did you choose an unsupervised approach?",
+          "a": "Reliable attack labels are scarce, delayed and expensive in real SOCs; only a tiny fraction of alerts\n(0.77% here) ever become tickets; and new attacks have no past labels. Unsupervised anomaly\ndetection needs no labelled training data and can surface unfamiliar behaviour. Incident tickets\nwere used only after scoring, to evaluate ranking quality, never as a training target."
+        },
+        {
+          "num": 6,
+          "q": "What is the novelty or contribution compared with existing work?",
+          "a": "Related work (Aminanto et al. 2019/2020) uses Isolation Forest or autoencoders only as an\nalert-scoring step. My contribution is an integrated framework: ranking + incident-level discovery\nmetrics (unique incident recall) + investigation modules + evidence-gap (Negative Space)\nanalysis, plus a controlled 54 vs 50 feature comparison that quantifies how much performance\ndepends on potentially post-triage features, evaluated on a chronological hold-out."
+        },
+        {
+          "num": 7,
+          "q": "What does 'supervisory' mean in the name?",
+          "a": "The tool supervises the review process rather than making autonomous decisions: it prioritises,\nsupplies context, highlights missing evidence, and leaves verification and response to the analyst.\nPriority groups are queue categories, not attack classes or probabilities."
+        },
+        {
+          "num": 8,
+          "q": "Does SAT-SA replace SOC analysts?",
+          "a": "No. An anomaly score only says an alert is statistically unusual, not malicious. Final incident\nverification and response stay human-led (human-in-the-loop)."
+        },
+        {
+          "num": 9,
+          "q": "Who would use this system and where would it sit in a SOC workflow?",
+          "a": "Tier-1/Tier-2 analysts and SOC managers. It sits after the SIEM/alert-generation stage: alerts flow\nin, get scored and ranked, and analysts work the queue from P1 downwards, using the dashboard\nfor context."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Dataset & Ground Truth Telemetry",
+      "q_start": 10,
+      "q_end": 18,
+      "questions": [
+        {
+          "num": 10,
+          "q": "Which dataset did you use and where is it from?",
+          "a": "The WitFoo Precinct6 Cybersecurity Dataset from Hugging Face\n(huggingface.co/datasets/witfoo/precinct6-cybersecurity): 2,011,674 security events with 38 raw\ntelemetry fields, from multiple organisations."
+        },
+        {
+          "num": 11,
+          "q": "Why this dataset?",
+          "a": "It is large-scale real SOC telemetry, timestamped (so chronological splitting is possible), and it\ncontains incident/ticket associations that serve as an operational evaluation reference. Most public\ndatasets are synthetic or lack alert-to-incident links."
+        },
+        {
+          "num": 12,
+          "q": "Explain the train/test split.",
+          "a": "Chronological 80/20 split. Development: 1,609,339 alerts (26 to 29 July 2024; ORG-0004, 0005,\n0003, 0001). Held-out test: 402,335 alerts (29 July to 1 Aug 2024; ORG-0004 only). The test set has\n3,113 incident-associated alerts (0.77%) linked to 44 unique incidents."
+        },
+        {
+          "num": 13,
+          "q": "Why a chronological split and not a random split?",
+          "a": "Random splitting mixes future and past records, so the model could see near-duplicate or\ntemporally adjacent events and inflate results (temporal leakage). Chronological splitting mimics\ndeployment: fit on the past, score the future."
+        },
+        {
+          "num": 14,
+          "q": "What exactly is 'ground truth' here? Are 3,113 alerts all the attacks?",
+          "a": "No. They are alerts linked to ticketed incidents. They are an evaluation reference, not complete\nbenign/malicious labels. Alerts not linked to a ticket may still be malicious but unlabelled, so\nmeasured precision is likely a lower bound on true usefulness."
+        },
+        {
+          "num": 15,
+          "q": "The data is highly imbalanced (0.77%). How did you handle that?",
+          "a": "Because the model is unsupervised and I evaluate a ranking, I did not resample. I avoided\naccuracy (a model predicting 'normal' always would score 99.23%) and used top-K metrics that\nsuit a limited review budget."
+        },
+        {
+          "num": 16,
+          "q": "Your test set has only ORG-0004, which is also in training. Is that a problem?",
+          "a": "It is a limitation I state openly. The results show performance on later records from an organisation\nseen during development; they do not prove generalisation to a new organisation. Future work is\ncross-organisation and cross-dataset testing."
+        },
+        {
+          "num": 17,
+          "q": "Is only 44 incidents enough?",
+          "a": "It is small, so 'unique incident recall' moves in steps of 2.27% (1/44) and has wide uncertainty.\nThat is why I also report alert-level metrics over 3,113 alerts. Larger or multi-organisation data\nwould give more reliable conclusions."
+        },
+        {
+          "num": 18,
+          "q": "Did you use labels anywhere in training?",
+          "a": "No. Isolation Forest was fit without labels. Incident references were used only for retrospective\nevaluation."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Data Preprocessing and Feature Engineering",
+      "q_start": 19,
+      "q_end": 27,
+      "questions": [
+        {
+          "num": 19,
+          "q": "What preprocessing did you perform?",
+          "a": "Schema and data-quality checks, handling missing values, converting relevant fields to numerical\nrepresentations, and preparing the selected telemetry features. The fitted preprocessing is reused\nunchanged at inference so training and live scoring see identical transformations."
+        },
+        {
+          "num": 20,
+          "q": "What kinds of features did you extract?",
+          "a": "A 54-feature causal chronological vector capturing temporal, entity and categorical-rarity\ninformation (e.g. rarity of lifecycle stage, message length and word count). [VERIFY] list a few\nconcrete feature names from your code to quote."
+        },
+        {
+          "num": 21,
+          "q": "How did you convert categorical fields to numbers?",
+          "a": "Mainly through frequency/rarity-style encodings, which suit anomaly detection because rare values\nare exactly what the model should notice. [VERIFY] whether you also used label or one-hot\nencoding anywhere."
+        },
+        {
+          "num": 22,
+          "q": "How did you handle missing values?",
+          "a": "With suitable imputation/defaults fitted on the development data and reused at inference. [VERIFY]\nthe exact strategy (median, constant, flag column)."
+        },
+        {
+          "num": 23,
+          "q": "Did you scale or normalise features? Why or why not?",
+          "a": "Isolation Forest picks a random feature and a random split value between that feature's min and\nmax, so it is scale-invariant and does not need standardisation. [VERIFY] whether your pipeline\nscales anyway."
+        },
+        {
+          "num": 24,
+          "q": "What does 'causal' feature vector mean?",
+          "a": "Features are computed only from information available at or before the alert's time (no future\ninformation), which keeps the evaluation realistic for a chronological setting."
+        },
+        {
+          "num": 25,
+          "q": "Why did you drop exactly four features in the 50-feature model?",
+          "a": "suspicion_score, lifecycle_stage_rarity, message_length_rarity and message_word_count_rarity\nwere judged potentially post-triage: they may be derived after an analyst or downstream process\nhas already looked at or processed the alert. Removing them tests how much the ranking depends\non such information."
+        },
+        {
+          "num": 26,
+          "q": "Is that feature selection statistical or domain-driven?",
+          "a": "Domain-driven (availability-at-alert-time reasoning), not a statistical selector. Future work includes\nsystematic feature-availability analysis and ablation of each feature."
+        },
+        {
+          "num": 27,
+          "q": "Can Isolation Forest tell you which features made an alert anomalous?",
+          "a": "Not directly. It gives a global score. Explainability (e.g. per-feature path contributions, SHAP-style\nattributions) is listed as future work."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "System Architecture and Pipeline",
+      "q_start": 28,
+      "q_end": 33,
+      "questions": [
+        {
+          "num": 28,
+          "q": "Walk me through your pipeline.",
+          "a": "Nine stages in three phases. Ingestion and features: (1) dataset collection, (2) preprocessing,\n(3) feature extraction. Unsupervised engine: (4) Isolation Forest, (5) anomaly scoring, (6) alert\nprioritisation. Supervisory triage and UI: (7) incident discovery, (8) supervisory analytics, (9)\ndashboard visualisation."
+        },
+        {
+          "num": 29,
+          "q": "How are priority groups P1 to P4 assigned?",
+          "a": "Alerts are sorted by ranking score R(x) in descending order, then split by percentile: P1 = top 1%\n(Critical), P2 = next 4% (High), P3 = next 15% (Elevated), P4 = remaining 80% (Guardrail). They\nrepresent review priority, not attack classes or probabilities."
+        },
+        {
+          "num": 30,
+          "q": "Why 1/4/15/80 percentages?",
+          "a": "They are operational choices that reflect limited analyst capacity: a very small critical queue, a\nmodest high queue, a larger batch-verification queue and automated monitoring for the rest. They\nare configurable and were not tuned on labels. [VERIFY] if you justified them differently."
+        },
+        {
+          "num": 31,
+          "q": "How does live and batch prediction work?",
+          "a": "The fitted preprocessing and Isolation Forest are loaded in the app. For a new alert (live) or a file of\nalerts (batch), the same features are computed, the model returns an anomaly score, and the alert\nis placed against the reference ranking to get its priority group. [VERIFY] how you persist the\nmodel (e.g. joblib) and how the group is decided for a single alert."
+        },
+        {
+          "num": 32,
+          "q": "Why Streamlit?",
+          "a": "Fast Python-native dashboards, no separate front-end, easy deployment on Streamlit Community\nCloud and direct reuse of the scikit-learn pipeline."
+        },
+        {
+          "num": 33,
+          "q": "Is the pipeline scalable to millions of alerts?",
+          "a": "Isolation Forest scores in O(t log psi) per record (t = 300 trees, psi = 256), and scoring is\nembarrassingly parallel, so it scales well. Training uses only a 256-sample subsample per tree. Live\nthroughput and latency were not measured (limitation)."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Isolation Forest: Algorithm and Parameters",
+      "q_start": 34,
+      "q_end": 45,
+      "questions": [
+        {
+          "num": 34,
+          "q": "Explain Isolation Forest in simple terms.",
+          "a": "It builds many random binary trees. Each tree repeatedly picks a random feature and a random\nsplit value until a point is isolated. Anomalies are few and different, so they are isolated in fewer\nsplits (short path length); normal points sit in dense regions and need many splits. The average\npath length across trees becomes the anomaly score."
+        },
+        {
+          "num": 35,
+          "q": "Write and explain the anomaly score formula.",
+          "a": "s(x, n) = 2^( -E[h(x)] / c(n) ). E[h(x)] is the average path length of x over all trees; c(n) = 2(ln(n-1)\n+ gamma) - 2(n-1)/n is the average path length of an unsuccessful search in a binary search tree,\nused to normalise; gamma = 0.5772 is the Euler-Mascheroni constant. Score near 1 means\nanomaly, around 0.5 means normal-ish, well below 0.5 means very normal."
+        },
+        {
+          "num": 36,
+          "q": "What do the hyperparameters mean in your model?",
+          "a": "n_estimators = 300 trees; max_samples = 'auto' = min(256, n) so each tree sees 256 records;\nrandom_state = 42 for reproducibility; contamination = 0.05 (see next question)."
+        },
+        {
+          "num": 37,
+          "q": "What does contamination = 0.05 do? Does it affect your ranking?",
+          "a": "Contamination only sets the offset used to turn scores into inlier/outlier labels (decision_function =\nscore_samples - offset). It does not change the relative order of alerts, so ranking metrics\n(Precision@K, recall@K) are unaffected. It is independent of the 1/4/15/80 queue split."
+        },
+        {
+          "num": 38,
+          "q": "What is the 'operational ranking score' R(x)?",
+          "a": "R(x) = -decision_function(x). In scikit-learn, lower decision_function means more anomalous, so I\nnegate it so that higher R(x) = more anomalous = earlier in the queue. It is a ranking score, not a\nprobability."
+        },
+        {
+          "num": 39,
+          "q": "Why 300 trees and subsample 256?",
+          "a": "The original paper shows path lengths converge with few trees and that small subsamples (256)\nwork well while reducing swamping and masking and keeping it fast. 300 trees gives stable\naveraged scores. [VERIFY] whether you tested other values."
+        },
+        {
+          "num": 40,
+          "q": "What is swamping and masking?",
+          "a": "Swamping: normal points wrongly flagged because they are near anomalies. Masking: anomalies\nhidden because there are many of them close together. Subsampling reduces both."
+        },
+        {
+          "num": 41,
+          "q": "What is the time and space complexity?",
+          "a": "Training: O(t * psi * log psi); scoring: O(t * log psi) per sample; memory: O(t * psi). Because psi is\nfixed (256), it is effectively linear in the number of records."
+        },
+        {
+          "num": 42,
+          "q": "Does the anomaly score mean an alert is malicious?",
+          "a": "No. It measures statistical rarity. Legitimate rare activity (admin jobs, maintenance) can score\nhigh, and attacks that blend in can score low. That is why SAT-SA adds investigation and\nevidence-gap modules and keeps analysts in control."
+        },
+        {
+          "num": 43,
+          "q": "What are the weaknesses of Isolation Forest?",
+          "a": "Axis-parallel splits can miss anomalies defined by feature combinations; many irrelevant features\ndilute the signal; high-frequency attacks (e.g. repeated scans) may look 'normal' because they are\nnot rare; scores are uncalibrated; no built-in explanation; assumes anomalies are rare and\ndifferent."
+        },
+        {
+          "num": 44,
+          "q": "Did you tune hyperparameters?",
+          "a": "Fixed configuration (300 trees, auto subsample, seed 42, contamination 0.05) was used for both\nfeature sets to keep the comparison controlled. Tuning and multi-seed stability checks are future\nwork. [VERIFY]"
+        },
+        {
+          "num": 45,
+          "q": "Is the result deterministic?",
+          "a": "Yes for a fixed random_state = 42. Different seeds could change rankings slightly; I did not report\nvariance across seeds, which is a limitation."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Model Comparison: Why Isolation Forest?",
+      "q_start": 46,
+      "q_end": 53,
+      "questions": [
+        {
+          "num": 46,
+          "q": "Which models did you compare, and what were the results?",
+          "a": "I compared the 54-feature Isolation Forest, the 50-feature Isolation Forest, and a chronological\nFIFO baseline on the same 402,335 held-out alerts, same incident references and same six review\nbudgets. At K = 5,000: unique incidents found were 44/44 (54-feat), 34/44 (50-feat), 0/44 (FIFO). I\ndid not benchmark other anomaly algorithms; the study focuses on the framework and\nfeature-availability trade-off, and wider model benchmarking is planned future work."
+        },
+        {
+          "num": 47,
+          "q": "Why Isolation Forest and not other algorithms? Give a comparison.",
+          "a": "Summary of alternatives:\nModel\nType\nStrengths\nWhy not chosen as primary here\nIsolation Forest\n(chosen)\nUnsupervised,\ntree ensemble\nFast O(n) training, handles large\ndata and mixed numeric\nfeatures, scale-invariant, few\nparameters\n-\nLocal Outlier Factor\n(LOF)\nUnsupervised,\ndensity\nDetects local anomalies\nNeeds nearest-neighbour search,\nroughly O(n^2) on 1.6M records;\nscaling-sensitive; hard to score new\nrecords online\nOne-Class SVM\nUnsupervised,\nboundary\nGood on small, clean data\nPoor scaling (about O(n^2) to O(n^3));\nneeds scaling and kernel tuning; weak\non high-dimensional mixed data\nAutoencoder\n(deep)\nUnsupervised,\nreconstruction\nerror\nCan learn non-linear structure\nNeeds GPU/tuning, more data prep,\nharder to explain; slower; more\nhyperparameters\nK-Means / DBSCAN\nClustering\nSimple; DBSCAN finds noise\npoints\nCluster count/eps sensitive;\ndistance-based on mixed features; not\na natural ranking score\nElliptic Envelope /\nGaussian\nStatistical\nSimple\nAssumes Gaussian-like data,\nunrealistic for telemetry\nRandom Forest /\nXGBoost\nSupervised\nHigh accuracy when labels exist\nNeeds labels (0.77% positives, delayed\ntickets); cannot catch novel attacks;\nlabel leakage risk\nSeverity/rule\nranking\nRule-based\nTransparent\nStatic; ignores context and rarity;\nseverity may not reflect incident\nrelevance"
+        },
+        {
+          "num": 48,
+          "q": "Why not use a supervised model such as Random Forest or XGBoost?",
+          "a": "Supervised learning needs trustworthy labels. Here only 0.77% of alerts are incident-linked, those\nlabels arrive after investigation and are incomplete, and attacks change over time. A supervised\nmodel would also be evaluating on the very labels it trained on and cannot flag novel behaviour. A\nsemi-supervised or hybrid approach is a sensible future extension once labels are available."
+        },
+        {
+          "num": 49,
+          "q": "Why not deep learning (autoencoder, LSTM, transformers)?",
+          "a": "They add training cost, tuning and opacity, and the objective here is an interpretable, scalable\nranking for a SOC with human review. Isolation Forest gives a strong, fast baseline. Aminanto et al.\nalso combine Isolation Forest with an autoencoder; I treat that as a possible extension."
+        },
+        {
+          "num": 50,
+          "q": "Is FIFO a fair baseline?",
+          "a": "It is the realistic default queue in many SOCs, so it represents 'no prioritisation'. But it is weak.\nStronger baselines would be (a) random ordering, whose expected precision equals the base rate\n0.77% (about 38.5 incident alerts expected in 5,000), and (b) severity-based ranking. I list these as\nimprovements to the comparison."
+        },
+        {
+          "num": 51,
+          "q": "How would you fairly compare Isolation Forest with other models?",
+          "a": "Same chronological split, same feature set, same incident references, same K values and same\nmetrics (Precision@K, Alert Recall@K, Unique Incident Recall@K), several random seeds with mean\nand variance, and also report runtime and memory."
+        },
+        {
+          "num": 52,
+          "q": "Why did the 54-feature model beat the 50-feature model?",
+          "a": "The four removed features carry information that is strongly related to incident-associated alerts in\nthis dataset (e.g. suspicion_score), so they help ranking. But some of that information may not\nexist at alert-arrival time, so the 54-feature number may be optimistic. The 50-feature model is the\nmore conservative, deployment-realistic estimate."
+        },
+        {
+          "num": 53,
+          "q": "How does your work compare with Aminanto et al.?",
+          "a": "They prioritise threat alerts with Isolation Forest and a stacked autoencoder using day-forward\nchaining. I use Isolation Forest, a chronological held-out evaluation with incident-level metrics, a\nleakage-aware feature comparison, and a supervisory dashboard with evidence-gap analysis. My\ndatasets and setups differ, so numbers are not directly comparable."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Evaluation Metrics and Experimental Design",
+      "q_start": 54,
+      "q_end": 62,
+      "questions": [
+        {
+          "num": 54,
+          "q": "Why top-K metrics instead of accuracy, F1 or ROC-AUC?",
+          "a": "SOC capacity is limited: analysts can only review the first K alerts. The task is ranking under a\nbudget, not binary classification at a fixed threshold. Accuracy is meaningless at 0.77%\nprevalence, F1 needs a threshold, and ROC-AUC can look good even when the early queue is poor\nbecause it is dominated by the huge negative class."
+        },
+        {
+          "num": 55,
+          "q": "Define Precision@K, Alert Recall@K and Unique Incident Recall@K.",
+          "a": "Precision@K = (incident alerts in top-K) / K. Alert Recall@K = (incident alerts in top-K) / 3,113.\nUnique Incident Recall@K = (distinct incidents present in top-K) / 44. The last one matters most for\nSOC value: one alert per incident is enough to trigger investigation."
+        },
+        {
+          "num": 56,
+          "q": "Why do you report both alert recall and unique incident recall?",
+          "a": "They answer different questions. At K = 5,000 the baseline retrieved 2,935 of 3,113 alerts\n(94.28%) but covered 44 of 44 incidents (100%). Incident recall shows whether every incident gets\nat least one lead; alert recall shows how much of each incident's evidence is surfaced."
+        },
+        {
+          "num": 57,
+          "q": "Why does precision fall as K increases?",
+          "a": "There are only 3,113 incident alerts in total, so as K grows the denominator rises while the number\nof positives available runs out. Even a perfect ranking at K = 25,000 would give at most\n3,113/25,000 = 12.45%, which is exactly what the baseline reaches."
+        },
+        {
+          "num": 58,
+          "q": "Show a calculation of one number.",
+          "a": "Baseline K = 5,000: Precision = 2,935/5,000 = 58.70%; Alert Recall = 2,935/3,113 = 94.28%;\n5,000/402,335 = 1.24% of the queue reviewed."
+        },
+        {
+          "num": 59,
+          "q": "Why these K values (100 to 25,000)?",
+          "a": "They represent different analyst capacities, from a small immediate triage to a large batch review,\nand show both early discovery and broader coverage."
+        },
+        {
+          "num": 60,
+          "q": "Why no confusion matrix?",
+          "a": "There is no fixed decision threshold in a ranking evaluation. Priority groups are queue categories,\nnot predicted classes."
+        },
+        {
+          "num": 61,
+          "q": "Is the evaluation statistically robust?",
+          "a": "It is one deterministic run on one test window with 44 incidents; I did not compute confidence\nintervals or multi-seed variance. That is a limitation; bootstrap over incidents and multiple seeds\nwould strengthen it."
+        },
+        {
+          "num": 62,
+          "q": "What did you not measure?",
+          "a": "Analyst workload, MTTD, MTTR, live inference latency and throughput. The study shows ranking\npotential, not proven operational efficiency."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Results & Empirical Findings",
+      "q_start": 63,
+      "q_end": 70,
+      "questions": [
+        {
+          "num": 63,
+          "q": "What is your headline result?",
+          "a": "The 54-feature Isolation Forest identified all 44 incidents within the top 5,000 alerts (about 1.24%\nof 402,335) and 94.28% of incident-associated alerts, while FIFO found none in that budget."
+        },
+        {
+          "num": 64,
+          "q": "Why is Precision@100 (79%) higher than Precision@5,000 (58.7%)?",
+          "a": "The most anomalous alerts are the most likely to be incident-related; as you go deeper, the\nranking includes progressively less anomalous alerts and the pool of remaining incident alerts\nshrinks."
+        },
+        {
+          "num": 65,
+          "q": "How did the 50-feature model perform?",
+          "a": "29.00% Precision@100; 34/44 incidents at K = 5,000 (77.27%); 39/44 at K = 10,000 (88.64%,\n2.49% of the queue); 81.50% alert recall at 10,000; all 44 at K = 25,000. Lower early ranking than\nthe baseline but still far above FIFO."
+        },
+        {
+          "num": 66,
+          "q": "Why did FIFO find zero incidents in the first 5,000 alerts?",
+          "a": "In arrival order, none of the first 5,000 test alerts were incident-associated. This implies incident\nactivity occurs later in the test window, which is exactly the situation where chronological review\ndelays discovery. FIFO reaches only 11/44 incidents at K = 10,000 and 32/44 at 25,000."
+        },
+        {
+          "num": 67,
+          "q": "Is 100% incident recall suspiciously good? Could it be overfitting?",
+          "a": "Overfitting in the usual sense does not apply (no labels used in training and scores are computed\non later, held-out records). The real concern is feature leakage and single-organisation testing,\nwhich is why I ran the 50-feature variant and I present 34/44 and 39/44 as the more conservative\nresults."
+        },
+        {
+          "num": 68,
+          "q": "Does the result show SAT-SA reduces analyst workload?",
+          "a": "No. It shows that, retrospectively, an anomaly-based queue surfaces incidents much earlier than\nFIFO. Workload, MTTD and MTTR reductions need a live or analyst-in-the-loop study."
+        },
+        {
+          "num": 69,
+          "q": "What is the main takeaway of the feature-ablation experiment?",
+          "a": "There is a trade-off: the four post-triage-adjacent features improve early ranking (44/44 vs 34/44\nat K = 5,000) but may not be available in real time. A deployable system should be judged on the\n50-feature results and improved with better feature engineering."
+        },
+        {
+          "num": 70,
+          "q": "What would you improve first to raise the 50-feature performance?",
+          "a": "Add features that are available at alert time: richer temporal/behavioural aggregates per entity,\nrarity of source/destination pairs, burst and sequence features, and test an ensemble with other\ndetectors."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Data Leakage and Scientific Validity",
+      "q_start": 71,
+      "q_end": 75,
+      "questions": [
+        {
+          "num": 71,
+          "q": "What is data leakage and where could it occur in your project?",
+          "a": "Leakage is when information that would not be available at prediction time influences the model or\nfeatures. In SAT-SA, suspicion_score and rarity features computed on message content might be\nderived downstream of triage, so they could encode analyst or system judgement."
+        },
+        {
+          "num": 72,
+          "q": "Why do you call the 50-feature model 'leakage-reduced' and not 'leakage-free'?",
+          "a": "Because I only removed four attributes I could identify as potentially post-triage. Other features\nmight still carry subtle downstream information, so I claim reduction, not elimination."
+        },
+        {
+          "num": 73,
+          "q": "Is there leakage from using ORG-0004 in both partitions?",
+          "a": "Not label leakage, because the model is unsupervised and test records are later in time. But the\nmodel has seen that organisation's normal behaviour, so it is easier than a new organisation. I\nstate this as a limitation."
+        },
+        {
+          "num": 74,
+          "q": "Were incident labels used to choose features or settings?",
+          "a": "The decision to drop four features was based on feature-availability reasoning, but the comparison\nwas evaluated against the same test incidents. Strictly, choosing configurations using test results\nis a mild form of test-set reuse; a separate validation window would be cleaner. [VERIFY] how you\ndescribe this."
+        },
+        {
+          "num": 75,
+          "q": "How can you show your result is real and not an artefact?",
+          "a": "Report the leakage-reduced figures as primary, add random and severity baselines, repeat across\nseeds, test additional time windows and organisations, and run replay-based live evaluation."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Dashboard and Supervisory Modules",
+      "q_start": 76,
+      "q_end": 81,
+      "questions": [
+        {
+          "num": 76,
+          "q": "List the eight dashboard modules and what each does.",
+          "a": "Overview (overall insights); Priority Queue (ranked alerts, P1 to P4); Incident Discovery (related\nincidents in queues); Alert Investigation (detailed single-alert examination); Context and Gaps /\nNegative Space (missing telemetry evidence); Batch Prediction (score many alerts); Live Alert\nPrediction (score an individual incoming alert); CSE Regulatory Assessment (supervisory\nassessment indicators)."
+        },
+        {
+          "num": 77,
+          "q": "What is Negative Space analysis?",
+          "a": "It identifies missing, unavailable or incomplete telemetry or evidence that limits investigation (for\nexample a missing field or source). Gaps are treated as observability limitations, not as evidence\nof compromise. It tells analysts where their confidence should be low."
+        },
+        {
+          "num": 78,
+          "q": "What is the CSE Regulatory Assessment? Is it a compliance certification?",
+          "a": "It is a decision-support view aligned with supervisory/cybersecurity-resilience thinking (the paper\nreferences NIST SP 800-61 Rev. 3 and CSF 2.0). It is not a formal regulatory certification or proof of\nan incident. [VERIFY] what CSE stands for and which indicators the module shows."
+        },
+        {
+          "num": 79,
+          "q": "Why include NIST SP 800-61r3 and CSF 2.0?",
+          "a": "They provide recognised guidance on incident response and cybersecurity outcomes, giving the\nsupervisory layer a standards-based context: detect, respond, recover and evidence\ncompleteness."
+        },
+        {
+          "num": 80,
+          "q": "How is the dashboard deployed and what stack does it use?",
+          "a": "A Streamlit app (soc-alert-triage-26157.streamlit.app) with the repository at\ngithub.com/Palak117/SOC_Alert_Triage. Python with scikit-learn for the model and pandas for data\nhandling. [VERIFY] libraries for charts (e.g. Plotly/Altair)."
+        },
+        {
+          "num": 81,
+          "q": "What happens if a user uploads data with a different schema to Batch",
+          "a": "Prediction?\nSchema checks flag missing or malformed fields before preprocessing. [VERIFY] how your code\nreports/handles this."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Limitations, Ethics and Future Work",
+      "q_start": 82,
+      "q_end": 87,
+      "questions": [
+        {
+          "num": 82,
+          "q": "State your main limitations.",
+          "a": "One organisation in the test set (also seen in development); incident references are not complete\nlabels; offline historical evaluation only; feature-dependence trade-off (50-feature performance\nlower); Isolation Forest scores are uncalibrated and not proof of malicious activity; no latency,\nMTTD or MTTR measurement."
+        },
+        {
+          "num": 83,
+          "q": "What is concept drift and how would you handle it?",
+          "a": "Normal behaviour changes over time, so a model trained on past data degrades. Mitigation:\nperiodic retraining on recent windows, rolling evaluation (day-forward chaining), and drift\nmonitoring on score distributions."
+        },
+        {
+          "num": 84,
+          "q": "Could an attacker evade or poison the model?",
+          "a": "Yes. Low-and-slow or blended activity may look normal, and an attacker who can influence training\ntelemetry could shift 'normal'. Mitigations: robust retraining policy, combining with rules and threat\nintelligence, and analyst review."
+        },
+        {
+          "num": 85,
+          "q": "What about false positives?",
+          "a": "High-ranked benign alerts are expected (precision 58.7% at K = 5,000). Because the queue is\nordered, analysts see the most suspicious first, and the Context and Gaps modules help judge\nthem quickly. Calibration and feedback learning are future work."
+        },
+        {
+          "num": 86,
+          "q": "What would you do with more time?",
+          "a": "Test on multiple organisations and datasets; benchmark LOF, One-Class SVM, autoencoders and\nhybrids; improve availability-aware features; run replay or live-stream tests for latency;\nanalyst-in-the-loop studies; add explainable rankings."
+        },
+        {
+          "num": 87,
+          "q": "What are the ethical or practical risks of automated triage?",
+          "a": "Over-trust in scores could cause analysts to ignore low-ranked but real threats (P4). Hence the\n'Guardrail' naming, human oversight, and the rule that scores are decision support only."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Core Concepts Examiners Often Ask",
+      "q_start": 88,
+      "q_end": 95,
+      "questions": [
+        {
+          "num": 88,
+          "q": "Supervised vs unsupervised vs semi-supervised learning?",
+          "a": "Supervised learns from labelled input-output pairs; unsupervised finds structure without labels\n(clustering, anomaly detection); semi-supervised uses a few labels plus many unlabelled records.\nSAT-SA is unsupervised."
+        },
+        {
+          "num": 89,
+          "q": "What types of anomalies exist?",
+          "a": "Point (single unusual record), contextual (unusual in a given context such as time) and collective (a\ngroup of records that is unusual together). SAT-SA mainly scores point anomalies with contextual\nfeatures."
+        },
+        {
+          "num": 90,
+          "q": "What are SIEM, IDS and EDR?",
+          "a": "SIEM aggregates and correlates logs and alerts; IDS detects suspicious network/host activity; EDR\nmonitors and responds on endpoints. They are sources of the alerts SAT-SA ranks."
+        },
+        {
+          "num": 91,
+          "q": "What are MTTD and MTTR?",
+          "a": "Mean Time to Detect and Mean Time to Respond: key SOC performance measures, which I did not\nmeasure."
+        },
+        {
+          "num": 92,
+          "q": "Difference between precision and recall?",
+          "a": "Precision = correct among selected; recall = correct found among all positives. In top-K triage,\nprecision shows queue quality and recall shows coverage."
+        },
+        {
+          "num": 93,
+          "q": "What is the curse of dimensionality?",
+          "a": "In high dimensions distances become less meaningful and data sparse, harming distance- and\ndensity-based detectors. Isolation Forest is more robust but still suffers when many features are\nirrelevant."
+        },
+        {
+          "num": 94,
+          "q": "What is Euler-Mascheroni constant doing in the formula?",
+          "a": "It appears in the approximation of the harmonic number H(n-1) ~ ln(n-1) + gamma, used to\ncompute c(n), the expected path length normaliser."
+        },
+        {
+          "num": 95,
+          "q": "What is alert recall vs unique incident recall in one sentence each?",
+          "a": "Alert recall = share of all incident alerts found; unique incident recall = share of distinct incidents\nthat have at least one alert found."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Tricky Cross-Questions (Rapid-Fire)",
+      "q_start": 96,
+      "q_end": 102,
+      "questions": [
+        {
+          "num": 96,
+          "q": "If you only had 1,000 alerts to review, would you trust SAT-SA?",
+          "a": "It gave 77.4% precision and 38/44 incidents at K = 1,000 for the 54-feature model, but only 22/44\nfor the 50-feature model. I would trust it as a prioritisation aid, with analyst judgement, not as a\ndecision-maker."
+        },
+        {
+          "num": 97,
+          "q": "Why is your baseline so much better than the reduced model if only four features",
+          "a": "differ?\nThose four features are highly informative in this dataset (suspicion_score especially), so removing\nthem removes a strong signal. It indicates the model leans heavily on them, which is exactly why\navailability at alert time matters."
+        },
+        {
+          "num": 98,
+          "q": "A random queue would give 0.77% precision. How does that compare with yours?",
+          "a": "At K = 100 my baseline has 79% (about 100 times the random rate), and even at K = 5,000 it has\n58.7% (about 76 times). Random would be expected to retrieve around 38 incident alerts in 5,000\ninstead of 2,935."
+        },
+        {
+          "num": 99,
+          "q": "Can the model detect zero-day attacks?",
+          "a": "It can surface unusual behaviour without prior signatures, which suits zero-day-like activity, but it\nprovides no guarantee; stealthy attacks that look normal may be missed."
+        },
+        {
+          "num": 100,
+          "q": "Why should a SOC adopt this instead of tuning severity rules?",
+          "a": "Rules capture known patterns; SAT-SA complements them by adding a data-driven,\ncontext-sensitive ordering. In my evaluation the anomaly queue found incidents earlier than\nchronological order. It still needs operational validation."
+        },
+        {
+          "num": 101,
+          "q": "What is the single most important claim you can defend, and the one you",
+          "a": "should not make?\nDefend: anomaly-based ranking improved early incident retrieval over FIFO on a chronological\nhold-out. Do not claim: reduced analyst workload, general effectiveness across SOCs, or that high\nscores mean attacks."
+        },
+        {
+          "num": 102,
+          "q": "What is your confidence in the 44/44 result?",
+          "a": "Moderate. It is reproducible on this data, but it depends on the 54-feature set and a single\norganisation; the 34/44 and 39/44 results are a more cautious indicator, and further validation is\nneeded."
+        }
+      ]
+    }
+  ],
+  "cheat_sheet": "Quick Number Cheat Sheet\nItem\nValue\nTotal events / raw fields\n2,011,674 events / 38 fields\nDevelopment partition\n1,609,339 alerts (26 to 29 July 2024; ORG-0004, 0005, 0003, 0001)\nHeld-out test\n402,335 alerts (29 July to 1 Aug 2024; ORG-0004 Defense and Telecom)\nIncident-associated alerts /\nincidents\n3,113 (0.77%) / 44 unique incidents\nModel\nIsolation Forest, 300 trees, subsample 256, random_state 42, contamination 0.05\nFeature sets\n54 (baseline) vs 50 (excludes suspicion_score, lifecycle_stage_rarity,\nmessage_length_rarity, message_word_count_rarity)\nPriority groups\nP1 top 1%, P2 next 4%, P3 next 15%, P4 remaining 80%\nReview budgets (K)\n100, 500, 1,000, 5,000, 10,000, 25,000\nBaseline @5,000\n44/44 incidents, 58.70% precision, 94.28% alert recall (2,935 alerts), 1.24% of\nqueue\nBaseline @10,000\n30.75% precision, 98.78% alert recall\nReduced @5,000 / @10,000\n34/44 (77.27%), 24.42% precision, 39.22% recall / 39/44 (88.64%), 81.50% recall\nFIFO @5,000 / @10,000 /\n@25,000\n0/44 / 11/44 (33.41% alert recall) / 32/44 (93.64% alert recall)\nEvaluation metrics\nPrecision@K, Alert Recall@K, Unique Incident Recall@K\nDashboard modules\n8 (Overview, Priority Queue, Incident Discovery, Alert Investigation, Context and\nGaps, Batch, Live, CSE Regulatory Assessment)"
+}
